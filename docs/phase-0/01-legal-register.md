@@ -202,3 +202,25 @@ ISSA 2022 continues to list a 2016 amendment associated with the private-sector 
 
 ### 11.6 Updated legal hold
 No operational rule is approved by this research. In particular, keep the current website's 15%, 3%, “5”, age, wage-base, and registration statements as source assertions pending amendment/regulation/circular validation. The newly identified Gazette re-issuance is a research lead, not a legal clearance.
+
+## 12. Additional 2016 instrument lead and judicial circular separation — 30 December 2026
+
+### 12.1 A 2016 instrument reference found in a 2017 Ministry of Justice circular
+A Ministry of Justice circular compilation (Circular No. 14 of 2017, dated 17 April 2017) states that Article 110(1) of a “Social Insurance Law issued by Decree No. 135 of 2016” requires the competent marriage-documentation authority to notify the social-insurance institution of marriages of female pension beneficiaries when requested. The circular instructs court documentation offices to make such notifications.
+
+This is a concrete primary-publication lead for identifying the 2016 instrument mentioned in ISSA, but **it is not yet proven to be the same instrument** as the 2016 entry in ISSA's regulatory table, nor that it amended Law No. 26/1991 or applies in Aden. The circular's publication compilation and institutional context do not establish its territorial applicability to the Aden institution. Obtain the full Decree/Law No. 135/2016 text and Gazette reference before classifying it.
+
+### 12.2 Separate the 2009 court circular from the private-sector social-insurance baseline
+The same Ministry of Justice circular compilation contains Circular No. 10 of 2009 directing courts to hear insurance disputes urgently. Its legal basis expressly cites Article 76 of Law No. 25/1991 on Insurance and Pensions (public-sector programme), not Law No. 26/1991 on private-sector Social Insurance. Do not treat this 2009 circular as an implementing circular for GOSI Aden's Law No. 26/1991 without a separate applicable instrument.
+
+### 12.3 Official Ministry of Legal Affairs compilation lead
+The Ministry of Legal Affairs' archived LawsMD publication catalogue includes a volume entry titled “Law No. 25/1991 on Insurance and Pensions — Law on Social Insurance.” The Ministry's introductory pages explain that these booklets combine laws, amendments, executive regulations, and related legislation for reference. The catalogue proves that a Ministry compilation exists, but the retrieved pages did not expose the full volume contents or establish whether the social-insurance portion includes the 2008 amendment or an executive regulation. Retrieve and inspect the actual volume before relying on it.
+
+### 12.4 Updated interpretation of the 2016 ISSA reference
+The 2016 entry remains unresolved. The new Decree/Law No. 135/2016 reference is a candidate lead only. It may relate to a distinct social-insurance legal regime or a different jurisdictional/institutional authority; it must not be labelled an amendment to Law No. 26/1991 until the full instrument and scope are checked.
+
+### 12.5 New sources
+- Yemen Ministry of Justice, Circular No. 14/2017 (Article 110 reference to Social Insurance Law issued by Decree No. 135/2016): https://www.moj.gov.ye/CircularsMD/1#page=171
+- Yemen Ministry of Justice, Circular No. 10/2009 (explicitly cites Law No. 25/1991): https://moj.gov.ye/CircularsMD/1#page=30
+- Ministry of Legal Affairs archived LawsMD volume catalogue, volume entry 49: https://moj.gov.ye/LawsMD/23#page=35
+- Ministry of Legal Affairs compilation introduction: https://moj.gov.ye/LawsMD/23#page=3
