@@ -4,7 +4,7 @@
 
 This repository contains the product foundation for a full-scope social-insurance management system. Each installation serves **one institution only**. The product is reusable across countries and institutions by configuring the institution profile, jurisdiction, legal rule packs, operating model, currencies, languages, workflows, and enabled modules. It is not a multi-tenant SaaS platform.
 
-> **Project status:** Phase 0 — Discovery & Foundation. No production application code has been approved or implemented yet.
+> **Project status:** Product architecture and configuration specifications are being defined. Generic implementation may use synthetic data; institution-specific legal calculations and live financial operations remain approval-gated.
 
 ## Approved project settings
 
@@ -25,42 +25,58 @@ This repository is public for collaboration and transparent planning. **Public v
 
 Use synthetic fixtures only. Keep secrets outside source control.
 
+## Product invariants
+
+1. One installation serves one institution; no shared multi-tenant runtime or tenant selector.
+2. The institution can have many branches, departments, service centres, funds and organizational units.
+3. Another institution reuses the product through its own independent deployment, database, storage, secrets, identity configuration and lifecycle.
+4. No country's legal rules are universal constants. Each institution configures and approves its own jurisdiction-specific rule packs.
+5. Optional modules are activated through a validated dependency graph; disabling a module never silently deletes its data.
+6. Active configuration, legal rules and workflow definitions are versioned, immutable snapshots with approval evidence.
+7. Generic development uses synthetic data. Legal calculations and financial postings remain blocked until required institution approvals exist.
+
 ## Phase 0 objectives
 
 1. Define a jurisdiction-neutral core social-insurance domain and reusable module architecture.
-2. Define an institution setup/configuration model for country, jurisdiction, legal regime, currency, language, calendar, organization, branches, and operational policies.
-3. Design versioned, effective-dated legal rule packs and configurable workflows without hardcoding one country's law.
-4. Map the full reusable capability set, optional modules, extension points, roles, records, integrations, and data ownership.
-5. Define security, privacy, deployment, and data-isolation controls for a single institution per installation.
-6. Produce a reviewable product requirements baseline, capability map, ADRs, risk register, and implementation roadmap.
+2. Define a singleton institution profile and setup lifecycle.
+3. Define localization, calendars, currencies, numbering, organization and operational configuration.
+4. Define dependency-aware module activation and safe module retirement.
+5. Define versioned, effective-dated legal rule packs and a constrained expression engine.
+6. Define configurable workflows, approval matrices, delegations, service targets and document templates.
+7. Define security, privacy, deployment, data governance and audit controls.
+8. Produce a reviewable product requirements baseline, capability map, ADRs, risk register and implementation roadmap.
 
 ## Legal and policy boundary
 
-No country's contribution rate, wage base, eligibility rule, pension formula, penalty, deadline, or benefit rule is a universal product constant. The product will provide a configurable rule engine and illustrative setup templates. Each institution supplies and approves its own legal rule pack before activating calculations. The current Yemen research documents are optional reference material only; they do not constrain the reusable core or block generic product architecture.
+No country's contribution rate, wage base, eligibility rule, pension formula, penalty, deadline or benefit rule is a universal product constant. The product provides a configurable rule engine and illustrative neutral setup templates. Each institution supplies and approves its own legal rule pack before activating calculations. Existing Yemen research is optional reference material only; it does not constrain the reusable core.
 
 ## Repository workflow
 
 - Never commit directly to `main`.
-- Use `docs/*`, `feat/*`, `fix/*`, or `security/*` branches.
+- Use `docs/*`, `feat/*`, `fix/*` or `security/*` branches.
 - Open pull requests for every change; use draft PRs for work in progress.
 - Require review and passing checks before merging.
-- Do not use real personal or institutional production data in issues, PRs, fixtures, logs, screenshots, or test output.
+- Do not use real personal or institutional production data in issues, PRs, fixtures, logs, screenshots or test output.
 
-## Phase 0 documents
+## Product specifications
 
 - [Discovery and scope](docs/phase-0/00-discovery-and-scope.md)
-- [Legal register](docs/phase-0/01-legal-register.md)
 - [Capability map](docs/phase-0/02-capability-map.md)
 - [Architecture decisions](docs/phase-0/03-architecture-decisions.md)
 - [Security and data governance](docs/phase-0/04-security-data-governance.md)
 - [UX direction](docs/phase-0/05-ux-direction.md)
 - [Risk register](docs/phase-0/06-risk-register.md)
 - [Acceptance checklist](docs/phase-0/07-acceptance-checklist.md)
+- [Domain and data discovery](docs/phase-0/08-domain-data-discovery.md)
+- [Institution configuration blueprint](docs/phase-0/12-institution-configuration-blueprint.md)
+- [Module catalogue and lifecycle](docs/phase-0/13-module-catalogue-and-lifecycle.md)
+- [Legal rules engine specification](docs/phase-0/14-legal-rules-engine-specification.md)
+- [Workflow and approval configuration](docs/phase-0/15-workflow-and-approval-configuration.md)
 - [Research sources](docs/research/sources.md)
 - [Public web research log](docs/phase-0/09-public-web-research.md)
-- [Legal article evidence matrix](docs/phase-0/10-legal-article-evidence-matrix.md)
+- [Legal article evidence matrix — optional jurisdiction reference](docs/phase-0/10-legal-article-evidence-matrix.md)
 - [Aden process and forms catalogue — optional reference](docs/phase-0/11-aden-process-and-forms-catalogue.md)
 
-## Current gate
+## Current implementation gate
 
-**Product architecture and implementation may proceed using generic domain models and synthetic data.** Institution-specific legal calculations and live financial operations remain disabled until that institution's rule pack and operational controls are configured and approved.
+Generic platform components, configuration schemas, module manifests, workflow infrastructure and safe rule-engine infrastructure may be implemented with synthetic fixtures. Institution-specific legal rule activation, contribution/benefit calculations and live financial posting remain disabled until the institution's sources, configuration, approvals and operational controls are validated.
