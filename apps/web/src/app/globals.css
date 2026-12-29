@@ -1,5 +1,5 @@
 @import "@fontsource-variable/ibm-plex-sans";
-@import "@fontsource-variable/ibm-plex-sans-arabic";
+@import "@fontsource/ibm-plex-sans-arabic";
 @import "tailwindcss";
 
 @theme inline {
@@ -20,7 +20,7 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);
-  --font-sans: "IBM Plex Sans Arabic Variable", "IBM Plex Sans Variable", Arial, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans Variable", Arial, sans-serif;
 }
 
 :root {
