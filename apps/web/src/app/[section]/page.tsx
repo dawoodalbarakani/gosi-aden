@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { ArrowRight, Construction } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,9 +16,22 @@ const titles: Record<string, string> = {
   settings: "إعدادات المنصة",
 };
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(titles).map((section) => ({ section }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {
+  const { section } = await params;
+  const title = titles[section];
+  return { title: title ? `${title} | منصة التأمينات الاجتماعية` : "غير موجودة" };
+}
+
 export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
-  const title = titles[section] ?? "مساحة العمل";
+  const title = titles[section];
+  if (!title) notFound();
   return (
     <div className="mx-auto max-w-3xl space-y-6 py-8">
       <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowRight className="size-4" />العودة إلى لوحة التأسيس</Link>
