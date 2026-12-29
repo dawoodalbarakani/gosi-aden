@@ -74,3 +74,22 @@
 - [ ] Obtain the Republican Decree and full executive regulation required by Law 13 bis/2013 Article 127, with official Gazette provenance; maintain this as a separate Sana'a profile.
 - [ ] Obtain and catalogue current Aden board decisions, ministerial circulars, forms, contribution instructions, and benefit-processing procedures with issue dates and legal authority.
 - [ ] Build an article-by-article amendment matrix only after primary instrument texts are obtained; keep unresolved provisions explicitly marked and non-executable.
+
+## Current Aden operations and Gazette follow-up — 30 December 2026
+
+- [x] Confirm the public announcement that Law No. 16/2008 amended Law No. 26/1991.
+  - Evidence: Yemen NIC announcement dated 20 April 2008; ILO NATLEX identifies 15 April 2008 as the amending-text date.
+  - Limitation: full amendment PDF / Gazette issue and article-level changes still not retrieved.
+- [x] Identify the renewed Official Gazette publication route in Aden.
+  - Evidence: SABA report dated 20 August 2026 says the Ministry of Legal Affairs relaunched the Official Gazette.
+  - Limitation: no historic digital archive or specific 2008/2016 issue was located.
+- [x] Expand the Aden operational workflow catalogue from the current employer page and inspection news.
+  - Evidence: registration, separate branch registration, payroll/wage evidence, field inspection, insured numbers/cards, monthly assessments, collection, arrears and enforcement statements.
+  - Limitation: all legal amounts and eligibility conditions remain unapproved pending primary legal validation.
+- [ ] Obtain the 2008 Official Gazette issue and complete Law No. 16/2008 text; create an exact article amendment map.
+- [ ] Obtain the 2016 instrument cited by ISSA from the Ministry of Legal Affairs / Official Gazette; establish number, date, scope, and amended articles.
+- [ ] Request the Official Gazette digital index/archive and certified copies of all social-insurance instruments from the Ministry of Legal Affairs.
+- [ ] Obtain the current Aden inspection manual, field visit forms, violation schedules, warning templates, objection/appeal route, and enforcement delegations.
+- [ ] Resolve the ambiguous “5” additional-amount statement on the Aden employer page against the exact legal article and current circular; do not interpret it as a percentage until verified.
+- [ ] Retrieve and catalogue the Aden “Announcements and Circulars” page and all linked files; the page was inaccessible in this browser pass.
+- [ ] Confirm current employer registration, annual wage declaration, unpaid-leave, suspension, arrears, and branch-registration forms with the Aden institution.
