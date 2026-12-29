@@ -14,7 +14,7 @@ A high-trust administrative workspace for a social-insurance institution. Each d
 - **Signal teal:** #45C6B0 — primary actions and active navigation.
 - **Muted steel:** #91A4AD — secondary text.
 - **Divider slate:** #263640 — borders and separators.
-- Typography: IBM Plex Sans Arabic first, IBM Plex Sans second, with system sans-serif fallback. Font files are not bundled yet.
+- Typography: bundled IBM Plex Sans Arabic Variable first, IBM Plex Sans Variable second, with system sans-serif fallback. Both variable font families are loaded locally through Fontsource; no runtime Google Fonts request is required.
 - Default appearance: dark. Tokens are semantic CSS variables to permit a future light theme without rewriting components.
 
 ## Layout system
@@ -44,5 +44,5 @@ A high-trust administrative workspace for a social-insurance institution. Each d
 ## Initial review notes
 
 - Verified from source: root RTL direction, responsive desktop/mobile navigation, skip link, focus-visible styling, preview disclaimer and no fabricated operational counts.
-- Not yet verified: real-device screenshots, keyboard walkthrough in a browser, contrast measurement, screen-reader testing, light theme, or connected API states.
+- Not yet verified: real-device screenshots, keyboard walkthrough in a browser, contrast measurement, screen-reader testing, light theme, or connected API states. CI production build is the first font asset integration check.
 - Next design review: test 360px mobile, 768px tablet and 1440px desktop; inspect all navigation states and loading/empty/error states once API integration exists.
