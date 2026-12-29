@@ -103,7 +103,16 @@ Initial platform endpoints:
 - `GET /openapi/v1.json` — generated OpenAPI document.
 - `POST /api/v1/configuration/validate` — validate an institution configuration payload without persisting or activating it.
 
-The API now has an EF Core/Npgsql persistence foundation and an initial installation/institution schema migration. Institution provisioning, identity, authorization, audit persistence and operational insurance modules remain in progress. The web app is an Arabic RTL design preview and is not yet connected to API data. Do not expose the current slice as a production service.
+The API now has an EF Core/Npgsql persistence foundation, an initial installation/institution schema migration, configuration validation and a validated institution draft setup service. The HTTP bootstrap workflow remains gated until identity and authorization are in place. Identity, authorization, audit persistence and operational insurance modules remain in progress. The web app is an Arabic RTL design preview and is not yet connected to API data. Do not expose the current slice as a production service.
+
+To apply the initial migration to a disposable or approved target database, configure `ConnectionStrings__Platform` and run:
+
+```bash
+dotnet tool restore
+dotnet ef database update --project src/Platform.Infrastructure/Platform.Infrastructure.csproj --startup-project src/Platform.Api/Platform.Api.csproj
+```
+
+Never run this against a production database without the institution's release approval, verified backup and migration review.
 
 ## Web application
 
