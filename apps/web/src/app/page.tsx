@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowUpLeft, Building2, CheckCircle2, CircleDashed, FileCheck2, Layers3, ShieldAlert, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
@@ -36,8 +36,8 @@ export default function HomePage() {
           <h2 className="mt-5 text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">تهيئة مؤسسة التأمينات،<br className="hidden sm:block" /> من مكان واحد.</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">ابدأ بتعريف المؤسسة وضبط الاختصاص والقواعد والهيكل التنظيمي. تُفعّل الوحدات بعد اكتمال التحقق والموافقات المطلوبة.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button className="bg-teal-400 text-slate-950 hover:bg-teal-300">استكمال إعداد المؤسسة <ArrowLeft className="size-4" /></Button>
-            <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 hover:text-white">عرض دليل التهيئة</Button>
+            <Link href="/institution" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-teal-400 px-4 text-sm font-semibold text-slate-950 transition-colors hover:bg-teal-300">استكمال إعداد المؤسسة <ArrowLeft className="size-4" /></Link>
+            <Link href="/configuration" className="inline-flex h-11 items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10">عرض دليل التهيئة</Link>
           </div>
         </div>
         <div className="relative mt-8 flex flex-wrap gap-2 text-xs text-slate-300 sm:absolute sm:bottom-7 sm:left-8 sm:mt-0">
