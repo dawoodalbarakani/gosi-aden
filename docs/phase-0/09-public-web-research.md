@@ -232,3 +232,30 @@ ILO NATLEX metadata identifies Law No. 16 of 2008, dated 15 April 2008, as amend
 - The 1991 base text is available from the Yemen National Information Center and Public Prosecutor's legal library; ILO NATLEX corroborates the 2008 amendment's identity and date.
 - The 2013 PDF is hosted by the Sana'a institution and its text is directly searchable/openable. Its date line and official Gazette provenance still require confirmation.
 - The World Bank ESMF independently describes Law 26/1991 as amended by Law 16/2008 and references age-15 coverage; this is secondary corroboration, not the amendment text.
+
+
+## 10. Follow-up legal-instrument search — 30 December 2026
+
+### 10.1 Amendment instruments
+- ILO NATLEX identifies Law No. 16 of 2008, dated 15 April 2008, as an amendment to Law No. 26/1991. The Aden institution's history page independently describes Law 26/1991 as amended by Law 16/2008.
+- The complete text of Law 16/2008 and its Gazette issue/pages were not retrieved. The source establishes the amendment's identity/date, but not which articles it changed.
+- ISSA's 2018 and 2022 profiles list a 2016 amendment associated with Law 26/1991. The reviewed entries do not identify an instrument number, title, date, text, amended provisions, or territorial scope. Keep this as an unverified reported amendment, not a confirmed rule source.
+
+### 10.2 Executive regulations
+- Article 115 of Law 26/1991 directs that its executive regulation be issued by Republican Decree after approval by the Council of Ministers and Presidency Council. The provision is visible in the Yemen National Information Center and Public Prosecutor copies. The corresponding decree/regulation was not located in this search.
+- Article 127 of Sana'a Law 13 bis/2013 directs issuance of its executive regulation by Republican Decree within three months. The institution's published law page contains the article, but the implementing decree was not found in this search.
+- A historical page for the public-sector pension authority mentions Republican Decree No. 125 of 1992 as the executive regulation of Law 25/1991. This is a different public-sector law; do not attribute it to private-sector Social Insurance Law 26/1991.
+- Failure to locate an instrument in public search is not evidence that the instrument does not exist.
+
+### 10.3 Source interpretation
+The ILO NATLEX amendment record is metadata. ISSA is a comparative country-profile source and reports the 2016 amendment and Aden non-application of the 2013 law, but it does not provide the primary amendment instruments in the reviewed table. The legal baseline remains blocked pending certified Gazette copies, full amendments, executive regulations, and applicable Aden circulars/decisions.
+
+### 10.4 Sources newly reviewed
+- ILO NATLEX Law 16/2008 metadata: https://www.ilo.org/dyn/natlex/natlex4.detail?p_classcount=11&p_classification=15&p_count=89&p_country=YEM&p_isn=49356&p_lang=en
+- Aden institution history: https://gcss-yemen.org/%D9%86%D8%B4%D8%A3%D8%A9-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A9/
+- ISSA 2018: https://www.issa.int/node/183768
+- ISSA 2022: https://www.issa.int/sites/default/files/documents/2024-01/Yemen%202022%20-%20ISSA%20country%20profile.pdf
+- Law 26/1991, Article 115: https://yemen-nic.info/db/laws_ye/detail.php?ID=11294
+- Public Prosecutor library / Gazette reference: https://www.agoye.gov.ye/page.php?id=314&lng=arabic
+- Law 13 bis/2013, Article 127: https://gcss.ye/law/
+- Public-sector Law 25/1991 history and Decree 125/1992 reference: https://gasspyemen.org/%D9%86%D8%A8%D9%80%D9%80%D9%80%D8%B0%D8%A9-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA/
