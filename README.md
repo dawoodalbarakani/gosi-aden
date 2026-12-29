@@ -1,12 +1,16 @@
-# GOSI Aden
+# Universal Social Insurance Management System
 
-**GOSI Aden** is the discovery and foundation workspace for a proposed institutional social-insurance management platform and digital services for the Public Corporation for Social Insurance — Aden.
+**Product direction:** A reusable, configurable social-insurance administration system, deployed as one independent installation for one institution.
+
+This repository contains the product foundation for a full-scope social-insurance management system. Each installation serves **one institution only**. The product is reusable across countries and institutions by configuring the institution profile, jurisdiction, legal rule packs, operating model, currencies, languages, workflows, and enabled modules. It is not a multi-tenant SaaS platform.
 
 > **Project status:** Phase 0 — Discovery & Foundation. No production application code has been approved or implemented yet.
 
 ## Approved project settings
 
-- Repository: `gosi-aden`
+- Repository: `gosi-aden` (repository name retained; product is jurisdiction-neutral)
+- Deployment model: one institution per independent installation (single tenant)
+- Reuse model: configuration-driven product with institution-specific profiles and versioned rule packs
 - Visibility: Public
 - Hosting direction: Hybrid (deployment topology remains subject to institutional security and legal approval)
 - Scope: Full enterprise platform
@@ -23,17 +27,16 @@ Use synthetic fixtures only. Keep secrets outside source control.
 
 ## Phase 0 objectives
 
-1. Establish verified institutional, legal, operational, and technical requirements.
-2. Obtain and review authoritative legislation, amendments, executive regulations, circulars, and binding institutional decisions applicable in Aden.
-3. Map business capabilities, workflows, roles, records, integrations, and data ownership.
-4. Define target architecture, security and privacy controls, migration approach, and hybrid hosting constraints.
-5. Produce a reviewable PRD, capability map, ADRs, risk register, and implementation plan before feature development.
+1. Define a jurisdiction-neutral core social-insurance domain and reusable module architecture.
+2. Define an institution setup/configuration model for country, jurisdiction, legal regime, currency, language, calendar, organization, branches, and operational policies.
+3. Design versioned, effective-dated legal rule packs and configurable workflows without hardcoding one country's law.
+4. Map the full reusable capability set, optional modules, extension points, roles, records, integrations, and data ownership.
+5. Define security, privacy, deployment, and data-isolation controls for a single institution per installation.
+6. Produce a reviewable product requirements baseline, capability map, ADRs, risk register, and implementation roadmap.
 
 ## Legal and policy boundary
 
-No contribution rate, wage base, eligibility rule, pension formula, penalty, deadline, benefit, or retroactive rule is approved by this repository. Such rules must be versioned, sourced to an authenticated legal instrument, reviewed by authorized institutional legal and actuarial owners, and approved before implementation.
-
-The legal register in [docs/phase-0/01-legal-register.md](docs/phase-0/01-legal-register.md) records the current research findings and unresolved questions.
+No country's contribution rate, wage base, eligibility rule, pension formula, penalty, deadline, or benefit rule is a universal product constant. The product will provide a configurable rule engine and illustrative setup templates. Each institution supplies and approves its own legal rule pack before activating calculations. The current Yemen research documents are optional reference material only; they do not constrain the reusable core or block generic product architecture.
 
 ## Repository workflow
 
@@ -56,8 +59,8 @@ The legal register in [docs/phase-0/01-legal-register.md](docs/phase-0/01-legal-
 - [Research sources](docs/research/sources.md)
 - [Public web research log](docs/phase-0/09-public-web-research.md)
 - [Legal article evidence matrix](docs/phase-0/10-legal-article-evidence-matrix.md)
-- [Aden process and forms catalogue](docs/phase-0/11-aden-process-and-forms-catalogue.md)
+- [Aden process and forms catalogue — optional reference](docs/phase-0/11-aden-process-and-forms-catalogue.md)
 
 ## Current gate
 
-**Discovery only.** No production schema, benefit calculation engine, contribution posting, payment integration, migration, or deployment should begin until the legal, operational, data, security, and architecture gates are reviewed and approved by the institution.
+**Product architecture and implementation may proceed using generic domain models and synthetic data.** Institution-specific legal calculations and live financial operations remain disabled until that institution's rule pack and operational controls are configured and approved.
