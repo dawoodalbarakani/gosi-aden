@@ -114,6 +114,13 @@ dotnet ef database update --project src/Platform.Infrastructure/Platform.Infrast
 
 Never run this against a production database without the institution's release approval, verified backup and migration review.
 
+## Phase 1 implementation notes
+
+- [PostgreSQL persistence foundation](docs/phase-1/01-postgresql-persistence-foundation.md)
+- [Frontend design system](docs/phase-1/02-frontend-design-system.md)
+- [Institution setup service](docs/phase-1/03-institution-setup-service.md)
+- [Frontend design review](docs/phase-1/04-frontend-design-review.md)
+
 ## Web application
 
 The Next.js application is located in `apps/web`. It uses React, TypeScript, Tailwind CSS v4 and shadcn/ui-compatible components. The current Arabic RTL dashboard is a clearly labelled design preview; its status indicators are not live data.
