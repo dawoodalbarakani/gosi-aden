@@ -217,11 +217,11 @@
 - [x] Add ASP.NET Core API project with health and product metadata endpoints.
 - [x] Add platform abstractions for versioned configuration packages and module lifecycle/catalogue.
 - [x] Add GitHub Actions CI workflow for restore, build and test.
-- [ ] Run the solution build and tests on GitHub Actions and resolve any failures.
-- [ ] Add configuration validation and module dependency-resolution services with unit tests.
-- [ ] Add EF Core + PostgreSQL persistence after verifying provider compatibility and implementing migration tests.
-- [ ] Add installation bootstrap persistence with database-enforced singleton institution profile.
-- [ ] Add authentication and authorization before exposing administrative configuration endpoints.
+- [ ] Obtain a fresh successful .NET CI run after package security updates; the last completed run failed during restore on known transitive package advisories.
+- [x] Add configuration validation, module dependency resolution and lifecycle services with unit tests.
+- [x] Add EF Core + PostgreSQL persistence, initial migration and PostgreSQL integration coverage.
+- [x] Add institution draft persistence with database-enforced singleton institution profile.
+- [ ] Add authentication and authorization before exposing administrative mutation endpoints.
 
 
 ## Platform implementation slice 1 — 30 December 2026
@@ -232,7 +232,26 @@
 - [x] Implement deterministic module dependency resolution with missing-dependency, minimum-version and cycle checks.
 - [x] Add integration/unit tests for health endpoints and module dependency resolution.
 - [x] Add GitHub Actions .NET restore/build/test workflow and concurrency cancellation.
-- [ ] Confirm the latest GitHub Actions run is green; an earlier run failed on an unresolved namespace import and was corrected.
-- [ ] Continue with institution setup validation, module lifecycle application services and configuration package validation.
-- [ ] Add PostgreSQL/EF Core persistence, migrations and singleton institution database constraint.
+- [ ] Confirm .NET and Web GitHub Actions runs are green. The latest .NET run failed on package-audit warnings; dependencies were upgraded, but a fresh run is not yet verified. The last Web run was cancelled during dependency installation.
+- [x] Add institution setup validation, module lifecycle application services and configuration package validation.
+- [x] Add PostgreSQL/EF Core persistence, migrations and singleton institution database constraint.
 - [ ] Add authentication and authorization before exposing administrative endpoints.
+
+
+## Platform implementation slice 2 — 30 December 2026
+
+- [x] Fix the module resolver test factory compile error discovered in CI.
+- [x] Add configuration package validation contracts, institution schema v1.0 validator and stateless validation endpoint.
+- [x] Cover configuration validation through unit, HTTP and OpenAPI contract tests.
+- [x] Add EF Core 10 + Npgsql PostgreSQL persistence, singleton installation/institution schema, initial migration and design-time factory.
+- [x] Add serializable institution draft setup store and application validation service; keep public bootstrap gated until Identity is available.
+- [x] Add guarded module lifecycle transitions for install, activate, suspend and retire.
+- [x] Add PostgreSQL 17 migration and singleton-constraint integration coverage.
+- [x] Add Next.js/React/TypeScript/Tailwind v4 Arabic RTL dashboard preview, shadcn-compatible primitives and responsive navigation.
+- [x] Add reduced-motion support and source-level frontend design review.
+- [x] Upgrade OpenAPI, EF Core, Npgsql and cryptography dependencies to patched/current servicing versions.
+- [ ] Obtain a fresh successful .NET CI run after dependency updates.
+- [ ] Obtain a fresh successful Web CI run; browser screenshot, keyboard and screen-reader verification remain pending.
+- [ ] Add Identity/OIDC, RBAC and branch-scoped authorization before administrative write endpoints.
+- [ ] Connect the web dashboard to typed API queries with loading, empty, error and permission states.
+- [ ] Add authenticated institution bootstrap HTTP flow, audit events and configuration package persistence.
