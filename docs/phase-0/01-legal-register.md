@@ -268,3 +268,54 @@ The 20 August 2026 re-issuance of the Official Gazette in Aden is corroborated b
 
 ### 13.8 Legal gate remains closed
 No additional legal rule is approved by this checkpoint. The public Aden rates, contribution deadlines, age threshold, wage base, late charge, and ambiguous “5” amount remain source assertions pending certified legal texts, current regulations/circulars, and authorized institutional sign-off.
+
+
+## 14. Additional article-level findings from the full public Law 26/1991 text — 30 December 2026
+
+A full-text public mirror of Law No. 26/1991 was inspected. It is a non-certified public legal website, not an Official Gazette scan. These findings enrich the historical base-text matrix but remain subject to certified-source verification and amendment review.
+
+### 14.1 Coverage threshold conflict — new WEB-DIFF-025
+- Article 3 of the public 1991 text covers private-sector employers and workers aged 15 and above.
+- Article 6 states that mandatory application of both insurance branches initially applies to employers using five or more workers, with application to employers using fewer than five workers on dates set by ministerial decision following Board recommendation.
+- The current Aden institution page states that the law applies to all private-sector employers using one or more workers.
+- This is a material distinction: age eligibility and employer-size coverage are separate dimensions. The 2008 amendment, subsequent ministerial decisions, and current Aden applicability must be checked before any enrollment rule is configured.
+
+### 14.2 Wage declarations and contribution timing
+The public 1991 text states:
+- Article 14: contributions are based on January wages each year; workers joining after January are assessed on their full wage from joining through the following January.
+- Article 15: contribution assessment is before deductions; the text also addresses the month in which service ends.
+- Article 17: employers submit detailed worker names and wages on prescribed forms, matching employer books and records; where records are unavailable or inaccurate, the institution may assess based on its investigations.
+- Article 19: employer and worker shares fall due on the first day of the following month and are payable within 15 days.
+These provisions align in part with the Aden website's operational statements, but their post-2008 status still requires verification.
+
+### 14.3 Penalties — clarification and unresolved OCR
+- Article 21 of the public 1991 text explicitly states an additional amount equal to **5% of the due contributions** for failure to insure all/some workers or reporting false wages / joining dates, subject to the statutory cap stated in the text. This likely explains the “5” shown without a unit on the Aden employer page.
+- Article 20 appears in the extracted public mirror as “31%” per month or part-month, while the Aden institution page states 3%. This extraction may contain an OCR/typographical issue; the exact official text must be inspected before resolving it.
+- Article 22 provides a mechanism for possible exemption/relief from additional amounts and late charges in specified circumstances. Its current wording and competent authority require amendment/regulation review.
+No penalty formula is approved for implementation on this evidence.
+
+### 14.4 Pension administration and inspection powers
+The public text also contains potentially material provisions:
+- Article 90: the institution is to process and pay eligible pensions/compensations within four weeks after a complete application; the extracted text states an additional 1% per day for delayed payment, subject to the stated cap. This requires legal and current operational verification.
+- Article 91: authorities documenting marriages notify the institution of marriages of female pension beneficiaries; employers hiring pensioners/beneficiaries must notify the institution of employment and wage details; pensioners/beneficiaries must report changes affecting entitlement.
+- Articles 92–100 contain dispute, limitation, prescription, and recovery provisions; each must be reviewed against the complete amended law and procedural legislation before being modeled.
+- Articles 104–105 describe inspector powers, access to employer records, requests for information, and inspector confidentiality obligations. Current appointment/delegation rules and due-process controls must be obtained.
+
+### 14.5 Relationship to Decree/Law 135/2016 — WEB-DIFF-026
+Article 91 of the public Law 26/1991 text already includes marriage-notification duties. MOJ Circular 14/2017 cites a similar notification requirement in Article 110(1) of a Social Insurance Law issued by Decree No. 135/2016.
+
+This parallel provision is a useful lead but does not establish whether Decree/Law 135/2016:
+- amended Law 26/1991;
+- belongs to a separate social-insurance scheme or authority;
+- is the same instrument as ISSA's reported 2016 amendment; or
+- applies in Aden.
+
+The full instrument, Gazette publication, issuer, jurisdiction, and legal relationship must be established before any data-sharing integration is specified.
+
+### 14.6 Evidence source and limitations
+- Public mirror of Law 26/1991, full text: https://www.yemenilaw.com/library/yemeni-laws/qanun-altaminat-alijtimaiya/
+- Yemen NIC official-public law record: https://yemen-nic.info/db/laws_ye/detail.php?ID=11294
+- Aden employer procedure page: https://gcss-yemen.org/%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-%D9%84%D8%B5%D8%A7%D8%AD%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84/
+- MOJ Circular 14/2017: https://www.moj.gov.ye/CircularsMD/1#page=171
+
+**Handling:** Article 3, 6, 14, 17, 19–22, 90–105 are now explicitly in the historical base-text review scope. None is marked as current executable Aden law until Law 16/2008 and later instruments are mapped.
