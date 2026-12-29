@@ -224,3 +224,47 @@ The 2016 entry remains unresolved. The new Decree/Law No. 135/2016 reference is 
 - Yemen Ministry of Justice, Circular No. 10/2009 (explicitly cites Law No. 25/1991): https://moj.gov.ye/CircularsMD/1#page=30
 - Ministry of Legal Affairs archived LawsMD volume catalogue, volume entry 49: https://moj.gov.ye/LawsMD/23#page=35
 - Ministry of Legal Affairs compilation introduction: https://moj.gov.ye/LawsMD/23#page=3
+
+
+## 13. Research checkpoint — 30 December 2026
+
+### 13.1 Law No. 16/2008 retrieval attempt
+A further search found:
+- ILO NATLEX identifies Law No. 16/2008 as the amending instrument and gives 15 April 2008 as the date of text.
+- The Yemen National Information Center announcement dated 20 April 2008 confirms that Law No. 16/2008 was issued to amend Law No. 26/1991.
+- A public legal catalogue search index lists a PDF row for Law No. 16/2008. However, opening the catalogue page returned an empty rendered list (zero items), and the PDF bytes / direct download URL could not be retrieved.
+
+**Legal conclusion:** the amendment's identity is corroborated, but its operative text remains unavailable. No article-by-article amendment map can responsibly be completed. In particular, do not assume that Articles 27, 28, or 49 of the 1991 text remained unchanged after 2008.
+
+### 13.2 Decree/Law No. 135/2016
+Further searches did not retrieve the complete text of the instrument referred to by Ministry of Justice Circular No. 14/2017. The circular is evidence that its author cited Article 110(1) of a Social Insurance Law issued by Decree No. 135/2016; it is not proof that this instrument amended Law No. 26/1991, is the same item ISSA calls a 2016 amendment, or applies to Aden. Keep it as an unresolved instrument lead.
+
+### 13.3 Ministry of Legal Affairs volume 49
+The archived LawsMD catalogue URL for volume 49 could not be opened by the research browser. The catalogue entry and introductory description remain useful retrieval leads only. The volume's actual pages, amendment notes, and regulation text have not been inspected. Do not cite the volume as proof of any specific consolidated wording.
+
+### 13.4 Executive regulations
+Searches did not identify the implementing decree or complete executive regulation for Law No. 26/1991. This is a public retrieval gap, not evidence of non-existence. The separate Decree No. 125/1992 reference belongs to Law No. 25/1991 (public-sector Insurance and Pensions) and must not be substituted.
+
+### 13.5 Gazette re-issuance corroboration
+The 20 August 2026 re-issuance of the Official Gazette in Aden is corroborated by a report from the General Corporation for Schoolbook Printing dated 24 August 2026. That report says the Ministry of Legal Affairs contracted for printing Gazette issues for 2015–2020 in August 2024 and completed the requested print quantities before the 2026 re-launch. It does not establish public digital access to those issues or confirm that the 2008 and 2016 instruments are among the retrieved print volumes.
+
+### 13.6 Updated unresolved discrepancies
+| ID | Topic | Finding at this checkpoint | Required treatment |
+|---|---|---|---|
+| WEB-DIFF-020 | Law 16/2008 text retrieval | ILO/NIC corroborate instrument identity/date metadata; catalogue search index lists PDF but its page renders zero records and file bytes were not retrieved | Amendment content remains unknown; no consolidated law or active rates |
+| WEB-DIFF-021 | Decree/Law 135/2016 | Cited by 2017 MOJ circular; full text and scope not retrieved | Candidate lead only; do not classify as amendment to Law 26/1991 |
+| WEB-DIFF-022 | LawsMD volume 49 | Catalogue reference exists but archive page/content inaccessible in this pass | Contents and regulation coverage unverified |
+| WEB-DIFF-023 | Official Gazette archive | Re-issuance and 2015–2020 printing activity corroborated; no digital historic issue archive retrieved | Obtain certified issue index and scans directly from Ministry |
+| WEB-DIFF-024 | Executive regulation for Law 26/1991 | Article 115 requires a regulation; no matching decree/text retrieved | Keep legal gate open; do not infer absence or substitute Law 25 regulation |
+
+### 13.7 Sources added at this checkpoint
+- Yemen NIC announcement of Law 16/2008, 20 April 2008: https://www.yemen-nic.info/news/detail.php?ID=17147&login=yes
+- ILO NATLEX metadata for Law 16/2008: https://www.ilo.org/dyn/natlex/natlex4.detail?p_classcount=11&p_classification=15&p_count=89&p_country=YEM&p_isn=49356&p_lang=en
+- Public legal catalogue listing the Law 16/2008 PDF row (download not retrieved): https://www.yemencg.com/yc2001-2023.html
+- Ministry of Justice Circulars archive (Circular 14/2017 reference): https://www.moj.gov.ye/CircularsMD/1#page=171
+- Ministry of Legal Affairs LawsMD volume 49 catalogue reference: https://moj.gov.ye/LawsMD/23#page=35
+- General Corporation for Schoolbook Printing, Gazette printing and re-issuance report, 24 August 2026: https://gcsbpp-aden.com/?p=1347
+- SABA, Gazette re-issuance in Aden, 20 August 2026: https://www.sabanew.net/story/ar/151088?ocid=Nabd_App
+
+### 13.8 Legal gate remains closed
+No additional legal rule is approved by this checkpoint. The public Aden rates, contribution deadlines, age threshold, wage base, late charge, and ambiguous “5” amount remain source assertions pending certified legal texts, current regulations/circulars, and authorized institutional sign-off.
