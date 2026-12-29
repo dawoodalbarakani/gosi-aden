@@ -1,0 +1,35 @@
+# Phase 0 Backlog
+
+- [x] Create public repository and documentation branch.
+  - Acceptance: repository exists; main is untouched.
+  - Verify: repository and branch metadata.
+- [x] Publish initial discovery, legal, capability, architecture, security, UX, risk, and acceptance documents.
+  - Acceptance: documentation committed on the feature branch; no real data.
+  - Verify: inspect commit and file contents.
+- [ ] Obtain certified Law No. 26/1991 Gazette text and all schedules.
+  - Acceptance: authenticated copy and Gazette metadata registered.
+  - Verify: legal affairs validates authenticity.
+- [ ] Obtain Law No. 16/2008 amendment full text and consolidated law.
+  - Acceptance: every amended/repealed article mapped.
+  - Verify: legal affairs signs off.
+- [ ] Identify and verify the 2016 amendment cited by ISSA.
+  - Acceptance: instrument number, text, scope, and Aden applicability determined.
+  - Verify: legal affairs signs off.
+- [ ] Obtain executive regulations, amendments, circulars, board decisions, and court interpretations.
+  - Acceptance: legal instrument inventory complete or omissions formally recorded.
+  - Verify: legal affairs signs off.
+- [ ] Conduct institutional stakeholder interviews and current-state process walkthroughs.
+  - Acceptance: validated process maps, roles, exceptions, and approval paths.
+  - Verify: process owners approve.
+- [ ] Complete data and source-system inventory.
+  - Acceptance: source owners, identifiers, data quality, classification, and retention documented.
+  - Verify: data owners approve.
+- [ ] Approve security classification and hybrid hosting boundary.
+  - Acceptance: threat model, residency, IAM, audit, backup/DR, and network design approved.
+  - Verify: IT/security/legal approval.
+- [ ] Validate UX journeys and accessibility requirements.
+  - Acceptance: personas, journeys, RTL/LTR and responsive criteria approved.
+  - Verify: service owners and representative users review.
+- [ ] Finalize PRD, module specifications, ADRs, delivery roadmap, and Phase 0 exit approval.
+  - Acceptance: signed steering approval.
+  - Verify: approval record.
