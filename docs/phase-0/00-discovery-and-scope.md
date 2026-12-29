@@ -4,7 +4,7 @@
 **Scope:** Full reusable enterprise social-insurance platform and digital channels
 **Deployment tenancy:** One institution per independent installation; no shared multi-tenant runtime  
 **Hosting:** Hybrid direction; topology not yet approved  
-**Repository:** Public, documentation-only until approvals are complete
+**Repository:** Public; generic platform architecture and synthetic-data implementation may proceed, while institution-specific legal/financial operations remain approval-gated
 
 ## 1. Product objective
 
