@@ -11,9 +11,11 @@
    - Verify default branch and ensure all work remains on a feature/documentation branch.
 2. **Legal discovery**
    - Obtain certified Law 26/1991, Law 16/2008, all later amendments (including the 2016 reference), implementing regulations, circulars, board resolutions, and legal opinions.
+   - Maintain the provisional [article evidence matrix](../docs/phase-0/10-legal-article-evidence-matrix.md), clearly separating located base-text provisions from unresolved amendments.
    - Produce an Aden applicability matrix and versioned legal rule inventory.
 3. **Institution and operating model discovery**
    - Confirm mandate, organization chart, branch list, delegations, roles, approval matrix, and service catalogue.
+   - Use the provisional [Aden process and forms catalogue](../docs/phase-0/11-aden-process-and-forms-catalogue.md) to drive official-form requests and process-owner walkthroughs.
    - Map current-state processes and exception paths.
 4. **Data and records discovery**
    - Inventory systems, registers, spreadsheets, paper archives, identifiers, data owners, quality, retention, and migration constraints.
