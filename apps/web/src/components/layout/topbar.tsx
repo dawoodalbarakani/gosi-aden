@@ -10,8 +10,8 @@ export function Topbar() {
       </div>
       <div className="flex items-center gap-2 sm:gap-3">
         <Badge variant="warning">معاينة الواجهة</Badge>
-        <span aria-label="المساعدة غير متاحة في المعاينة" className="grid size-9 place-items-center rounded-lg text-muted-foreground"><CircleHelp className="size-[18px]" /></span>
-        <span aria-label="الإشعارات غير متاحة في المعاينة" className="grid size-9 place-items-center rounded-lg text-muted-foreground"><Bell className="size-[18px]" /></span>
+        <span aria-hidden="true" className="grid size-9 place-items-center rounded-lg text-muted-foreground"><CircleHelp className="size-[18px]" /></span>
+        <span aria-hidden="true" className="grid size-9 place-items-center rounded-lg text-muted-foreground"><Bell className="size-[18px]" /></span>
         <div aria-label="حساب المعاينة" className="grid size-9 place-items-center rounded-full bg-secondary text-xs font-bold text-secondary-foreground">م</div>
       </div>
     </header>
