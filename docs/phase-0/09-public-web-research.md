@@ -155,3 +155,38 @@ These are capability requirements, not approval of the detailed legal rules:
 - The Sana'a legislation page and law page are indexed and searchable, but direct page opening failed in this browsing pass. The official PDF law file is indexed.
 - No official Gazette copies or consolidated 2008 amendment were verified from these sites.
 - Next: inspect and archive publicly downloadable law PDFs and contribution guides; enumerate Sana'a service pages; inspect all Aden news/circular notices; compare every article/rule only within its jurisdiction and effective date.
+
+
+## 8. Additional findings — 30 December 2026
+
+### 8.1 Minimum age discrepancy
+- **Aden employer page:** states a minimum insured-worker age of 15 and maximum age of 60.
+- **Sana'a Law 13 bis/2013 text and contribution guide:** state a minimum age of 18; the guide states a maximum age of 60.
+- **Project impact:** create jurisdiction- and population-specific eligibility rule candidates. Do not hard-code 15 or 18 globally.
+
+Sources: Aden employer page; Sana'a contribution guide and Law 13 bis/2013 PDF.
+
+### 8.2 Insurance branch financing — important refinement
+The Yemen National Information Center's publicly indexed text of Law 26/1991 describes two branches in Article 1: work-injury insurance and old-age/disability/death insurance. The same published text identifies a 4% employer contribution for work-injury insurance (Article 27) and a separate 9% employer + 6% insured-person split for old-age/disability/death insurance (Article 49). This means the Aden website's 15% headline appears to describe only the latter branch; it should not be treated as proof that no work-injury financing applies.
+
+The Sana'a Law 13 bis/2013 PDF search-indexed text identifies 2% for work-injury insurance, 11% employer + 7% insured-person for old-age/disability/death, and a 1% treasury contribution. These components are separate from the simplified 18% employer/worker headline shown on the service page. The exact statutory bases, exclusions, amendment history, and current collection practice need legal review.
+
+### 8.3 Multiple employer branches in Aden
+The Aden employer page explicitly says that each branch of a multi-branch employer is considered independent and that each branch submits Form No. 1 to register as an employer. It also describes supporting establishment documents, identity records, payrolls, field inspection, assignment of establishment and insured-person numbers, insurance cards, and monthly contribution assessment decisions.
+
+### 8.4 Inconsistent 1987 founding-law reference
+The Aden homepage says the institution was established under Law No. 17 of 1987, while the Aden history page and the Law 26/1991 text refer to Law No. 16 of 1987 as the earlier social-insurance law. This is an internal website/source inconsistency; retain both claims with provenance until an archival Gazette copy resolves it.
+
+### 8.5 Source extraction and confidence
+- Aden employer page opened successfully and exposes detailed content, including age, wage base, 15% old-age/disability/death contribution split, registration workflow, and a statement about independent branch registration.
+- Sana'a Law 13 bis/2013 PDF is publicly indexed and yields text for the age threshold and separate financing components, but the institutional HTML pages remain intermittently inaccessible to direct page opening. Preserve the source PDF URL and validate against an official Gazette copy.
+- Yemen NIC hosts a searchable public text of Law 26/1991. ILO NATLEX metadata independently records Law 16/2008 as an amendment to Law 26/1991. Neither source substitutes for a certified consolidated law and official amendment text.
+
+### 8.6 New discrepancy register entries
+| ID | Topic | Aden source statement | Sana'a source statement | Project handling |
+|---|---|---|---|---|
+| WEB-DIFF-007 | Minimum age | 15 years minimum, 60 maximum | 18 years minimum, 60 maximum in guide | Jurisdiction-specific eligibility; legal approval required |
+| WEB-DIFF-008 | Work-injury financing | Law 26/1991 text includes a distinct 4% employer-funded work-injury branch; Aden service page headline only describes 15% old-age/disability/death | Law 13 bis/2013 PDF index shows 2% work-injury plus 11% + 7% old-age/disability/death and 1% treasury | Model insurance branches and financing components separately; no headline-rate shortcut |
+| WEB-DIFF-009 | Employer branch registration | Each branch stated to be separately registered using Form No. 1 | No matching rule confirmed in the reviewed Sana'a pages | Aden-specific workflow until independently verified |
+| WEB-DIFF-010 | Founding law reference | Aden homepage says Law 17/1987; history page refers to Law 16/1987 | Not resolved by reviewed Sana'a pages | Preserve conflicting source statements pending Gazette research |
+
