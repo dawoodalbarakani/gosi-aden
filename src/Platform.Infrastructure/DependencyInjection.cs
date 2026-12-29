@@ -17,6 +17,7 @@ public static class DependencyInjection
         {
             services.AddDbContext<PlatformDbContext>(options =>
                 options.UseNpgsql(connectionString));
+            services.AddScoped<SocialInsurance.Platform.Abstractions.Institution.IInstitutionProfileStore, EfInstitutionProfileStore>();
         }
 
         services.AddHealthChecks()
