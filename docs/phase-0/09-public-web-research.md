@@ -321,3 +321,41 @@ The Ministry of Legal Affairs' LawsMD archive catalogue identifies a volume (ent
 - Determine whether the instrument is the same as ISSA's 2016 reference and identify its territorial and institutional scope.
 - Inspect Ministry of Legal Affairs volume 49, including the social-insurance law, amendment pages, and regulation pages.
 - Keep Circular 10/2009 classified under Law 25/1991 unless legal review proves an additional basis.
+
+
+## 13. Evidence retrieval checkpoint — 30 December 2026
+
+### 13.1 Law 16/2008
+The ILO NATLEX record and Yemen NIC announcement corroborate the amendment's identity. A public legal catalogue search result exposes a row titled “Law No. 16 of 2008 amending Law No. 26 of 1991 concerning Social Insurance” with a PDF label. However, opening the catalogue page in this pass rendered zero records and no direct PDF URL or bytes were available. The amendment text and amended articles remain unverified.
+
+### 13.2 2016 instrument
+The Ministry of Justice Circular No. 14/2017 reference to Decree/Law No. 135/2016 remains a candidate lead. Searches did not retrieve the full instrument. No relationship to ISSA's 2016 amendment entry, Law No. 26/1991, or Aden territorial applicability is established.
+
+### 13.3 LawsMD volume 49
+The Ministry of Legal Affairs volume 49 catalogue URL could not be opened. The title and catalogue reference are known, but no page of the actual compilation was inspected. Its contents cannot be treated as a consolidated legal source.
+
+### 13.4 Executive regulation
+The searches did not locate the decree or full executive regulation for Law No. 26/1991. Article 115 of the base law remains the identified statutory authority. The 1992 executive regulation reference for Law No. 25/1991 is a different public-sector scheme and is not a substitute.
+
+### 13.5 Gazette archival route
+A 24 August 2026 report by the General Corporation for Schoolbook Printing corroborates that the Ministry of Legal Affairs contracted in August 2024 for printing Gazette issues for 2015–2020 and completed the requested quantities ahead of the 20 August 2026 re-issuance event. This strengthens the route for requesting physical/certified issue copies, but it does not establish a public digital archive or the presence of the 2008/2016 social-insurance instruments in the printed set.
+
+### 13.6 Added discrepancies
+| ID | Topic | Evidence / limitation | Handling |
+|---|---|---|---|
+| WEB-DIFF-020 | Law 16/2008 retrieval | ILO/NIC identify the instrument; public catalogue search index lists PDF but rendered catalogue page returns zero records and no file bytes | Keep amendment text unknown |
+| WEB-DIFF-021 | Decree/Law 135/2016 | Cited by MOJ Circular 14/2017; full text not found | Candidate only; no jurisdiction or amendment classification |
+| WEB-DIFF-022 | LawsMD volume 49 | Archive URL inaccessible; actual pages not inspected | Do not infer consolidated text/regulation |
+| WEB-DIFF-023 | Gazette archive | Printing activity for 2015–2020 corroborated; no historic digital issue index retrieved | Request certified archive/index |
+| WEB-DIFF-024 | Law 26 executive regulation | Article 115 requires regulation; implementing instrument not located | Evidence gap, not proof of non-existence |
+
+### 13.7 Added sources
+- Yemen NIC, Law 16/2008 announcement: https://www.yemen-nic.info/news/detail.php?ID=17147&login=yes
+- ILO NATLEX, Law 16/2008 metadata: https://www.ilo.org/dyn/natlex/natlex4.detail?p_classcount=11&p_classification=15&p_count=89&p_country=YEM&p_isn=49356&p_lang=en
+- Public legal catalogue, Law 16/2008 listing: https://www.yemencg.com/yc2001-2023.html
+- MOJ Circulars archive, Circular 14/2017: https://www.moj.gov.ye/CircularsMD/1#page=171
+- MOJ LawsMD volume 49: https://moj.gov.ye/LawsMD/23#page=35
+- General Corporation for Schoolbook Printing, 24 August 2026: https://gcsbpp-aden.com/?p=1347
+- SABA, 20 August 2026: https://www.sabanew.net/story/ar/151088?ocid=Nabd_App
+
+**Decision:** do not close the legal discovery gate or activate any contribution, penalty, eligibility, wage-base, or benefit formula on the current evidence.
