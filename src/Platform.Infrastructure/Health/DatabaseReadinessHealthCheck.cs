@@ -33,7 +33,7 @@ public sealed class DatabaseReadinessHealthCheck(
                 ? HealthCheckResult.Healthy("PostgreSQL is reachable.")
                 : HealthCheckResult.Unhealthy("PostgreSQL is not reachable.");
         }
-        catch (Exception)
+        catch (Exception) when (!cancellationToken.IsCancellationRequested)
         {
             return HealthCheckResult.Unhealthy("PostgreSQL readiness check failed.");
         }
