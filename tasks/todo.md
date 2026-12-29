@@ -55,3 +55,22 @@
 - [ ] Obtain an official Gazette copy of Law No. 13 bis/2013 and verify its exact promulgation and publication dates; the institution-hosted PDF's date line appears blank.
 - [ ] Validate Sana'a 2013 Articles 31–34 (separate branch accounts, integrated insurance information system, electronic archive provenance, and security) against the official Gazette and implementing regulations.
 - [ ] Locate the executive regulations required by Law 13 bis/2013 Article 127 and the corresponding applicable Aden executive regulations.
+
+
+## Legal instrument search update — 30 December 2026
+
+- [x] Confirm the identity and date metadata for Law No. 16/2008.
+  - Evidence: ILO NATLEX identifies Law No. 16 of 2008 dated 15 April 2008 as amending Law No. 26/1991; Aden institution history independently states the same amendment relationship.
+  - Limitation: full amendment text and Gazette issue/pages remain unavailable in the reviewed sources.
+- [x] Confirm that ISSA reports a 2016 amendment associated with Law No. 26/1991.
+  - Evidence: ISSA 2018 and 2022 country profiles.
+  - Limitation: instrument number, title, date, text, affected articles, and territorial scope remain unidentified.
+- [x] Identify the statutory provisions requiring executive regulations.
+  - Evidence: Law 26/1991 Article 115; Law 13 bis/2013 Article 127.
+  - Limitation: corresponding implementing decrees/regulations were not located in this public-search pass.
+- [ ] Obtain certified Gazette copy of Law No. 16/2008 and map all amended articles against Law No. 26/1991.
+- [ ] Identify the 2016 instrument from primary Gazette / Ministry / institution records; verify whether it is a formal amendment and determine territorial scope.
+- [ ] Obtain the Republican Decree and full executive regulation for Law No. 26/1991, plus every amendment/circular applicable in Aden.
+- [ ] Obtain the Republican Decree and full executive regulation required by Law 13 bis/2013 Article 127, with official Gazette provenance; maintain this as a separate Sana'a profile.
+- [ ] Obtain and catalogue current Aden board decisions, ministerial circulars, forms, contribution instructions, and benefit-processing procedures with issue dates and legal authority.
+- [ ] Build an article-by-article amendment matrix only after primary instrument texts are obtained; keep unresolved provisions explicitly marked and non-executable.
