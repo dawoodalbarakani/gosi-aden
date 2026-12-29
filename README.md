@@ -82,21 +82,38 @@ No country's contribution rate, wage base, eligibility rule, pension formula, pe
 
 ## Developer quickstart
 
-Prerequisites: .NET 10 SDK.
+Prerequisites: .NET 10 SDK, PostgreSQL 17+ for the API, and Node.js 22+ with npm for the web application.
 
 ```bash
 dotnet restore SocialInsurance.sln
 dotnet build SocialInsurance.sln --configuration Release
 dotnet test SocialInsurance.sln --configuration Release
 dotnet run --project src/Platform.Api/Platform.Api.csproj
+
+cd apps/web
+npm install
+npm run dev
 ```
 
 Initial platform endpoints:
-- `GET /health/live` — process liveness.
-- `GET /health/ready` — initial readiness probe.
+- `GET /health/live` — process liveness, independent of PostgreSQL.
+- `GET /health/ready` — readiness; HTTP 503 until PostgreSQL is configured and reachable.
 - `GET /api/v1` — product metadata and single-institution deployment mode.
+- `GET /openapi/v1.json` — generated OpenAPI document.
 
-The current API slice is a platform bootstrap skeleton only. It does not yet persist institution setup, authenticate users, or execute legal or financial operations. Do not expose it as a production service.
+The API now has an EF Core/Npgsql persistence foundation and an initial installation/institution schema migration. Institution provisioning, identity, authorization, audit persistence and operational insurance modules remain in progress. The web app is an Arabic RTL design preview and is not yet connected to API data. Do not expose the current slice as a production service.
+
+## Web application
+
+The Next.js application is located in `apps/web`. It uses React, TypeScript, Tailwind CSS v4 and shadcn/ui-compatible components. The current Arabic RTL dashboard is a clearly labelled design preview; its status indicators are not live data.
+
+```bash
+cd apps/web
+npm install
+npm run lint
+npm run typecheck
+npm run build
+```
 
 ## Current implementation gate
 
