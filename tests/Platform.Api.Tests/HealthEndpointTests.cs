@@ -22,11 +22,11 @@ public sealed class HealthEndpointTests : IClassFixture<WebApplicationFactory<Pr
     }
 
     [Fact]
-    public async Task Ready_endpoint_returns_success_when_required_configuration_is_valid()
+    public async Task Ready_endpoint_returns_unavailable_when_postgresql_is_not_configured()
     {
         using var response = await _client.GetAsync("/health/ready");
 
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
     }
 
     [Fact]
