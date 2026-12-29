@@ -53,3 +53,57 @@
 ## ADR-008 — Public repository without an open-source license
 
 The repository is intentionally public, but no license has been selected or granted. Public visibility alone does not grant reuse rights. No confidential information or real operational records belong here.
+
+
+## ADR-009 — One institution per installation (single-tenant product)
+
+**Status:** Accepted product direction.
+
+**Decision:** Every deployed installation serves exactly one social-insurance institution. That institution may contain multiple branches, departments, service centres, funds, and organizational units. The application is not a shared multi-tenant SaaS runtime and does not host unrelated institutions as tenants in one database.
+
+**Rationale:** The product must be reusable by institutions in different countries while preserving operational, legal, security, and data ownership boundaries. Reuse is achieved through configuration and independent deployment, not tenant multiplexing.
+
+**Consequences:**
+- No tenant_id-based isolation model is required for unrelated institutions.
+- Institution identity is a singleton installation profile, not a tenant selector.
+- Branches, departments, funds, employer establishments, and service offices remain first-class organizational dimensions within that one institution.
+- Each institution receives its own database, secrets, identity configuration, storage, backups, and deployment lifecycle.
+- Optional modules can be enabled/disabled through controlled feature configuration, with dependency validation and migration compatibility.
+- Reusing the product for another institution means provisioning a separate installation and loading a different institution profile and rule packs.
+
+## ADR-010 — Jurisdiction-neutral core with configurable institutional policy
+
+**Status:** Accepted product direction.
+
+**Decision:** Keep universal social-insurance concepts in the core domain; store country-, jurisdiction-, and institution-specific rules as versioned configuration/rule packs with effective dates, provenance, approval, and tests.
+
+**Configuration domains include:**
+- Institution profile, country, subnational jurisdiction, time zone, calendar, languages, locale, currency and number/date formats.
+- Legal instruments, insurance branches, covered populations, contribution payers/rates/bases/caps, eligibility, benefit formulas, waiting periods, ceilings, rounding, retroactivity and transitional rules.
+- Organization structure, branch boundaries, numbering schemes, role/approval matrices, workflow states, service targets and document templates.
+- Enabled modules, optional features, integration endpoints/providers, notification channels, branding, retention, and reporting dimensions.
+
+**Constraints:**
+- No Yemen, Saudi, Egypt, GCC, or other country's law is hardcoded as a global default.
+- Rule packs are immutable once activated; changes create a new version with an effective date and approval evidence.
+- Rule evaluation must be explainable and reproducible against the exact rule-pack version used.
+- Formula/rule configuration is validated and sandbox-tested; arbitrary unsafe code execution is not permitted.
+- Generic product implementation and tests use synthetic fixtures and neutral example rules.
+- Live legal calculations and financial postings require institution-specific rule approval and controlled activation.
+
+## ADR-011 — Configurable modules and capability licensing-free activation
+
+**Status:** Accepted product direction.
+
+**Decision:** Provide a module catalogue with dependency-aware enablement. Each installation activates the modules required by its institution. Disabling a module must not silently delete its data; module retirement uses an explicit migration and retention policy.
+
+**Initial module groups:**
+1. Core platform: institution setup, identity, organization, roles, audit, configuration.
+2. Insurance operations: employers, insured persons, employment periods, wages, contributions and collections.
+3. Benefits: pensions, disability, death/survivor benefits, lump sums, grants and optional insurance.
+4. Compliance: inspections, violations, objections, disputes and enforcement.
+5. Service delivery: case management, documents, portals, mobile, notifications and certificates.
+6. Enterprise: finance, treasury, accounting, HR, procurement, assets, archive and investment administration.
+7. Intelligence and integration: APIs, banks, government integrations, reporting, actuarial extracts and analytics.
+
+**Implementation guidance:** Feature flags are controlled configuration, not a substitute for authorization. Every enabled module must declare dependencies, permissions, migrations, navigation entries, APIs, background jobs, and data-retention behavior.
