@@ -52,20 +52,21 @@ public static class ModuleLifecycleService
             return new(false, diagnostics);
         }
 
-        if (request.TargetState is ModuleLifecycleState.Installed or ModuleLifecycleState.Active &&
-            !request.DependenciesResolved)
+        var requiresDependencies = request.TargetState is ModuleLifecycleState.Installed or ModuleLifecycleState.Active;
+        var requiresMigrationPlan = request.TargetState is ModuleLifecycleState.Installed or ModuleLifecycleState.Active or ModuleLifecycleState.Retired;
+        var requiresApproval = request.TargetState is ModuleLifecycleState.Active or ModuleLifecycleState.Retired;
+
+        if (requiresDependencies && !request.DependenciesResolved)
         {
             diagnostics.Add(new("MODULE_DEPENDENCIES_UNRESOLVED", "Required module dependencies are not satisfied."));
         }
 
-        if (request.TargetState is ModuleLifecycleState.Installed or ModuleLifecycleState.Active or ModuleLifecycleState.Retired &&
-            !request.MigrationPlanReady)
+        if (requiresMigrationPlan && !request.MigrationPlanReady)
         {
             diagnostics.Add(new("MODULE_MIGRATION_PLAN_REQUIRED", "A reviewed migration or retirement plan is required."));
         }
 
-        if (request.TargetState is ModuleLifecycleState.Active or ModuleLifecycleState.Retired &&
-            !request.ApprovalGranted)
+        if (requiresApproval && !request.ApprovalGranted)
         {
             diagnostics.Add(new("MODULE_APPROVAL_REQUIRED", "The requested lifecycle change requires explicit approval."));
         }
