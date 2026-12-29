@@ -138,3 +138,20 @@
 - [ ] Obtain written approval of the Aden legal baseline and a signed rule inventory before Phase 0 exit or Phase 1 implementation.
 
 **Phase 0 remains in progress.** Public-source research is substantially catalogued, but certified legal evidence, institutional process-owner validation, data/system inventory, security/hosting approval, and formal steering authorization remain outstanding.
+
+
+## Additional Law 26/1991 article findings — 30 December 2026
+
+- [x] Inspect a full-text public mirror of Law 26/1991 beyond the previously reviewed rate articles.
+  - Findings: Articles 3, 6, 14–22, 90–105 provide additional coverage, wage declaration, payment, penalty, beneficiary notification, dispute/limitation, and inspection provisions.
+  - Limitation: mirror is not a certified Gazette copy; post-2008 status remains unknown.
+- [x] Record the Article 6 employer-size conflict.
+  - Evidence: public 1991 text states an initial five-worker threshold with ministerial expansion; Aden public procedure page states one or more workers.
+  - Action: added WEB-DIFF-025; do not configure coverage scope until amended law and ministerial decisions are obtained.
+- [x] Clarify the “5” additional amount.
+  - Evidence: Article 21 of the public 1991 text explicitly says 5% of due contributions for specified under-registration / false wage/date cases.
+  - Limitation: confirm current post-2008 wording and cap from certified text.
+- [x] Compare Article 91 marriage-notification provision with Decree/Law 135/2016 Article 110(1) quoted in MOJ Circular 14/2017.
+  - Result: similar duty appears in both references; this does not establish that 135/2016 amends Law 26/1991.
+- [ ] Obtain certified Gazette scan to resolve Article 20 late-charge text (public mirror extracts “31%”; Aden page states 3%).
+- [ ] Verify Article 6 threshold, Article 21 additional amount, Article 90 benefit-payment timing, and Articles 91–105 against Law 16/2008 and later binding instruments.
