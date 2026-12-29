@@ -23,7 +23,7 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions
     Predicate = check => check.Tags.Contains("ready")
 });
 
-var api = app.MapGroup("/api/v1").WithOpenApi();
+var api = app.MapGroup("/api/v1");
 
 api.MapGet("/", () => TypedResults.Ok(new
 {
