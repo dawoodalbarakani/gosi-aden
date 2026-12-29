@@ -23,6 +23,21 @@ public sealed class ModuleLifecycleServiceTests
     }
 
     [Fact]
+    public void Installation_requires_explicit_approval()
+    {
+        var result = ModuleLifecycleService.Evaluate(new ModuleLifecycleRequest(
+            ModuleLifecycleState.NotInstalled,
+            ModuleLifecycleState.Installed,
+            DependenciesResolved: true,
+            MigrationPlanReady: true,
+            ApprovalGranted: false,
+            HasActiveDependents: false));
+
+        Assert.False(result.IsAllowed);
+        Assert.Contains(result.Diagnostics, x => x.Code == "MODULE_APPROVAL_REQUIRED");
+    }
+
+    [Fact]
     public void Retirement_is_blocked_when_active_modules_depend_on_it()
     {
         var result = ModuleLifecycleService.Evaluate(new ModuleLifecycleRequest(
