@@ -359,3 +359,34 @@ A 24 August 2026 report by the General Corporation for Schoolbook Printing corro
 - SABA, 20 August 2026: https://www.sabanew.net/story/ar/151088?ocid=Nabd_App
 
 **Decision:** do not close the legal discovery gate or activate any contribution, penalty, eligibility, wage-base, or benefit formula on the current evidence.
+
+
+## 14. Full public-text review of Law 26/1991 — 30 December 2026
+
+A non-certified public legal mirror provides the full 117-article text of Law No. 26/1991. It is useful for locating provisions and article references, but it is not a substitute for a certified Official Gazette copy.
+
+### 14.1 New material findings
+- **Article 3:** private-sector coverage includes workers aged 15 and above.
+- **Article 6:** the public 1991 text initially applies both insurance branches to employers using five or more workers; smaller employers are to be included on dates set by ministerial decision. This conflicts with the Aden institution's current page, which states coverage for employers using one or more workers. Record as **WEB-DIFF-025**. The post-2008 legal position is unknown.
+- **Article 14:** January wage is the annual contribution assessment basis; a worker joining after January is assessed on the joining wage through the following January.
+- **Article 17:** employers must submit detailed names and wages on prescribed forms and keep matching records; the institution may assess on investigation where records are missing or inaccurate.
+- **Article 19:** contributions fall due on the first day of the following month and must be paid within 15 days.
+- **Article 21:** the base text expressly states an additional amount of 5% of due contributions for failure to insure all/some workers or reporting false wages / joining dates. This likely explains the Aden website's isolated “5” figure. It does not establish that the provision remained unchanged after 2008.
+- **Article 20:** the public mirror extraction displays “31%” per month/part-month, while the Aden institution page says 3%. Treat this as a source/OCR ambiguity; do not silently correct it to 3% or configure either figure until the certified text is checked.
+- **Article 22:** includes a possible exemption/relief mechanism for additional amounts and late charges in specified circumstances.
+- **Article 90:** the text states a four-week processing/payment period for complete pension/compensation applications and an additional 1% per day for delay, subject to a cap. Confirm whether amended and currently applied.
+- **Article 91:** includes marriage notification by competent documentation authorities, employer notification when employing pensioners/beneficiaries, and beneficiary reporting of changes affecting entitlement.
+- **Articles 92–100:** contain disputes, limitation, prescription and recovery provisions.
+- **Articles 104–105:** describe inspection powers, access to employer records, requests for information, and inspector confidentiality.
+
+### 14.2 Decree/Law 135/2016 comparison — WEB-DIFF-026
+The MOJ Circular 14/2017 cites Article 110(1) of a Social Insurance Law issued by Decree No. 135/2016 for marriage notifications. Article 91 of the public Law 26/1991 text already includes a similar duty. This parallel does not establish that the 2016 instrument amended Law 26/1991; it could be a separate regime or a later restatement. The instrument's issuer, full text, territorial scope and relationship to ISSA's 2016 entry remain unverified.
+
+### 14.3 Added source
+- Public full-text mirror of Law 26/1991: https://www.yemenilaw.com/library/yemeni-laws/qanun-altaminat-alijtimaiya/
+- Full text was opened and inspected at Article 6, Articles 14–22, Articles 27–28, Articles 49–50, Articles 90–105.
+- Yemen NIC official-public law record: https://yemen-nic.info/db/laws_ye/detail.php?ID=11294
+- Aden institution employer procedure page: https://gcss-yemen.org/%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-%D9%84%D8%B5%D8%A7%D8%AD%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84/
+- MOJ Circular 14/2017: https://www.moj.gov.ye/CircularsMD/1#page=171
+
+**Interpretation guardrail:** this discovery improves article-level traceability but does not close the legal gate. All base-text provisions remain historical until compared with certified amendments and current Aden instructions.
