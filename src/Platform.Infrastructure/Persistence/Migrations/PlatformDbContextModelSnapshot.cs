@@ -10,7 +10,7 @@ public sealed class PlatformDbContextModelSnapshot : ModelSnapshot
 {
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
-        modelBuilder.HasAnnotation("ProductVersion", "10.0.0");
+        modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
         modelBuilder.Entity<InstallationRecord>(entity =>
         {
