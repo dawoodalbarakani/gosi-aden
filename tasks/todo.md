@@ -193,3 +193,18 @@
 - [ ] Convert the conceptual configuration aggregates and module manifests into reviewed API contracts and PostgreSQL schema design.
 - [ ] Define the exact .NET LTS, EF Core, PostgreSQL and frontend versions at implementation kickoff using current official documentation.
 - [ ] Build generic platform foundation with synthetic fixtures only after the product architecture review gate; keep institution-specific rule packs and financial posting disabled.
+
+
+## Data model and API contract baseline — 30 December 2026
+
+- [x] Define PostgreSQL logical model for installation, singleton institution profile, localization, calendar, currency, numbering, organization, configuration packages, module lifecycle, legal rules and workflows.
+  - Evidence: `docs/phase-0/16-configuration-data-model.md`.
+  - Verification: reviewed singleton uniqueness, typed configuration sections, immutable versions, exact decimal money, append-only evidence and migration sequence.
+- [x] Define REST API contract baseline for bootstrap, institution setup, configuration lifecycle, modules, legal rule packs, workflow definitions/instances, organization and localization.
+  - Evidence: `docs/phase-0/17-configuration-api-contracts.md`.
+  - Verification: reviewed versioning, permissions, ETags, idempotency, Problem Details and no tenant routing.
+- [x] Link the data model and API contract documents from README.
+- [ ] Review logical schema with backend/database engineering before generating EF Core migrations.
+- [ ] Produce formal OpenAPI 3.1 YAML and validate it with an OpenAPI validator.
+- [ ] Define API contract tests and authorization matrix for each high-impact command.
+- [ ] Define PostgreSQL migration and backup/restore verification strategy.
