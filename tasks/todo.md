@@ -208,3 +208,17 @@
 - [ ] Produce formal OpenAPI 3.1 YAML and validate it with an OpenAPI validator.
 - [ ] Define API contract tests and authorization matrix for each high-impact command.
 - [ ] Define PostgreSQL migration and backup/restore verification strategy.
+
+
+## Initial generic platform code slice — 30 December 2026
+
+- [x] Add integration tests first for liveness, readiness and product identity endpoints.
+- [x] Add .NET 10 solution and shared build configuration.
+- [x] Add ASP.NET Core API project with health and product metadata endpoints.
+- [x] Add platform abstractions for versioned configuration packages and module lifecycle/catalogue.
+- [x] Add GitHub Actions CI workflow for restore, build and test.
+- [ ] Run the solution build and tests on GitHub Actions and resolve any failures.
+- [ ] Add configuration validation and module dependency-resolution services with unit tests.
+- [ ] Add EF Core + PostgreSQL persistence after verifying provider compatibility and implementing migration tests.
+- [ ] Add installation bootstrap persistence with database-enforced singleton institution profile.
+- [ ] Add authentication and authorization before exposing administrative configuration endpoints.
