@@ -36,3 +36,12 @@
 - [ ] Finalize PRD, module specifications, ADRs, delivery roadmap, and Phase 0 exit approval.
   - Acceptance: signed steering approval.
   - Verify: approval record.
+
+
+## Additional research tasks added — 30 December 2026
+
+- [ ] Verify the age threshold conflict (Aden website: 15; Sana'a Law 13 bis/2013 and guide: 18) against certified texts and applicable amendments.
+- [ ] Verify all statutory financing components by insurance branch, including the 4% work-injury component and 9% + 6% old-age/disability/death components in the published Law 26/1991 text, and the 2% + 11% + 7% + 1% components indexed in the Sana'a 2013 law PDF.
+- [ ] Obtain and inspect the full Law No. 16/2008 amendment and identify the 2016 amendment referenced by ISSA, including the exact instrument and territorial applicability.
+- [ ] Resolve the Aden website's Law No. 17/1987 versus Law No. 16/1987 founding-law reference against archival Gazette records.
+- [ ] Confirm whether Aden's per-branch employer registration rule and Form No. 1 are supported by current regulations and official forms.
