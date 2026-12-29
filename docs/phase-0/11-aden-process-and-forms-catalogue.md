@@ -128,3 +128,18 @@ Request from Aden institution Legal Affairs, Operations, Contributions, Benefits
 - [ ] Process owners sign off current-state maps before Phase 0 exit.
 
 **Decision:** This catalogue is sufficient to structure stakeholder discovery, but not sufficient to implement live workflows. Phase 0 remains in progress pending official forms, process walkthroughs and legal validation.
+
+
+## 10. Additional process implications from the public Law 26/1991 text
+
+These are discovery implications only; current powers and deadlines must be confirmed against certified amendments and current Aden delegations.
+
+- **Employer-size eligibility:** the public 1991 Article 6 has an initial five-worker threshold with expansion to smaller employers by ministerial decision, while the Aden public procedure page says one or more workers. The enrolment workflow must support configurable, effective-dated coverage scopes only after legal approval.
+- **Payroll declaration:** Article 17 requires detailed worker names and wages on prescribed forms, matching employer books and records. This supports a declaration intake, evidence attachment, validation, exception and assessment workflow.
+- **Employer records / assessment:** Article 17 allows institutional assessment based on investigation where employer records are absent or inaccurate. Current legal authority, evidence standards, and review rights must be confirmed.
+- **Payment cycle:** Article 19's 15-day payment window is reflected on the Aden page, but remains subject to amendment review.
+- **Additional amount:** Article 21 of the public 1991 text explicitly says 5% of due contributions for specified under-registration / false-wage/date cases. Treat this as historical text; do not activate it until current legal confirmation.
+- **Late charge:** Article 20 extraction is ambiguous (“31%”) versus 3% on Aden's page. No charge calculation may be configured.
+- **Beneficiary changes:** Article 91 and MOJ Circular 14/2017 suggest marriage-status notifications and beneficiary change reporting as possible case-management / data-exchange workflows. Verify the 135/2016 instrument and Aden applicability before integrating civil-registration data.
+- **Inspection:** Articles 104–105 describe access to employer records, information requests, and inspector confidentiality. The institution must provide current inspector appointments, delegations, manual, visit forms, and legal safeguards before an inspector module is scoped as an operational authority.
+- **Benefit service timing / disputes:** Article 90 contains a four-week processing statement in the public text; Articles 92–100 contain dispute and limitation provisions. These must be checked against amended law and current procedures before service timers or legal deadlines are configured.
