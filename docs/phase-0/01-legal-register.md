@@ -62,3 +62,30 @@ No contribution rate, wage base, penalty, benefit formula, eligibility condition
 **Gate owner:** Authorized legal affairs function for the relevant institutional jurisdiction.  
 **Required evidence:** Certified laws and amendments, regulations, official circulars, and a signed applicability matrix.  
 **Exit condition:** Written approval of the jurisdiction-specific legal baseline and rule inventory.
+
+
+## 8. Additional source findings — 30 December 2026
+
+### 8.1 Age threshold conflict
+The Aden employer-insurance page states that the covered worker must be at least 15 years old and no more than 60 years old. The Sana'a contribution guide and the published text of Law No. 13 bis/2013 state a minimum age of 18 years (with a maximum of 60 in the guide). This is a material eligibility conflict. Do not implement a single global minimum age; the applicable rule must be established by jurisdiction, covered population, legal instrument, and effective date.
+
+### 8.2 Work-injury branch and contribution base
+The publicly indexed text of Law No. 26/1991 hosted by the Yemen National Information Center identifies two insurance branches in Article 1: work injury, and old age/disability/death. Article 27 states a 4% employer contribution for work-injury insurance; Article 49 separately states 9% employer plus 6% insured-person contributions for old-age/disability/death insurance. Accordingly, the 15% displayed on the Aden employer page appears to describe the latter branch only and should not be assumed to represent the entire statutory insurance financing burden. The current applicability of each branch, any amendments, and actual Aden collection practice require legal confirmation.
+
+The Sana'a Law No. 13 bis/2013 PDF search-indexed text separately identifies a 2% work-injury contribution and 11% employer + 7% insured-person contributions for old-age/disability/death, alongside a 1% treasury contribution. These are distinct statutory financing components and must not be collapsed into the simplified 18% employer/worker split shown on the service page. Validate the full law, schedules, subsequent amendments, and current implementation before configuring any rates.
+
+### 8.3 Employer branch registration
+The Aden employer page states that where an employer has multiple branches, each branch is treated independently and must submit Form No. 1 (establishment registration request). This should be captured as an observed Aden workflow requirement, not generalized to Sana'a without evidence. The same page lists registration evidence, payroll records, identity documents, field inspection, establishment/insured-person numbers, insurance cards, and monthly assessment decisions.
+
+### 8.4 Founding-year inconsistency
+The Aden homepage describes the institution as established under Law No. 17 of 1987, while other historical descriptions and the Law No. 26/1991 text refer to Law No. 16 of 1987 as the prior social-insurance law. This is an internal source inconsistency requiring archival verification; do not resolve it by assumption.
+
+### 8.5 Additional primary/official-public sources
+- Yemen National Information Center, published text of Law No. 26/1991: https://yemen-nic.info/db/laws_ye/detail.php?ID=11294
+- ILO NATLEX metadata for Law No. 26/1991 and amendment Law No. 16/2008: https://www.ilo.org/dyn/natlex/natlex4.detail?p_classcount=11&p_classification=15&p_count=89&p_country=YEM&p_isn=49356&p_lang=en
+- Sana'a Law No. 13 bis/2013 PDF: https://gcss.ye/wp-content/uploads/2020/09/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9-2013%D9%85.pdf
+- Sana'a contribution guide: https://gcss.ye/guides-of-sub/
+- Sana'a contribution guide PDF: https://gcss.ye/wp-content/uploads/2020/09/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA.pdf
+
+### 8.6 Rule-engine implications
+The rule catalogue must model insurance branch as a first-class dimension. Each rate component must carry payer, base, jurisdiction, covered population, branch, instrument/article, effective period, and approval status. The calculation engine must support multiple concurrent financing components (for example, a work-injury contribution plus an old-age/disability/death contribution) without assuming the public-facing headline percentage is the complete statutory rate.
