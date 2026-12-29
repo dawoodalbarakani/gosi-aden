@@ -52,7 +52,8 @@ public static class ModuleLifecycleService
             return new(false, diagnostics);
         }
 
-        if (!request.DependenciesResolved)
+        if (request.TargetState is ModuleLifecycleState.Installed or ModuleLifecycleState.Active &&
+            !request.DependenciesResolved)
         {
             diagnostics.Add(new("MODULE_DEPENDENCIES_UNRESOLVED", "Required module dependencies are not satisfied."));
         }
