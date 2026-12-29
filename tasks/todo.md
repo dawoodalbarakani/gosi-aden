@@ -155,3 +155,19 @@
   - Result: similar duty appears in both references; this does not establish that 135/2016 amends Law 26/1991.
 - [ ] Obtain certified Gazette scan to resolve Article 20 late-charge text (public mirror extracts “31%”; Aden page states 3%).
 - [ ] Verify Article 6 threshold, Article 21 additional amount, Article 90 benefit-payment timing, and Articles 91–105 against Law 16/2008 and later binding instruments.
+
+
+## Product direction correction — single-institution configurable system
+
+- [x] Confirm deployment scope: one institution per independent installation; no multi-tenant shared SaaS.
+- [x] Confirm product reuse model: reusable core + institution profile + jurisdiction-specific versioned rule packs + optional modules.
+- [ ] Define the institution setup wizard and singleton institution profile schema.
+- [ ] Define jurisdiction/localization settings: country, subnational jurisdiction, language, locale, time zone, calendar, currency, number/date formats.
+- [ ] Define module catalogue, dependency graph, feature activation and safe module retirement.
+- [ ] Define configurable policy domains: contribution branches, payer shares, wage bases, caps, eligibility, benefit formulas, waiting periods, rounding, retroactivity, workflow and approval matrix.
+- [ ] Define rule-pack lifecycle: draft, validate, simulate, legal review, approve, schedule, activate, supersede, archive.
+- [ ] Define safe formula DSL / expression evaluator with no arbitrary code execution.
+- [ ] Define organization configuration for headquarters, branches, departments, service centres and funds inside the single institution.
+- [ ] Define installation isolation: separate database, storage, secrets, identity configuration, backups and deployment for each institution.
+- [ ] Reclassify Yemen-specific legal research as an optional reference configuration pack; it must not block universal product development or become global defaults.
+- [ ] Update all product docs to remove multi-tenant and Aden-only assumptions.
