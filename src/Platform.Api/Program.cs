@@ -4,6 +4,7 @@ using SocialInsurance.Platform.Infrastructure;
 using SocialInsurance.Platform.Api.Contracts;
 using SocialInsurance.Platform.Abstractions.Configuration;
 using SocialInsurance.Platform.Application.Configuration;
+using SocialInsurance.Platform.Application.Institution;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IConfigurationPayloadValidator, InstitutionConfigurationPayloadValidator>();
 builder.Services.AddSingleton<ConfigurationPackageValidationService>();
+builder.Services.AddScoped<InstitutionSetupService>();
 builder.Services.AddHealthChecks()
     .AddCheck("self", () => HealthCheckResult.Healthy(), tags: ["live"]);
 builder.Services.AddPlatformInfrastructure(builder.Configuration);
