@@ -190,3 +190,45 @@ The Aden homepage says the institution was established under Law No. 17 of 1987,
 | WEB-DIFF-009 | Employer branch registration | Each branch stated to be separately registered using Form No. 1 | No matching rule confirmed in the reviewed Sana'a pages | Aden-specific workflow until independently verified |
 | WEB-DIFF-010 | Founding law reference | Aden homepage says Law 17/1987; history page refers to Law 16/1987 | Not resolved by reviewed Sana'a pages | Preserve conflicting source statements pending Gazette research |
 
+
+
+## 9. Article-level legal text inspection — 30 December 2026
+
+### 9.1 Law No. 26/1991 public text
+The Yemen National Information Center and Public Prosecutor legal-library versions expose the 1991 law's financing provisions:
+- Article 1 identifies work-injury and old-age/disability/death branches.
+- Article 27 states a 4% employer contribution for work-injury insurance and prohibits charging workers a share of that branch.
+- Article 28 permits a conditional halving of the work-injury rate for employers meeting specified care obligations and a possible doubling for specified safety failures.
+- Article 49 states 9% employer + 6% insured-person contributions for old-age/disability/death insurance.
+
+**Important qualification:** these are clauses in the publicly available base text. Since Law No. 16/2008 is a known amendment, none of these rates or conditions should be treated as the current Aden operational rule until the amendment and later instruments are checked against the relevant articles.
+
+### 9.2 Law No. 13 bis/2013 — PDF inspection
+The Sana'a-hosted PDF was opened and searched directly:
+- Articles 1–2: two branches, work injury and old age/disability/death.
+- Article 5: mandatory coverage includes private-sector workers aged 18 and over, plus the listed other categories.
+- Article 8: both branches apply to employers using one or more workers.
+- Article 9: mandatory insurance, fixed insured number/card, and a rule against charging the insured person insurance costs except where the law specifically provides.
+- Article 24: contributions fall due on the first day of the following month and are payable within 15 days; the article also specifies late-payment and additional penalties.
+- Articles 31–32: separate financial account for each branch; work injury funded at 2% by employers; old-age/disability/death funded at 11% employer + 7% insured person, with an additional 1% treasury contribution.
+- Articles 33–34: integrated insurance information system, electronic replacement of manual work, electronic archiving that records who archived and reviewed documents, information security, and statutory control over changes to legal data-processing rules.
+- Article 128: repeals Law No. 26/1991 and its amendments under the 2013 law's own provisions.
+
+The PDF's promulgation date line appears blank in the hosted copy. Verify the date and publication against an official Gazette copy before treating this as a complete promulgation record.
+
+### 9.3 Amendment gap — Law No. 16/2008
+ILO NATLEX metadata identifies Law No. 16 of 2008, dated 15 April 2008, as amending Law No. 26/1991. A public legal catalogue lists the amendment title, but the full text was not retrieved. ISSA's 2018 and 2022 country profiles mention a 2016 amendment without identifying its instrument number in the reviewed pages. Therefore the 1991 text is not yet a consolidated/current text for Aden.
+
+### 9.4 New discrepancy / control entries
+| ID | Topic | Aden / 1991 public text | Sana'a / 2013 PDF | Project handling |
+|---|---|---|---|---|
+| WEB-DIFF-011 | Work-injury rate | 4% employer in Article 27 of 1991 base text; conditional reduction/increase in Article 28 | 2% employer in Article 32 | Do not activate Aden rate until 2008/2016 amendments are checked |
+| WEB-DIFF-012 | Branch financing | 4% work injury plus 9% + 6% old-age/disability/death in 1991 base text | 2% work injury plus 11% + 7% old-age/disability/death and 1% treasury in Article 32 | Model separate fund, payer, and branch components |
+| WEB-DIFF-013 | Separate branch ledgers | Not yet verified in the 1991 text reviewed | Article 31 requires a separate financial account for each insurance branch | Treat as an explicit Sana'a 2013 requirement; verify Aden rule |
+| WEB-DIFF-014 | Digital records / archives | Not yet verified in the 1991 text reviewed | Articles 33–34 specify integrated insurance information system, electronic archive provenance, security, and legislative change control | Map to system requirements for the Sana'a profile; verify Aden legal basis independently |
+| WEB-DIFF-015 | 2013 promulgation metadata | Not applicable | Hosted PDF has an apparently blank promulgation date line | Obtain Gazette copy and verify promulgation/publication date |
+
+### 9.5 Source-confidence note
+- The 1991 base text is available from the Yemen National Information Center and Public Prosecutor's legal library; ILO NATLEX corroborates the 2008 amendment's identity and date.
+- The 2013 PDF is hosted by the Sana'a institution and its text is directly searchable/openable. Its date line and official Gazette provenance still require confirmation.
+- The World Bank ESMF independently describes Law 26/1991 as amended by Law 16/2008 and references age-15 coverage; this is secondary corroboration, not the amendment text.
