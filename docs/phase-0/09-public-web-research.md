@@ -259,3 +259,48 @@ The ILO NATLEX amendment record is metadata. ISSA is a comparative country-profi
 - Public Prosecutor library / Gazette reference: https://www.agoye.gov.ye/page.php?id=314&lng=arabic
 - Law 13 bis/2013, Article 127: https://gcss.ye/law/
 - Public-sector Law 25/1991 history and Decree 125/1992 reference: https://gasspyemen.org/%D9%86%D8%A8%D9%80%D9%80%D9%80%D8%B0%D8%A9-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA/
+
+## 11. Current Aden operations and Gazette research — 30 December 2026
+
+### 11.1 Official Gazette channel
+SABA reports that the Ministry of Legal Affairs relaunched the Republic's Official Gazette in Aden on 20 August 2026 after more than 11 years of interruption. The announcement identifies the Gazette as the official publication channel for laws, decisions, regulations, and decrees and describes plans to improve digital archiving and access. No digital archive or historic 2008/2016 issue containing the social-insurance amendment was located in this pass.
+
+### 11.2 Law 16/2008 public announcement
+The Yemen National Information Center published a news item dated 20 April 2008 stating that Law No. 16/2008 amended Law No. 26/1991 on Social Insurance. ILO NATLEX identifies 15 April 2008 as the date of the amending text and associates it with YEM-2008-L-93411. Treat these as distinct source dates until the Gazette copy resolves promulgation/publication chronology.
+
+### 11.3 Current Aden employer procedure page — additional detail
+The current Aden employer page states:
+- Mandatory coverage for private-sector employers using one or more workers.
+- Each branch of a multi-branch employer is separately registered using Form No. 1.
+- Age range 15–60 on the page.
+- Contribution wage: basic wage plus fixed/permanent allowances; excludes incentive bonuses and additional wages.
+- Wage is assessed using January wages each year, or the initial joining wage if first enrolled after January; it is stated before deductions.
+- Old-age/disability/death contributions displayed as 15% total, split 9% employer and 6% worker.
+- Registration within two weeks from starting the establishment's activity, with supporting documents, signed/stamped forms, worker signature/fingerprint, field inspection, employer registration number, insured numbers/cards, and monthly assessment decisions.
+- Payment within 15 days of the following month; a 3% late charge per month or part-month capped at the contributions due.
+- The page prints an additional amount as “5” for specified under-registration / false-wage cases; the extracted text does not reliably show a percent sign or unit. Preserve it as a literal ambiguous source statement; do not interpret it as 5% without primary legal evidence.
+- Annual leave with pay remains contribution-bearing; for unpaid leave, the page describes a written request under which the insured person may pay both shares, otherwise the contribution is treated as stopped.
+- Contributions are calculated on full wage where the worker is suspended but receives full or partial wage.
+
+This page is a useful operational workflow catalogue, but its figures and legal statements remain subject to validation against the complete amended law, regulations, and circulars.
+
+### 11.4 Field inspection and enforcement
+A current Aden institution news item describes a field-inspection campaign targeting private and mixed-sector establishments, focusing on non-registration, stopped contributions, wage/contribution compliance, arrears, and enforcement under Law No. 26/1991. This supports requirements for inspection planning, establishment visits, findings, compliance remediation, arrears follow-up, and documented enforcement decisions. It does not independently establish penalty calculations or the full inspection procedure.
+
+### 11.5 Source extraction gap
+The Aden website exposes an “Announcements and Circulars” navigation item, but the linked page could not be opened by the browser in this pass. The news archive that was readable showed entries through February 2025 and did not expose a complete 2026 circular inventory. This is a retrieval limitation, not evidence that no circulars exist.
+
+### 11.6 New discrepancy / evidence controls
+| ID | Topic | Newly observed evidence | Handling |
+|---|---|---|---|
+| WEB-DIFF-016 | 2008 date chronology | ILO NATLEX gives 15 April 2008; Yemen NIC announcement is dated 20 April 2008 | Keep adoption/publication/announcement dates separate pending Gazette |
+| WEB-DIFF-017 | Additional employer penalty | Aden page extracts the amount as “5” without reliable unit/percent symbol | No formula or production configuration until legal text is verified |
+| WEB-DIFF-018 | Current inspection practice | Aden reports field inspection campaign under Law 26/1991 | Model workflow capability; do not infer penalty details |
+| WEB-DIFF-019 | Gazette access | Official Gazette re-issued in Aden on 20 August 2026; historic issue archive not located | Request official index and certified copies from Ministry of Legal Affairs |
+
+Sources:
+- Yemen NIC, Law 16/2008 announcement: https://www.yemen-nic.info/news/detail.php?ID=17147&login=yes
+- ILO NATLEX: https://www.ilo.org/dyn/natlex/natlex4.detail?p_classcount=11&p_classification=15&p_count=89&p_country=YEM&p_isn=49356&p_lang=en
+- SABA, Official Gazette re-issuance, 20 August 2026: https://www.sabanew.net/story/ar/151088?ocid=Nabd_App
+- Aden employer insurance page: https://gcss-yemen.org/%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-%D9%84%D8%B5%D8%A7%D8%AD%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84/
+- Aden field inspection campaign: https://gcss-yemen.org/%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9-%D8%B9%D8%AF%D9%86-%D8%AA%D8%AF%D8%B4%D9%86-%D8%AD%D9%85%D9%84%D8%A9-%D8%AA%D9%81%D8%AA%D9%8A%D8%B4-%D9%85%D9%8A/
