@@ -26,7 +26,11 @@ public sealed class HealthEndpointTests : IClassFixture<WebApplicationFactory<Pr
     {
         using var response = await _client.GetAsync("/health/ready");
 
-        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__Platform");
+        var expectedStatus = string.IsNullOrWhiteSpace(connectionString)
+            ? HttpStatusCode.ServiceUnavailable
+            : HttpStatusCode.OK;
+        Assert.Equal(expectedStatus, response.StatusCode);
     }
 
     [Fact]
