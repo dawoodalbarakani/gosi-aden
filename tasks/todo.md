@@ -93,3 +93,19 @@
 - [ ] Resolve the ambiguous “5” additional-amount statement on the Aden employer page against the exact legal article and current circular; do not interpret it as a percentage until verified.
 - [ ] Retrieve and catalogue the Aden “Announcements and Circulars” page and all linked files; the page was inaccessible in this browser pass.
 - [ ] Confirm current employer registration, annual wage declaration, unpaid-leave, suspension, arrears, and branch-registration forms with the Aden institution.
+
+## 2016 law and circular-source leads — 30 December 2026
+
+- [x] Locate a Ministry of Justice publication referring to a 2016 Social Insurance Law.
+  - Evidence: Circular No. 14/2017 cites Article 110(1) of a Social Insurance Law issued by Decree No. 135/2016.
+  - Limitation: full instrument, Gazette citation, relationship to ISSA's 2016 entry, and territorial scope remain unverified.
+- [x] Identify a circular that could otherwise be misclassified as a GOSI Aden instruction.
+  - Evidence: Circular No. 10/2009 directs urgent hearing of insurance disputes but expressly cites Law No. 25/1991 (public-sector Insurance and Pensions).
+  - Handling: keep separate from the Law 26/1991 private-sector profile unless another legal basis is established.
+- [x] Locate the Ministry of Legal Affairs' archived legal-book catalogue entry for the combined social-insurance / pensions volume.
+  - Evidence: LawsMD volume catalogue entry 49; Ministry introduction describes compilations of laws, amendments, regulations, and related instruments.
+  - Limitation: actual volume contents have not yet been retrieved or checked.
+- [ ] Obtain complete Decree/Law No. 135/2016 and Gazette issue; determine whether it is the 2016 amendment reported by ISSA or a separate regime.
+- [ ] Inspect Ministry of Legal Affairs LawsMD volume 49 and extract the complete Social Insurance Law section, amendment notes, and any executive regulation.
+- [ ] Confirm the legal and territorial applicability of Ministry of Justice Circular No. 14/2017 before including any survivor-benefit data exchange requirement in Aden specifications.
+- [ ] Keep Circular No. 10/2009 out of the Aden Law 26/1991 rules until its legal basis is independently verified.
