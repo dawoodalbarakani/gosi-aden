@@ -80,6 +80,24 @@ No country's contribution rate, wage base, eligibility rule, pension formula, pe
 - [Configuration and module data model](docs/phase-0/16-configuration-data-model.md)
 - [Configuration and module API contracts](docs/phase-0/17-configuration-api-contracts.md)
 
+## Developer quickstart
+
+Prerequisites: .NET 10 SDK.
+
+```bash
+dotnet restore SocialInsurance.sln
+dotnet build SocialInsurance.sln --configuration Release
+dotnet test SocialInsurance.sln --configuration Release
+dotnet run --project src/Platform.Api/Platform.Api.csproj
+```
+
+Initial platform endpoints:
+- `GET /health/live` — process liveness.
+- `GET /health/ready` — initial readiness probe.
+- `GET /api/v1` — product metadata and single-institution deployment mode.
+
+The current API slice is a platform bootstrap skeleton only. It does not yet persist institution setup, authenticate users, or execute legal or financial operations. Do not expose it as a production service.
+
 ## Current implementation gate
 
 Generic platform components, configuration schemas, module manifests, workflow infrastructure and safe rule-engine infrastructure may be implemented with synthetic fixtures. Institution-specific legal rule activation, contribution/benefit calculations and live financial posting remain disabled until the institution's sources, configuration, approvals and operational controls are validated.
