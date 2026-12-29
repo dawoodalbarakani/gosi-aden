@@ -40,7 +40,7 @@ public static class ModuleDependencyResolver
 
         foreach (var manifest in modules.Values)
         {
-            if (!Version.TryParse(manifest.Version, out var moduleVersion))
+            if (!Version.TryParse(manifest.Version, out _))
             {
                 diagnostics.Add(new(
                     "MODULE_VERSION_INVALID",
