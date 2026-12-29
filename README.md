@@ -54,6 +54,9 @@ The legal register in [docs/phase-0/01-legal-register.md](docs/phase-0/01-legal-
 - [Risk register](docs/phase-0/06-risk-register.md)
 - [Acceptance checklist](docs/phase-0/07-acceptance-checklist.md)
 - [Research sources](docs/research/sources.md)
+- [Public web research log](docs/phase-0/09-public-web-research.md)
+- [Legal article evidence matrix](docs/phase-0/10-legal-article-evidence-matrix.md)
+- [Aden process and forms catalogue](docs/phase-0/11-aden-process-and-forms-catalogue.md)
 
 ## Current gate
 
