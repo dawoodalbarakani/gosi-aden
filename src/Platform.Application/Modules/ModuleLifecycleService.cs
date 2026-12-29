@@ -54,7 +54,7 @@ public static class ModuleLifecycleService
 
         var requiresDependencies = request.TargetState is ModuleLifecycleState.Installed or ModuleLifecycleState.Active;
         var requiresMigrationPlan = request.TargetState is ModuleLifecycleState.Installed or ModuleLifecycleState.Active or ModuleLifecycleState.Retired;
-        var requiresApproval = request.TargetState is ModuleLifecycleState.Active or ModuleLifecycleState.Retired;
+        var requiresApproval = request.TargetState is ModuleLifecycleState.Installed or ModuleLifecycleState.Active or ModuleLifecycleState.Retired;
 
         if (requiresDependencies && !request.DependenciesResolved)
         {
