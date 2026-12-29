@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Activity, Building2, ClipboardList, FileSliders, FolderKanban, Gauge, Landmark, Settings2, ShieldCheck, Users } from "lucide-react";
 
 const sections = [
@@ -17,6 +20,7 @@ const sections = [
 ];
 
 export function Sidebar() {
+  const pathname = usePathname();
   return (
     <aside className="hidden min-h-screen w-72 shrink-0 border-l border-border bg-sidebar lg:flex lg:flex-col">
       <div className="flex h-20 items-center gap-3 px-6">
@@ -35,7 +39,7 @@ export function Sidebar() {
             <h2 className="mb-2 px-3 text-[11px] font-semibold tracking-wide text-muted-foreground">{section.label}</h2>
             <ul className="space-y-1">
               {section.items.map(({ label, href, icon: Icon }) => {
-                const active = href === "/";
+                const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
                 return <li key={href}><Link href={href} aria-current={active ? "page" : undefined} className={active ? "flex items-center gap-3 rounded-xl bg-primary/12 px-3 py-2.5 text-sm font-semibold text-primary" : "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"}><Icon className="size-[18px]" aria-hidden="true" />{label}</Link></li>;
               })}
             </ul>
