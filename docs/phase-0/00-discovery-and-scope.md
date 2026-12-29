@@ -1,15 +1,16 @@
-# Phase 0 — Discovery & Foundation
+# Product Discovery — Universal Social Insurance Management System
 
 **Status:** In progress  
-**Scope:** Full enterprise social-insurance platform and digital channels  
+**Scope:** Full reusable enterprise social-insurance platform and digital channels
+**Deployment tenancy:** One institution per independent installation; no shared multi-tenant runtime  
 **Hosting:** Hybrid direction; topology not yet approved  
 **Repository:** Public, documentation-only until approvals are complete
 
 ## 1. Product objective
 
-Establish a secure, auditable, bilingual digital platform to support the Aden institution's legally authorized social-insurance operations and self-service channels. The system must preserve insured persons' rights, provide traceable administrative decisions, and support controlled service delivery to individuals, employers, retirees, and beneficiaries.
+Establish a secure, auditable, configurable social-insurance management product that can be deployed independently for one institution in any country or jurisdiction. Each installation serves one institution, including its headquarters, branches, departments, employers, insured persons, retirees, and beneficiaries. The product must preserve insured persons' rights, provide traceable administrative decisions, and support controlled service delivery.
 
-The system is not a replacement for institutional policy-making. It must implement only rules that have been formally approved and mapped to authoritative legal instruments and effective dates.
+The product is not a replacement for institutional policy-making. It must separate universal domain capabilities from institution-configured policy. Each installation configures its own legislation, regulations, contribution schedules, eligibility, benefit formulas, workflow policies, and effective dates. Generic product development must not be blocked by missing legal documents for any one country; institution-specific rule activation remains controlled.
 
 ## 2. Stakeholders to identify and interview
 
@@ -71,9 +72,9 @@ No stakeholder has been interviewed as part of this repository's initial researc
 
 ## 6. Required discovery questions
 
-1. Which exact legal entity and administrative mandate is the target system serving?
-2. Which laws and amendments are currently applied by the Aden head office, and from which effective dates?
-3. Which regulations, board decisions, ministerial decisions, circulars, court rulings, and transitional instructions modify daily practice?
+1. Which institution is this installation configured for, and what is its mandate, jurisdiction, and operating model?
+2. Which laws, regulations, and approved internal policies should be loaded into this institution's rule pack?
+3. Which legal instruments and institutional decisions modify each configured rule, and what are their effective dates and approval records?
 4. Are there legacy systems, spreadsheets, registers, or parallel branch databases? Who owns each source?
 5. What are the official insured-number, employer-number, and claim-number formats?
 6. What is the authoritative identity evidence and duplicate-resolution procedure?
@@ -93,13 +94,13 @@ No stakeholder has been interviewed as part of this repository's initial researc
 - Existing records may be paper-based, digital, or mixed; actual condition and quality are unknown.
 - The institution will nominate legal, operational, data, security, and finance owners for formal sign-off.
 
-## 8. Definition of Phase 0 done
+## 8. Definition of product foundation done
 
 Phase 0 is complete only when:
-- Legal affairs supplies and signs off on the applicable legal baseline and rule inventory.
-- Process owners validate current-state workflows and exception paths.
-- Data owners approve the data inventory, identifiers, classification, retention, and migration principles.
-- IT/security approve the hosting boundary, threat model, identity model, backup, recovery, and integration controls.
-- Finance/actuarial owners approve the financial control model and the process for validating calculations.
-- The PRD, capability map, architecture decisions, risk register, UX direction, and phased delivery plan are reviewed.
-- The institution authorizes the next phase in writing.
+- The single-institution deployment model and jurisdiction-neutral product boundary are documented.
+- Core modules, optional modules, dependencies, configuration surfaces, and extension points are defined.
+- The institution setup wizard/profile model is defined.
+- Legal rules are modeled as configurable, versioned, effective-dated rule packs; no one country's rules are embedded as global constants.
+- Data ownership, identity, organization, access, security, and audit architecture are defined.
+- Generic product workflows can be developed and tested with synthetic fixtures without waiting for one country's legal documents.
+- Institution-specific legal rules and live financial operations remain activation-gated until the institution approves its configuration.
