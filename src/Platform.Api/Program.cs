@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
-using SocialInsurance.Platform.Api;
 
 var builder = WebApplication.CreateBuilder(args);
 
