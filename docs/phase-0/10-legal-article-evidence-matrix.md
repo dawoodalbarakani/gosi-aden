@@ -81,3 +81,36 @@ A legal rule may move from research to approved configuration only when all fiel
 ## 7. Decision
 
 The legal baseline is **not complete**. The 1991 base text is not a consolidated post-2008 statute. The 2016 instrument and Law 26 executive regulation remain unverified. Phase 0 must not exit its legal gate until certified instruments and signed Aden applicability approval are obtained.
+
+
+## 8. Addendum — further articles located in the public 1991 text
+
+The following article references were located in a full-text public mirror. The mirror is not a certified Gazette copy. All entries below remain historical-text evidence pending amendment mapping.
+
+| Article | Additional public-text finding | Conflict / risk | Product handling |
+|---|---|---|---|
+| Art. 3 | Private-sector coverage includes workers aged 15+ | Consistent with Aden page on age, but post-2008 status unverified | Do not activate age rule |
+| Art. 6 | Initial mandatory application to employers using 5+ workers; smaller employers included on dates set by ministerial decision | Conflicts with Aden website's 1+ worker statement; may have been changed by amendment or later decision | Treat employer-size scope as unresolved |
+| Art. 14 | January wage basis; joining after January assessed from joining wage through next January | Broadly aligns with Aden page | Historical workflow evidence only |
+| Art. 17 | Detailed worker names/wages submitted on prescribed forms; records must match employer books; institution may assess based on investigation | Current form and inspection powers need confirmation | Supports payroll declaration and audit capabilities, not calculation logic |
+| Art. 19 | Due first day of following month; payment within 15 days | Aligns with Aden page | No production deadline until amendment review |
+| Art. 20 | Extracted mirror shows “31%” monthly/part-month late charge; Aden page states 3% | Source/OCR ambiguity; cannot resolve from mirror | Do not configure |
+| Art. 21 | Explicit 5% additional amount on due contributions for specified under-registration / false wage/date cases | Likely explains Aden page's “5”; amendment status unknown | Keep non-executable |
+| Art. 22 | Relief/exemption mechanism for certain additional amounts and late charges | Authority and current conditions unknown | Model only after regulation/decision review |
+| Art. 90 | Four-week processing/payment statement for complete applications; extracted text states 1% daily delay addition subject to cap | Could be amended or not currently applied | Do not encode SLA or late-payment amount |
+| Art. 91 | Marriage authority notification; employer notification when employing pensioners/beneficiaries; beneficiary duty to report entitlement changes | Similar to MOJ Circular 14/2017's reference to Article 110 of Decree 135/2016 | Data exchange is a discovery candidate only |
+| Arts. 92–100 | Disputes, limitation, prescription and recovery rules | Must reconcile with amendments and procedural law | Legal case-management requirements only |
+| Arts. 104–105 | Inspector access to records, information requests and confidentiality duties | Appointment/delegation and current inspection procedure unknown | Supports inspection capability discovery; no automatic access grant |
+
+### 8.1 New discrepancies
+- **WEB-DIFF-025 — Employer-size coverage:** Article 6 of the public 1991 text sets an initial five-worker threshold with ministerial expansion to smaller employers; Aden's current public procedure page says one or more workers. Resolve through Law 16/2008, subsequent decisions, and current certified instructions.
+- **WEB-DIFF-026 — Similar marriage-notification provisions:** Law 26/1991 Article 91 and Decree/Law 135/2016 Article 110(1) as quoted in MOJ Circular 14/2017 contain similar marriage-notification duties. This does not prove the instruments are identical or that 135/2016 amends Law 26/1991.
+- **WEB-DIFF-027 — Late-charge text extraction:** the public mirror renders Article 20 as “31%” while Aden's current page states 3%. Obtain the Gazette scan and amendment text before resolving the figure.
+- **WEB-DIFF-028 — Five-percent additional amount:** Article 21 in the public 1991 text explicitly states 5% of due contributions for specified under-registration / false-wage/date cases, clarifying the likely unit missing from the Aden webpage extraction. Current post-amendment status remains unknown.
+
+### 8.2 Additional source
+- Public full-text mirror of Law 26/1991 (non-certified): https://www.yemenilaw.com/library/yemeni-laws/qanun-altaminat-alijtimaiya/
+- Article 6 and Articles 14–22 inspected: https://www.yemenilaw.com/library/yemeni-laws/qanun-altaminat-alijtimaiya/
+- Articles 90–105 inspected: same source.
+- Aden employer procedure page: https://gcss-yemen.org/%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-%D9%84%D8%B5%D8%A7%D8%AD%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84/
+- MOJ Circular 14/2017: https://www.moj.gov.ye/CircularsMD/1#page=171
