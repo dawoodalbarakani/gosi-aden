@@ -171,3 +171,25 @@
 - [ ] Define installation isolation: separate database, storage, secrets, identity configuration, backups and deployment for each institution.
 - [ ] Reclassify Yemen-specific legal research as an optional reference configuration pack; it must not block universal product development or become global defaults.
 - [ ] Update all product docs to remove multi-tenant and Aden-only assumptions.
+
+
+## Reusable configuration architecture — 30 December 2026
+
+- [x] Define the single-institution configuration blueprint, including singleton profile, jurisdiction, localization, calendars, currencies, numbering, organization, lifecycle and versioned configuration packages.
+  - Evidence: `docs/phase-0/12-institution-configuration-blueprint.md`.
+  - Verification: reviewed required invariants, lifecycle states, conceptual aggregates and acceptance criteria.
+- [x] Define the reusable module catalogue, dependency graph, manifest contract, activation lifecycle and safe retirement.
+  - Evidence: `docs/phase-0/13-module-catalogue-and-lifecycle.md`.
+  - Verification: checked dependency declarations, activation gates, migration/health checks and data-preserving retirement.
+- [x] Define the versioned legal rules engine, provenance, effective-date resolution, safe expression model, simulation and deterministic calculation evidence.
+  - Evidence: `docs/phase-0/14-legal-rules-engine-specification.md`.
+  - Verification: documented prohibited execution capabilities, fail-safe behavior, rule-pack approvals and pinned versions.
+- [x] Define configurable workflows, approval matrices, delegations, SLA calendars, in-flight version pinning and idempotent transitions.
+  - Evidence: `docs/phase-0/15-workflow-and-approval-configuration.md`.
+  - Verification: documented state-machine validation, server-side authorization, maker-checker and outbox requirements.
+- [x] Update README, capability map, architecture decisions and delivery plan to reference the new specifications.
+  - Evidence: README, `02-capability-map.md`, `03-architecture-decisions.md`, `tasks/plan.md`.
+- [ ] Review the configuration and workflow specifications with the institution's legal, operations, finance, security and IT owners before production activation.
+- [ ] Convert the conceptual configuration aggregates and module manifests into reviewed API contracts and PostgreSQL schema design.
+- [ ] Define the exact .NET LTS, EF Core, PostgreSQL and frontend versions at implementation kickoff using current official documentation.
+- [ ] Build generic platform foundation with synthetic fixtures only after the product architecture review gate; keep institution-specific rule packs and financial posting disabled.
