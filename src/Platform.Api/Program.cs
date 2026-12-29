@@ -23,9 +23,7 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions
     Predicate = check => check.Tags.Contains("ready")
 });
 
-var api = app.MapGroup("/api/v1");
-
-api.MapGet("/", () => TypedResults.Ok(new
+app.MapGet("/api/v1", () => TypedResults.Ok(new
 {
     product = "Universal Social Insurance Management System",
     deploymentModel = "single-institution",
