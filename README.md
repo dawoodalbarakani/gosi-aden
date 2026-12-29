@@ -77,6 +77,9 @@ No country's contribution rate, wage base, eligibility rule, pension formula, pe
 - [Legal article evidence matrix — optional jurisdiction reference](docs/phase-0/10-legal-article-evidence-matrix.md)
 - [Aden process and forms catalogue — optional reference](docs/phase-0/11-aden-process-and-forms-catalogue.md)
 
+- [Configuration and module data model](docs/phase-0/16-configuration-data-model.md)
+- [Configuration and module API contracts](docs/phase-0/17-configuration-api-contracts.md)
+
 ## Current implementation gate
 
 Generic platform components, configuration schemas, module manifests, workflow infrastructure and safe rule-engine infrastructure may be implemented with synthetic fixtures. Institution-specific legal rule activation, contribution/benefit calculations and live financial posting remain disabled until the institution's sources, configuration, approvals and operational controls are validated.
