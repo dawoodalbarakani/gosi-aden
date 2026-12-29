@@ -169,3 +169,36 @@ A separate historical page for the public-sector pension authority mentions Repu
 - Public Prosecutor legal library, Gazette reference for Law 26/1991: https://www.agoye.gov.ye/page.php?id=314&lng=arabic
 - Sana'a institution, Law 13 bis/2013, including Article 127: https://gcss.ye/law/
 - Historical public-sector authority page mentioning Decree 125/1992 for Law 25/1991 only: https://gasspyemen.org/%D9%86%D8%A8%D9%80%D9%80%D9%80%D8%B0%D8%A9-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA/
+
+## 11. Further primary-source and current-operational findings — 30 December 2026
+
+### 11.1 Law No. 16/2008 — new official-public confirmation
+The Yemen National Information Center's news item dated **20 April 2008** reports that Law No. 16 of 2008 was issued to amend Law No. 26 of 1991 concerning Social Insurance. ILO NATLEX records the amendment's text/adoption date as **15 April 2008** and gives the NATLEX identifier YEM-2008-L-93411. These dates may represent adoption/signing versus the public announcement; do not collapse them into one date without the Gazette instrument.
+
+The public legal catalogue search result lists a downloadable PDF entry for Law No. 16/2008, but the catalogue page rendered an empty list when opened in this pass and the PDF bytes were not retrieved. Therefore, the complete amendment text and its amended articles remain unavailable to the project.
+
+### 11.2 Official Gazette re-issuance in Aden — new retrieval route
+SABA reported that the Ministry of Legal Affairs relaunched publication of the Republic's Official Gazette in Aden on **20 August 2026**, after a hiatus of more than 11 years. The announcement describes the Gazette as the official channel for publishing laws, decisions, regulations, and decrees, and states an intention to improve digital archiving and access.
+
+This creates a concrete next-step source route: request from the Ministry of Legal Affairs the 2008 Gazette issue containing Law No. 16/2008 and the 2016 instrument reported by ISSA, then request the 2026 Gazette index/archive and any re-publication or correction notices relevant to social insurance. The SABA report is evidence of re-issuance, not evidence that historic Gazette scans are already available online.
+
+### 11.3 Current Aden institution operational evidence
+The Aden institution's current website continues to state that Law No. 26/1991 and its amendments apply to private-sector employers using one or more workers. It describes mandatory employer/worker registration, separate registration of each employer branch using Form No. 1, a minimum insured age of 15, a maximum of 60, an insured wage composed of basic wage plus permanent/fixed allowances, and a 15% old-age/disability/death contribution split (9% employer, 6% worker).
+
+The same page describes registration within two weeks, field inspection, employer and insured-person numbers/cards, monthly assessment decisions, payment within 15 days after the contribution month, a 3% late-payment charge per month or part-month capped at the contribution amount, and an additional amount printed as “5” for specified under-registration / wage understatement cases. The web extraction does not reliably preserve the unit/symbol for the additional amount. These are current institutional website statements and operational evidence, not a substitute for the amended law, executive regulation, or approved circulars. In particular, do not encode the “5” as a percentage until the legal instrument is checked.
+
+A current Aden news item reports a field-inspection campaign targeting private and mixed-sector establishments, focused on unregistered employers, stopped contributions, contribution arrears, and enforcement under Law No. 26/1991. This corroborates active inspection/enforcement as an operational capability to model, but does not establish the exact legal penalty or current inspection procedure.
+
+### 11.4 2016 amendment — unresolved
+ISSA 2022 continues to list a 2016 amendment associated with the private-sector Law No. 26/1991, and says Law No. 13 of 2013 is not applicable in Aden. No primary 2016 instrument, Gazette number, title, date, or amended-article list was found in this pass. The 2016 reference remains an unresolved secondary-source lead.
+
+### 11.5 New evidence and sources
+- Yemen NIC news, 20 April 2008, announcement of Law No. 16/2008 amending Law No. 26/1991: https://www.yemen-nic.info/news/detail.php?ID=17147&login=yes
+- ILO NATLEX record for Law No. 26/1991 and amendment identifier YEM-2008-L-93411: https://www.ilo.org/dyn/natlex/natlex4.detail?p_classcount=11&p_classification=15&p_count=89&p_country=YEM&p_isn=49356&p_lang=en
+- Public legal catalogue search result listing Law No. 16/2008 PDF: https://yemencg.com/yc2001-2023.html
+- SABA, 20 August 2026, re-issuance of Official Gazette in Aden: https://www.sabanew.net/story/ar/151088?ocid=Nabd_App
+- Aden employer insurance page, current extraction: https://gcss-yemen.org/%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-%D9%84%D8%B5%D8%A7%D8%AD%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84/
+- Aden field-inspection campaign: https://gcss-yemen.org/%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9-%D8%B9%D8%AF%D9%86-%D8%AA%D8%AF%D8%B4%D9%86-%D8%AD%D9%85%D9%84%D8%A9-%D8%AA%D9%81%D8%AA%D9%8A%D8%B4-%D9%85%D9%8A/
+
+### 11.6 Updated legal hold
+No operational rule is approved by this research. In particular, keep the current website's 15%, 3%, “5”, age, wage-base, and registration statements as source assertions pending amendment/regulation/circular validation. The newly identified Gazette re-issuance is a research lead, not a legal clearance.
