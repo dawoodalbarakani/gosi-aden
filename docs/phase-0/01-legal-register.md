@@ -1,69 +1,64 @@
-# Legal and Regulatory Register — Aden
+# Legal and Regulatory Register — Aden and Sana'a Source Comparison
 
 **Status:** Preliminary research only — NOT a legal opinion or approval to encode rules.  
-**Rule-engine status:** Blocked pending authenticated legal review.
+**Rule-engine status:** Design-only; jurisdiction and legal applicability must be confirmed.
 
-## 1. Preliminary findings
+## 1. Aden source statement
 
-The institution's Aden website states that its social-insurance framework was established under Law No. 26 of 1991, amended by Law No. 16 of 2008. It also describes a proposed 2013 law as having been returned to the legislature and not yet issued. The International Social Security Association (ISSA) country profile, with policies as of 1 January 2022, independently notes that Law No. 13 of 2013 is not applicable in Aden.
+The Aden institution website states that Law No. 26 of 1991 repealed the 1987 social-insurance law and was amended by Law No. 16 of 2008. The same page describes a 2013 proposal as passed by the House of Representatives, sent for presidential issuance, then returned to the House after objections from certain unions. It says the institution's head office began operating from Aden in 2019.
 
-A different institution website presents Law No. 13 (referred to as 13 bis / 13 مكرر) of 2013 as its governing framework and publishes contribution and benefit descriptions. Those statements must not be generalized to the Aden institution.
+The Aden employer page describes the 1991 law and amendments as applying to private-sector employers and workers. The Aden legal page provides a link labelled Law No. 26 of 1991, but the actual downloadable legal document was not verified in this research pass.
 
-The ISSA profile also lists a 2016 amendment in the regulatory framework table but does not identify its number or explain its territorial and subject-matter applicability in the cited extract. This is an additional unresolved legal item; the project must not assume whether it amended the Aden private-sector regime.
+## 2. Sana'a source statement
 
-**Working legal baseline for discovery only:** Law No. 26 of 1991 as amended by Law No. 16 of 2008 is the strongest publicly visible starting point for Aden-specific verification. This is not a final determination of all currently applicable law. Certified official texts, the 2016 reference, subsequent amendments, implementing regulations, and institutional instructions must be obtained from authorized sources.
+The Sana'a institution website identifies Law No. 13 bis of 2013 as its governing social-insurance law. Its published law text includes Article 128, which states that Law No. 26 of 1991 and its amendments are repealed. The Sana'a site also publishes a law PDF and a contribution guide.
 
-## 2. Source register
+This is recorded as the Sana'a website's own legal and operational position. It must not be treated as proof that the 2013 law applies to Aden.
 
-| ID | Source | What it supports | Reliability / limitation |
+## 3. Preliminary Aden legal baseline
+
+For Aden discovery only, Law No. 26 of 1991 as amended by Law No. 16 of 2008 remains the strongest public-source starting point. This is not a final determination of all currently applicable law. The certified Gazette text, complete amendment, executive regulation, and subsequent binding instruments are still required.
+
+The ISSA Yemen profile (policy snapshot as of 1 January 2022) also records that Law No. 13 of 2013 is not applicable in Aden, while listing a 2016 amendment whose instrument number and territorial scope remain to be identified.
+
+## 4. Public-source comparison — not a unified rulebook
+
+| Topic | Aden website | Sana'a website | Status |
 |---|---|---|---|
-| LEG-001 | Aden institution — history and mandate: https://gcss-yemen.org/%D9%86%D8%B4%D8%A3%D8%A9-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A9/ | Institution's public statement about Law 26/1991, Law 16/2008, 2013 proposal status, Aden headquarters, stated branches and functions | Primary institutional website; not a substitute for Gazette copies or a legal opinion |
-| LEG-002 | ISSA Yemen country profile (policy snapshot 1 Jan 2022): https://www.issa.int/sites/default/files/documents/2024-01/Yemen%202022%20-%20ISSA%20country%20profile.pdf | Records Law 26/1991 amendments and expressly notes 2013 Law No. 13 is not applicable in Aden; also lists a 2016 amendment without identifying it in the cited table | Reputable comparative profile; dated snapshot, secondary source, not binding law |
-| LEG-003 | Yemen Public Prosecution — Law No. 26/1991, Gazette issue 7/2 of 1991: https://www.agoye.gov.ye/page.php?id=314&lng=arabic | Publicly accessible text of the 1991 law | Government legal portal; verify against certified Gazette original and later amendments |
-| LEG-004 | ILO NATLEX record for Law 26/1991: https://www.ilo.org/dyn/natlex/natlex4.detail?p_classcount=11&p_classification=15&p_count=89&p_country=YEM&p_isn=49356&p_lang=en | Metadata identifies Law 26/1991 and Law 16/2008 as an amending text dated 15 April 2008 | Metadata record; does not provide the complete Arabic consolidated text |
-| LEG-005 | Other GOSI website — legislation: https://gcss.ye/Legislation/ | Publishes Law 13 bis of 2013 and related information | Different public institutional site; applicability to Aden is specifically disputed by LEG-001 and LEG-002 |
-| LEG-006 | Yemen National Information Center — 2008 legislative announcement: https://www.yemen-nic.info/news/detail.php?ID=17147 | Reports issuance of Law No. 16 of 2008 amending Law No. 26 of 1991 | Government information portal; announcement is not the full amendment text |
+| Governing law | Law 26/1991 amended by 16/2008; 2013 proposal returned | Law 13 bis/2013; Article 128 repeals Law 26/1991 and amendments | Material jurisdictional conflict; maintain separate source profiles |
+| Mandatory employer contribution | 9% employer + 6% worker = 15% | 11% employer + 7% worker = 18% | Conflicting published rates; not executable |
+| Insured wage | Basic wage plus fixed/regular allowances; excludes incentive and overtime items per page | Website and law guide refer to wage / income brackets and related rules | Different legal descriptions; map each to its own source and population |
+| Employer registration | Two weeks from commencing activity | Two weeks from commencing activity | Similar published process; confirm legal source and branch procedure |
+| Branch footprint | Claims four branches but lists five; plus four offices | Lists branches in a different set of governorates | Operational map requires validation |
+| Work injury | Not clearly shown as a separate insurance branch in the Aden menu/pages retrieved | 2013 law has a dedicated work-injury insurance branch | Coverage and jurisdictional legal basis unresolved |
+| Benefit forms | Aden pages describe benefits and procedures; downloadable forms not confirmed | Sana'a pages name forms 3, 4, 5, 6, 7A, 12A and automated claim documents | Catalogue may be used as a discovery input, not proof of Aden forms |
+| Service target | Not reliably extracted for all Aden benefits | Some Sana'a pages publish up to three weeks for complete claims | Service target is source-specific, not universal SLA |
 
-## 3. Unresolved legal questions — blocking items
+## 5. Sources
 
-- Obtain certified Gazette copy of Law No. 26 of 1991, including issue, publication date, and all schedules.
-- Obtain certified full text of Law No. 16 of 2008 amending Law No. 26 of 1991; identify every amended, repealed, and transitional article.
-- Identify the 2016 amendment cited by ISSA: instrument number, title, publication, scope, territorial applicability, and effect on Aden.
-- Obtain the executive regulation for Law No. 26/1991 and every amendment or replacement.
-- Confirm whether any subsequent presidential, governmental, ministerial, board, or institutional decisions apply in Aden after 2008.
-- Confirm the exact legal status of the 2013 instrument in Aden and obtain the official return / non-promulgation evidence if relied upon.
-- Obtain binding circulars, board resolutions, administrative instructions, court judgments, and legal interpretations that affect operations.
-- Confirm applicable labor, tax, public finance, electronic transactions, cybercrime, evidence, privacy, archives, procurement, and records-retention laws.
-- Identify applicable rules for foreign workers, Yemeni workers abroad, voluntary insurance, self-employed persons, and special categories.
-- Validate all contribution rates, contribution bases, ceilings/floors, penalties, deadlines, benefit formulas, minimums/maximums, eligibility conditions, and survivor allocations against the consolidated legal baseline.
-- Confirm legal treatment of historical periods, interrupted service, wage corrections, retroactivity, refunds, debt settlements, and appeal deadlines.
+- Aden institution history: https://gcss-yemen.org/%D9%86%D8%B4%D8%A3%D8%A9-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A9/
+- Aden employer insurance: https://gcss-yemen.org/%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-%D9%84%D8%B5%D8%A7%D8%AD%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84/
+- Aden pensions: https://gcss-yemen.org/%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B4%D8%A7%D8%AA/
+- Aden lump-sum benefits: https://gcss-yemen.org/%D8%AA%D8%B9%D9%88%D9%8A%D8%B6%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%81%D8%B9%D8%A9-%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF%D8%A9/
+- Aden grants and allowances: https://gcss-yemen.org/%D8%A7%D9%84%D9%85%D9%86%D8%AD-%D9%88-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA/
+- Aden Law 26/1991 page: https://gcss-yemen.org/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA/
+- Sana'a legislation: https://gcss.ye/Legislation/
+- Sana'a Law 13 bis/2013: https://gcss.ye/law/
+- Sana'a Law PDF: https://gcss.ye/wp-content/uploads/2020/09/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9-2013%D9%85.pdf
+- Sana'a employer procedures: https://gcss.ye/proceduressection/post87/
+- Sana'a optional insurance: https://gcss.ye/proceduressection/post83/
+- Sana'a services: https://gcss.ye/services/
+- Sana'a contribution guide: https://gcss.ye/guides-of-sub/
+- ISSA Yemen profile: https://www.issa.int/sites/default/files/documents/2024-01/Yemen%202022%20-%20ISSA%20country%20profile.pdf
 
-## 4. Rule governance required before implementation
+## 6. Rule governance
 
-Each rule must be represented as a versioned legal rule record with at least:
-- Rule identifier and domain.
-- Exact source instrument, article, paragraph, and Gazette reference.
-- Effective-from and effective-to dates.
-- Applicable population, jurisdiction, and insurance branch.
-- Approved interpretation and worked examples.
-- Legal reviewer, actuarial/finance reviewer where relevant, approver, and approval timestamp.
-- Test cases demonstrating expected results and edge cases.
-- Supersession relationship and migration/recalculation policy.
+Every candidate rule must include jurisdiction, source instrument, article, effective dates, covered population, insurance branch, legal interpretation, reviewer, approver, and test examples. Keep the Aden and Sana'a source profiles separate. A future institution-approved harmonization decision may supersede them, but the software must retain provenance and history.
 
-The system must retain the rule version and input evidence used for every assessment or benefit decision. Recalculation must not silently overwrite an earlier approved decision.
+No contribution rate, wage base, penalty, benefit formula, eligibility condition, or limitation period becomes an active production rule merely because it appears on either public website.
 
-## 5. Prohibited implementation shortcuts
+## 7. Legal gate
 
-- Do not hard-code rates copied from websites.
-- Do not treat Law No. 13 of 2013 as applicable in Aden without a written legal determination.
-- Do not assume the 2016 amendment's number or applicability from the ISSA summary.
-- Do not infer missing provisions from the 1991 text alone.
-- Do not use current website calculators as a legal source of truth.
-- Do not let administrators edit legal formulas without an authorized, auditable approval workflow.
-- Do not recalculate historical entitlements under a new rule without an explicit legal and operational decision.
-
-## 6. Legal gate
-
-**Gate owner:** Institution's authorized legal affairs function.  
-**Required evidence:** Certified instruments and written legal applicability matrix.  
-**Exit condition:** Signed legal baseline with all unresolved items explicitly accepted, excluded, or assigned. Until then, legal calculation modules remain design-only.
+**Gate owner:** Authorized legal affairs function for the relevant institutional jurisdiction.  
+**Required evidence:** Certified laws and amendments, regulations, official circulars, and a signed applicability matrix.  
+**Exit condition:** Written approval of the jurisdiction-specific legal baseline and rule inventory.

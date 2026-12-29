@@ -6,18 +6,21 @@
 - [x] Publish initial discovery, legal, capability, architecture, security, UX, risk, and acceptance documents.
   - Acceptance: documentation committed on the feature branch; no real data.
   - Verify: inspect commit and file contents.
-- [ ] Obtain certified Law No. 26/1991 Gazette text and all schedules.
-  - Acceptance: authenticated copy and Gazette metadata registered.
-  - Verify: legal affairs validates authenticity.
-- [ ] Obtain Law No. 16/2008 amendment full text and consolidated law.
-  - Acceptance: every amended/repealed article mapped.
-  - Verify: legal affairs signs off.
-- [ ] Identify and verify the 2016 amendment cited by ISSA.
-  - Acceptance: instrument number, text, scope, and Aden applicability determined.
-  - Verify: legal affairs signs off.
-- [ ] Obtain executive regulations, amendments, circulars, board decisions, and court interpretations.
-  - Acceptance: legal instrument inventory complete or omissions formally recorded.
-  - Verify: legal affairs signs off.
+- [x] Research the Aden and Sana'a institutional websites and catalogue publicly visible services and legal statements.
+  - Acceptance: dated source inventory and jurisdiction-specific discrepancy register.
+  - Verify: links and extracted source statements recorded in docs/phase-0/09-public-web-research.md.
+- [ ] Retrieve and verify downloadable Law No. 26/1991 and Law No. 13 bis/2013 texts and all schedules.
+  - Acceptance: files and metadata captured, with source jurisdiction preserved.
+  - Verify: compare PDF text with official publication references.
+- [ ] Obtain certified Law No. 16/2008 amendment and identify the 2016 amendment cited by ISSA.
+  - Acceptance: instrument numbers, full texts, and territorial applicability determined.
+  - Verify: legal affairs review.
+- [ ] Obtain executive regulations, amendments, circulars, board decisions, and court interpretations for both source profiles.
+  - Acceptance: instrument inventory complete or omissions formally recorded.
+  - Verify: legal review.
+- [ ] Extract and catalogue all forms, service procedures, benefit types, service targets, and circulars from both websites.
+  - Acceptance: service catalogue with source URL, jurisdiction, observed date, and publication status.
+  - Verify: page-by-page cross-check.
 - [ ] Conduct institutional stakeholder interviews and current-state process walkthroughs.
   - Acceptance: validated process maps, roles, exceptions, and approval paths.
   - Verify: process owners approve.
