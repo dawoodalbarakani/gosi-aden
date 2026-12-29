@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
+import { MobileNav } from "@/components/layout/mobile-nav";
 
 export const metadata: Metadata = {
   title: "منصة التأمينات الاجتماعية",
@@ -17,7 +18,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Sidebar />
           <div className="min-w-0 flex-1">
             <Topbar />
-            <main id="main-content" className="mx-auto w-full max-w-[1600px] p-4 sm:p-7">{children}</main>
+            <main id="main-content" className="mx-auto w-full max-w-[1600px] p-4 pb-24 sm:p-7 lg:pb-7">{children}</main>
+            <MobileNav />
           </div>
         </div>
       </body>
