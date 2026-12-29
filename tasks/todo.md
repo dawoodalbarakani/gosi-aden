@@ -109,3 +109,32 @@
 - [ ] Inspect Ministry of Legal Affairs LawsMD volume 49 and extract the complete Social Insurance Law section, amendment notes, and any executive regulation.
 - [ ] Confirm the legal and territorial applicability of Ministry of Justice Circular No. 14/2017 before including any survivor-benefit data exchange requirement in Aden specifications.
 - [ ] Keep Circular No. 10/2009 out of the Aden Law 26/1991 rules until its legal basis is independently verified.
+
+
+## Evidence retrieval checkpoint and next institutional actions — 30 December 2026
+
+- [x] Re-run primary-source searches for Law 16/2008, Decree/Law 135/2016, LawsMD volume 49, and the Law 26/1991 executive regulation.
+  - Result: Law 16/2008 identity corroborated by ILO/NIC; public catalogue lists a PDF but page renders zero records and no PDF bytes were retrieved. The 135/2016 instrument, volume 49 contents, and Law 26 executive regulation remain unavailable.
+  - Acceptance: search attempts and exact retrieval limitations recorded in the legal register and public research log.
+- [x] Corroborate the 2026 Official Gazette re-issuance / archive route.
+  - Result: SABA and the General Corporation for Schoolbook Printing report the re-issuance event and printing activity for Gazette issues 2015–2020.
+  - Limitation: no historic digital issue index or certified 2008/2016 issue retrieved.
+- [x] Create a provisional article evidence matrix and Aden operational process/form catalogue.
+  - Limitation: these are discovery artefacts only; they do not replace certified law, current institution forms, or owner validation.
+- [ ] Request certified copies from the Ministry of Legal Affairs / Official Gazette custodian:
+  - Law No. 16/2008 and its Gazette issue/pages.
+  - The 2016 instrument referenced by ISSA and Decree/Law No. 135/2016, if distinct.
+  - Law No. 26/1991 executive regulation and every amendment/replacement.
+  - Gazette index and certified issues for 2008, 2015–2020, 2021–2026.
+  - LawsMD volume 49 in complete, legible form.
+- [ ] Request from Aden institution Legal Affairs / Operations:
+  - Current approved contribution circulars and rate schedules by insurance branch.
+  - Official Form No. 1 and all employer/insured-person/wage/benefit forms.
+  - Inspection manual, visit record, violation schedule, notice templates, objections/appeals, and delegation instruments.
+  - Current process maps for registration, monthly declarations, collections, arrears, pensions, survivor claims, lump-sum benefits, and optional insurance.
+  - Current organization/branch directory and approved service standards.
+- [ ] Legal Affairs to classify Decree/Law No. 135/2016, MOJ Circular 14/2017, and all later instruments by issuer, jurisdiction, covered scheme, effective date, and legal authority.
+- [ ] Complete the article-by-article consolidated-law matrix only after certified amendment/regulation texts are received.
+- [ ] Obtain written approval of the Aden legal baseline and a signed rule inventory before Phase 0 exit or Phase 1 implementation.
+
+**Phase 0 remains in progress.** Public-source research is substantially catalogued, but certified legal evidence, institutional process-owner validation, data/system inventory, security/hosting approval, and formal steering authorization remain outstanding.
