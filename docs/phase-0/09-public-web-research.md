@@ -304,3 +304,20 @@ Sources:
 - SABA, Official Gazette re-issuance, 20 August 2026: https://www.sabanew.net/story/ar/151088?ocid=Nabd_App
 - Aden employer insurance page: https://gcss-yemen.org/%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-%D9%84%D8%B5%D8%A7%D8%AD%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84/
 - Aden field inspection campaign: https://gcss-yemen.org/%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9-%D8%B9%D8%AF%D9%86-%D8%AA%D8%AF%D8%B4%D9%86-%D8%AD%D9%85%D9%84%D8%A9-%D8%AA%D9%81%D8%AA%D9%8A%D8%B4-%D9%85%D9%8A/
+
+## 12. Additional 2016 instrument lead and circular catalogue — 30 December 2026
+
+### 12.1 Candidate 2016 instrument
+The Ministry of Justice's published Circular No. 14/2017, dated 17 April 2017, cites Article 110(1) of a “Social Insurance Law issued by Decree No. 135 of 2016” and instructs court documentation offices to notify the social-insurance institution of marriages of female pension beneficiaries when requested. This is a concrete lead for the 2016 law reference, but the full Decree/Law No. 135/2016 text has not been found. It is not yet established that this is the same 2016 entry listed by ISSA, that it amended Law 26/1991, or that it applies in Aden. Preserve the lead without assigning jurisdiction or legal effect.
+
+### 12.2 Circulars that must not be misclassified
+The Ministry of Justice's Circular No. 10/2009 asks courts to hear insurance disputes urgently, but its text expressly invokes Article 76 of Law No. 25/1991 on Insurance and Pensions. That is the public-sector law, not the private-sector Social Insurance Law No. 26/1991. Do not import this circular into the Aden private-sector rule profile without a separate legal basis.
+
+### 12.3 Ministry of Legal Affairs law-book catalogue
+The Ministry of Legal Affairs' LawsMD archive catalogue identifies a volume (entry 49) titled “Law No. 25/1991 on Insurance and Pensions — Law on Social Insurance.” The ministry's introduction says its reference booklets may compile the base law, amendments, executive regulations, and related legislation. The actual volume contents were not retrieved, so the project cannot yet state whether it contains Law 16/2008, the executive regulation for Law 26/1991, or later instruments.
+
+### 12.4 Research handling
+- Request the complete Decree/Law No. 135/2016 and its Gazette publication.
+- Determine whether the instrument is the same as ISSA's 2016 reference and identify its territorial and institutional scope.
+- Inspect Ministry of Legal Affairs volume 49, including the social-insurance law, amendment pages, and regulation pages.
+- Keep Circular 10/2009 classified under Law 25/1991 unless legal review proves an additional basis.
