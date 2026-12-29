@@ -45,3 +45,13 @@
 - [ ] Obtain and inspect the full Law No. 16/2008 amendment and identify the 2016 amendment referenced by ISSA, including the exact instrument and territorial applicability.
 - [ ] Resolve the Aden website's Law No. 17/1987 versus Law No. 16/1987 founding-law reference against archival Gazette records.
 - [ ] Confirm whether Aden's per-branch employer registration rule and Form No. 1 are supported by current regulations and official forms.
+
+
+## Article-level legal review backlog — 30 December 2026
+
+- [ ] Retrieve the complete Gazette text of Law No. 16/2008 (15 April 2008) and map every amended article of Law No. 26/1991.
+- [ ] Identify and retrieve the 2016 amendment referenced by ISSA; establish its instrument number, content, promulgation date, and territorial applicability.
+- [ ] Reconcile the 1991 base-law rates (4% work injury; 9% employer + 6% insured person for old-age/disability/death) with the post-2008/post-2016 amended text and Aden collection practice.
+- [ ] Obtain an official Gazette copy of Law No. 13 bis/2013 and verify its exact promulgation and publication dates; the institution-hosted PDF's date line appears blank.
+- [ ] Validate Sana'a 2013 Articles 31–34 (separate branch accounts, integrated insurance information system, electronic archive provenance, and security) against the official Gazette and implementing regulations.
+- [ ] Locate the executive regulations required by Law 13 bis/2013 Article 127 and the corresponding applicable Aden executive regulations.
