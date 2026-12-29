@@ -222,3 +222,17 @@
 - [ ] Add EF Core + PostgreSQL persistence after verifying provider compatibility and implementing migration tests.
 - [ ] Add installation bootstrap persistence with database-enforced singleton institution profile.
 - [ ] Add authentication and authorization before exposing administrative configuration endpoints.
+
+
+## Platform implementation slice 1 — 30 December 2026
+
+- [x] Create .NET 10 solution with Platform.Abstractions, Platform.Application, Platform.Api and integration-test projects.
+- [x] Add ASP.NET Core liveness, readiness and product metadata endpoints.
+- [x] Add typed module manifest/lifecycle and configuration package contracts.
+- [x] Implement deterministic module dependency resolution with missing-dependency, minimum-version and cycle checks.
+- [x] Add integration/unit tests for health endpoints and module dependency resolution.
+- [x] Add GitHub Actions .NET restore/build/test workflow and concurrency cancellation.
+- [ ] Confirm the latest GitHub Actions run is green; an earlier run failed on an unresolved namespace import and was corrected.
+- [ ] Continue with institution setup validation, module lifecycle application services and configuration package validation.
+- [ ] Add PostgreSQL/EF Core persistence, migrations and singleton institution database constraint.
+- [ ] Add authentication and authorization before exposing administrative endpoints.
