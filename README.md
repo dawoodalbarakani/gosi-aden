@@ -88,6 +88,7 @@ Prerequisites: .NET 10 SDK, PostgreSQL 17+ for the API, and Node.js 22+ with npm
 dotnet restore SocialInsurance.sln
 dotnet build SocialInsurance.sln --configuration Release
 dotnet test SocialInsurance.sln --configuration Release
+dotnet tool restore
 dotnet run --project src/Platform.Api/Platform.Api.csproj
 
 cd apps/web
@@ -100,6 +101,7 @@ Initial platform endpoints:
 - `GET /health/ready` — readiness; HTTP 503 until PostgreSQL is configured and reachable.
 - `GET /api/v1` — product metadata and single-institution deployment mode.
 - `GET /openapi/v1.json` — generated OpenAPI document.
+- `POST /api/v1/configuration/validate` — validate an institution configuration payload without persisting or activating it.
 
 The API now has an EF Core/Npgsql persistence foundation and an initial installation/institution schema migration. Institution provisioning, identity, authorization, audit persistence and operational insurance modules remain in progress. The web app is an Arabic RTL design preview and is not yet connected to API data. Do not expose the current slice as a production service.
 
