@@ -1,14 +1,15 @@
-# Capability Map
+# Capability Map — Single-Institution Configurable Product
 
-This is a proposed full-scope map for discovery. Module boundaries and build order require institutional validation before detailed specifications are written.
+This is the reusable full-scope product map. Each deployed instance serves one institution only. The modules are reusable; the institution selects and configures the modules it needs. Module boundaries and build order are product-level decisions, while institution-specific policies are configuration.
 
 | Module ID | Responsibility | Primary consumers | Depends on |
 |---|---|---|---|
-| platform-governance | Organization, branches, users, roles, delegation, audit, configuration | All staff and modules | — |
+| platform-governance | Single-institution profile, country/jurisdiction setup, organization, branches, users, roles, delegation, audit, global settings, module catalogue and feature activation | All staff and modules | — |
+| institution-configuration | Institution identity, jurisdiction, calendars, currencies, languages, numbering, legal rule packs, contribution/benefit parameters, workflow policies, branding, document templates, retention and integration settings | Authorized institution administrators | platform-governance, legal-rules |
 | party-registry | Individuals, employers, establishments, representatives, identity evidence, deduplication | All operational modules | platform-governance |
 | insured-lifecycle | Insured numbers, employment links, insured periods, wage history, record corrections | Insurance operations, individuals | party-registry |
 | contribution-operations | Employer declarations, monthly payroll submissions, assessments, invoices, arrears, adjustments | Employers, contribution officers | party-registry, insured-lifecycle, legal-rules |
-| legal-rules | Versioned legislation, effective dates, applicability, calculation parameters, approvals | Legal, operations, benefits, finance | platform-governance |
+| legal-rules | Configurable jurisdiction/institution rule packs, versioned legal sources, effective dates, applicability, parameters, formula definitions, approvals, simulation and test cases | Legal, operations, benefits, finance | platform-governance, institution-configuration |
 | collection-reconciliation | Receipts, payment references, settlement, bank reconciliation, refunds, allocation | Finance, employers | contribution-operations, legal-rules |
 | claims-benefits | Claims, eligibility, pension/benefit calculations, beneficiaries, approvals, payment decisions | Individuals, retirees, benefits officers | insured-lifecycle, legal-rules, party-registry |
 | employer-compliance | Inspections, evidence, violations, objections, disputes, enforcement referrals | Inspectors, employers, legal | party-registry, contribution-operations, legal-rules |
