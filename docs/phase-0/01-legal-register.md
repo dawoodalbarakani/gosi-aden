@@ -132,3 +132,40 @@ ILO NATLEX metadata independently identifies Law No. 16 of 2008 (dated 15 April 
 - Sana'a-hosted Law No. 13 bis/2013 PDF, inspected at Articles 1–10, 24, 31–34, and 128: https://gcss.ye/wp-content/uploads/2020/09/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9-2013%D9%85.pdf
 - ISSA 2018 country profile: https://www.issa.int/node/183768
 - World Bank ESMF (secondary corroboration of Law 26/1991 as amended by Law 16/2008 and age-15 coverage): https://documents1.worldbank.org/curated/en/099102426092033238/pdf/P516972-f8821fcf-d45f-4373-b16f-fe588e61243c.pdf
+
+
+## 10. Further amendment and regulation research — 30 December 2026
+
+### 10.1 Law No. 16/2008 — identity corroborated; full text still unavailable
+ILO NATLEX identifies the amending instrument as **Law No. 16 of 2008**, dated **15 April 2008**, titled “Law No. 16 of 2008 amending Law No. 26 of 1991 concerning Social Security,” and associates the base law with *Al-Jarida Al-Rasmiya*. The Aden institution's own history page independently states that Law No. 26/1991 was amended by Law No. 16/2008.
+
+The full amendment text, Gazette issue/page reference, and article-by-article amendments were not retrieved from the public sources searched in this pass. The ILO record is metadata, not the amending instrument itself. Consequently, the project still cannot determine whether Articles 27, 28, or 49 of the 1991 base text were changed.
+
+### 10.2 The 2016 amendment — existence reported, instrument unidentified
+ISSA's 2018 profile lists 2008 (Law No. 16), 2013, and 2016 as amendments associated with Law No. 26/1991. Its 2022 country profile repeats the 2016 entry and states that Law No. 13 of 2013 is not applicable in Aden. Neither profile identifies the 2016 instrument number, title, date, amending articles, or territorial scope in the reviewed regulatory-framework table.
+
+**Finding:** record “2016 amendment — reported by ISSA; primary instrument not identified” as an unresolved legal item. Do not infer that it is a formal amendment to the statutory text, or assume its territorial scope, without the underlying instrument.
+
+### 10.3 Executive regulations — statutory authority located; instrument not yet identified
+Article 115 of Law No. 26/1991 provides that its executive regulation is to be issued by Republican Decree after approval by the Council of Ministers and the Presidency Council, on the Minister's submission. The publicly accessible National Information Center and Public Prosecutor copies of the 1991 law reproduce this provision, but the searches in this pass did not locate the corresponding decree or a certified copy of the regulation.
+
+For Law No. 13 bis/2013, Article 127 states that its executive regulation is to be issued by Republican Decree within three months of the law's issuance. The Sana'a institution's law page reproduces Article 127, but no implementing decree was located in the searched public sources. This is an evidence gap, not proof that no regulation exists.
+
+A separate historical page for the public-sector pension authority mentions Republican Decree No. 125 of 1992 as the executive regulation for Law No. 25/1991. That instrument concerns the public-sector pension law and must **not** be mistaken for the executive regulation of private-sector Social Insurance Law No. 26/1991.
+
+### 10.4 Legal source hierarchy and operational hold
+- Primary instrument text and official Gazette publication are required to establish amendment content and commencement.
+- ILO NATLEX and ISSA are useful corroborating metadata / comparative profiles, not substitutes for the amending instrument.
+- Institutional website statements establish what the institution publicly represents, not by themselves the full legal effect of an amendment.
+- The 1991 base-law Articles 27, 28, and 49 remain historical text findings only until amendments and applicable regulations are mapped.
+- No rate, eligibility condition, penalty, wage base, or benefit formula may be enabled in the product on this evidence alone.
+
+### 10.5 Newly reviewed sources
+- ILO NATLEX, Law No. 16/2008 metadata (15 April 2008): https://www.ilo.org/dyn/natlex/natlex4.detail?p_classcount=11&p_classification=15&p_count=89&p_country=YEM&p_isn=49356&p_lang=en
+- Aden institution history / statement of Law 26/1991 amended by Law 16/2008: https://gcss-yemen.org/%D9%86%D8%B4%D8%A3%D8%A9-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A9/
+- ISSA 2018 profile: https://www.issa.int/node/183768
+- ISSA 2022 profile (policy snapshot as of 1 January 2022): https://www.issa.int/sites/default/files/documents/2024-01/Yemen%202022%20-%20ISSA%20country%20profile.pdf
+- Yemen NIC, Law 26/1991, including Article 115: https://yemen-nic.info/db/laws_ye/detail.php?ID=11294
+- Public Prosecutor legal library, Gazette reference for Law 26/1991: https://www.agoye.gov.ye/page.php?id=314&lng=arabic
+- Sana'a institution, Law 13 bis/2013, including Article 127: https://gcss.ye/law/
+- Historical public-sector authority page mentioning Decree 125/1992 for Law 25/1991 only: https://gasspyemen.org/%D9%86%D8%A8%D9%80%D9%80%D9%80%D8%B0%D8%A9-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA/
