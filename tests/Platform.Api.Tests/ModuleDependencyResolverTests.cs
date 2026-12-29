@@ -68,7 +68,7 @@ public sealed class ModuleDependencyResolverTests
     private static ModuleManifest Manifest(
         string id,
         params ModuleDependency[] dependencies) =>
-        Manifest(id, dependencies, "1.0.0");
+        new(id, id, "1.0.0", "1.0", dependencies, Array.Empty<string>());
 
     private static ModuleManifest Manifest(string id, string version) =>
         new(id, id, version, "1.0", Array.Empty<ModuleDependency>(), Array.Empty<string>());
