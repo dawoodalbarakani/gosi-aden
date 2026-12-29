@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, SearchX } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function NotFound() {
@@ -16,9 +15,7 @@ export default function NotFound() {
           <p className="mt-2 max-w-sm text-sm leading-7 text-muted-foreground">
             قد يكون الرابط غير صحيح أو أن القسم غير موجود ضمن وحدات هذه المنصة.
           </p>
-          <Button asChild className="mt-6">
-            <Link href="/"><ArrowRight className="size-4" />العودة إلى لوحة التأسيس</Link>
-          </Button>
+          <Link href="/" className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"><ArrowRight className="size-4" />العودة إلى لوحة التأسيس</Link>
         </CardContent>
       </Card>
     </div>
