@@ -18,7 +18,15 @@
 - Configuration and workflow changes are validated before activation.
 - APIs must not provide tenant selection or cross-institution lookup.
 
-## 2. Installation bootstrap
+## 2. Configuration validation — initial implementation
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/configuration/validate` | Validate a typed package payload against its registered package/schema version and effective-date rules; does not persist or activate it |
+
+The first registered schema is `institution` version `1.0`. It validates required institution name, country code, jurisdiction code, default language and time-zone fields. The validation service returns structured diagnostics and does not execute arbitrary expressions. Authentication and persisted package workflows remain pending.
+
+## 3. Installation bootstrap
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -33,7 +41,7 @@
 
 Bootstrap is available only while installation status is `unprovisioned`. It is idempotent by bootstrap request key and must enforce the singleton institution invariant transactionally. Re-bootstrap cannot replace an active institution.
 
-## 3. Configuration packages
+## 4. Configuration packages
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -53,7 +61,7 @@ Bootstrap is available only while installation status is `unprovisioned`. It is 
 
 Draft section updates require If-Match and cannot target an active package. Approvals bind to the canonical content hash, not only the package ID.
 
-## 4. Module catalogue and lifecycle
+## 5. Module catalogue and lifecycle
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -69,7 +77,7 @@ Draft section updates require If-Match and cannot target an active package. Appr
 
 Activation and retirement are asynchronous-capable operations. Return an operation resource with status, diagnostics and correlation ID when work cannot complete in one request.
 
-## 5. Legal instruments and rule packs
+## 6. Legal instruments and rule packs
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -88,7 +96,7 @@ Activation and retirement are asynchronous-capable operations. Return an operati
 
 Evaluation API responses distinguish `completed`, `needsReview` and `blocked`. They include selected rule IDs, source references, engine version, pack version, input hash, rounding trace and result. Sensitive input facts are minimized in logs.
 
-## 6. Workflow definitions and instances
+## 7. Workflow definitions and instances
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -107,7 +115,7 @@ Evaluation API responses distinguish `completed`, `needsReview` and `blocked`. T
 
 Clients cannot PATCH workflow state directly. Every transition is a command with an idempotency key and expected instance version.
 
-## 7. Organization and localization configuration
+## 8. Organization and localization configuration
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -119,7 +127,7 @@ Clients cannot PATCH workflow state directly. Every transition is a command with
 | GET/POST | `/api/v1/currencies` | List/configure allowed currencies |
 | GET/POST | `/api/v1/numbering-schemes` | List/configure numbering schemes |
 
-## 8. Error model
+## 9. Error model
 
 Use RFC 9457 Problem Details with fields:
 - `type`, `title`, `status`, `detail`, `instance`.
@@ -141,7 +149,7 @@ Examples of stable codes:
 - `WORKFLOW_TRANSITION_NOT_AUTHORIZED`
 - `WORKFLOW_VERSION_CONFLICT`
 
-## 9. Security and audit requirements
+## 10. Security and audit requirements
 
 - Separate permissions for draft, validate, simulate, approve, activate, suspend and retire.
 - Enforce branch/data scope on every resource query and command.
@@ -151,7 +159,7 @@ Examples of stable codes:
 - Never include personal data, wage values, tokens or secrets in routine telemetry.
 - Protect exports with explicit authorization, purpose and audit record.
 
-## 10. Acceptance criteria
+## 11. Acceptance criteria
 
 - [ ] OpenAPI describes all endpoints, schemas, permissions, errors and concurrency behavior.
 - [ ] Bootstrap enforces one institution profile per installation.
