@@ -14,7 +14,7 @@ A high-trust administrative workspace for a social-insurance institution. Each d
 - **Signal teal:** #45C6B0 — primary actions and active navigation.
 - **Muted steel:** #91A4AD — secondary text.
 - **Divider slate:** #263640 — borders and separators.
-- Typography: bundled IBM Plex Sans Arabic Variable first, IBM Plex Sans Variable second, with system sans-serif fallback. Both variable font families are loaded locally through Fontsource; no runtime Google Fonts request is required.
+- Typography: bundled IBM Plex Sans Arabic first, IBM Plex Sans Variable second, with system sans-serif fallback. Both variable font families are loaded locally through Fontsource; no runtime Google Fonts request is required.
 - Default appearance: dark. Tokens are semantic CSS variables to permit a future light theme without rewriting components.
 
 ## Layout system
