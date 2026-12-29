@@ -53,3 +53,32 @@
 - No production data, production integrations or deployment are used during generic foundation work.
 - Each documentation change is peer-reviewed through a pull request.
 - Configuration, legal rules and workflows are versioned, validated and auditable.
+
+
+## Phase 1 implementation sequence — 30 December 2026
+
+1. **API and validation foundation**
+   - Use ASP.NET Core Minimal APIs, typed contracts, Problem Details and generated OpenAPI.
+   - Validate package type, schema version, version number, effective dates and JSON payload through registered validators.
+   - Keep validation stateless until package persistence and identity controls are ready.
+2. **PostgreSQL persistence foundation**
+   - Use EF Core 10 with Npgsql 10 and explicit PostgreSQL mappings.
+   - Enforce one installation record and at most one institution profile per installation with unique constraints and a singleton check constraint.
+   - Apply migrations only through a controlled deployment workflow; never migrate production automatically at startup.
+3. **Institution setup**
+   - Validate country code, jurisdiction, language and time-zone values supplied by the institution.
+   - Create only a draft profile in a serializable transaction.
+   - Keep public bootstrap endpoints disabled until authentication and authorization are implemented.
+4. **Module lifecycle safety**
+   - Resolve dependencies before installation/activation.
+   - Require reviewed migration plans and approvals for install, activation and retirement.
+   - Block retirement while active dependents remain; retired is terminal.
+5. **Frontend foundation**
+   - Build an Arabic RTL Next.js App Router workspace with shadcn/ui-compatible primitives, Tailwind CSS v4 semantic tokens and responsive desktop/mobile navigation.
+   - Keep preview data explicitly disconnected from API data.
+   - Keep static dashboard content server-rendered and isolate route-state client components to navigation.
+6. **Verification gates**
+   - Run .NET restore/build/test against disposable PostgreSQL 17.
+   - Run frontend lint, typecheck and production build.
+   - Verify browser viewports, keyboard navigation, contrast and screen-reader states before production approval.
+   - Keep Identity/RBAC, production provisioning and live insurance calculations approval-gated.
