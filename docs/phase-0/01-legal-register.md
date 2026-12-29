@@ -89,3 +89,46 @@ The Aden homepage describes the institution as established under Law No. 17 of 1
 
 ### 8.6 Rule-engine implications
 The rule catalogue must model insurance branch as a first-class dimension. Each rate component must carry payer, base, jurisdiction, covered population, branch, instrument/article, effective period, and approval status. The calculation engine must support multiple concurrent financing components (for example, a work-injury contribution plus an old-age/disability/death contribution) without assuming the public-facing headline percentage is the complete statutory rate.
+
+
+## 9. Article-level review of publicly available texts — 30 December 2026
+
+### 9.1 Law No. 26/1991 — confirmed provisions in the public text
+The Yemen National Information Center and the Public Prosecutor's public legal-library copy identify the law's two branches in Article 1: work-injury insurance and old-age/disability/death insurance. The public text states:
+- Article 27: work-injury insurance is financed by a 4% monthly employer contribution; workers must not bear any share of this branch.
+- Article 28: the Board may halve the work-injury contribution where the employer provides specified medical care, temporary disability compensation, and treatment travel costs; it may double the rate for employers failing specified safety precautions.
+- Article 49: old-age/disability/death insurance is financed by 9% employer + 6% insured-person contributions.
+
+These are provisions in the publicly available 1991 text, not a consolidated post-2008 statement. They must not be treated as the currently payable Aden rates until Law No. 16/2008 and any later applicable amendments are obtained and compared article by article.
+
+### 9.2 Law No. 13 bis/2013 — directly inspected PDF provisions
+The Sana'a-hosted PDF was opened and its text inspected:
+- Articles 1–2 identify two insurance branches: work injury and old age/disability/death.
+- Article 5 sets mandatory coverage including private-sector workers aged 18 and over, and lists other covered categories.
+- Article 8 applies both insurance branches to employers with one or more workers.
+- Article 9 requires mandatory insurance, prohibits charging the insured person any insurance expense except where the law specifically provides, and provides for a permanent insured number/card.
+- Article 24 sets payment due on the first day of the month following the contribution month and payment within 15 days, and provides specific delay/additional penalties.
+- Articles 31–32 require a separate financial account for each insurance branch and state 2% employer-funded work-injury insurance, 11% employer + 7% insured-person old-age/disability/death contributions, and 1% treasury funding for that latter branch.
+- Articles 33–34 require development of an integrated insurance information system, electronic replacement of manual workflows, electronic archiving with creator/reviewer identification, information security, and prohibit changing legal data-processing rules except by legislation.
+- Article 128 repeals Law No. 26/1991 and its amendments under the 2013 law's own text.
+
+The PDF's promulgation date line appears blank in the hosted copy. Record the instrument identity as printed, but obtain an official Gazette copy to verify its date, publication, and legal status.
+
+### 9.3 Amendment and consolidated-text status
+ILO NATLEX metadata independently identifies Law No. 16 of 2008 (dated 15 April 2008) as amending Law No. 26/1991. A public legal catalogue lists the amendment by title and year, but the amendment's full text was not retrieved in this pass. ISSA's 2018 and 2022 profiles list a 2016 amendment but do not provide the instrument number in the reviewed material. The legal register therefore remains incomplete and cannot yet state which 1991 provisions were amended or whether Articles 27, 28, or 49 remain unchanged.
+
+### 9.4 Legal and product implications
+- Maintain separate contribution components per insurance branch, payer, wage base, and effective period.
+- Keep branch funds and ledgers separately identifiable.
+- Treat electronic insured records, archive provenance, and secure information exchange as explicit legal-domain requirements in the Sana'a 2013 profile; assess Aden requirements separately.
+- A legal rule must not be activated based only on a 1991 base text if a later amendment is known but not yet inspected.
+- Preserve the original law text and each amendment as distinct legal instruments; generate a consolidated view only after an approved article-by-article amendment map.
+
+### 9.5 Newly reviewed legal sources
+- Yemen National Information Center, Law No. 26/1991: https://yemen-nic.info/db/laws_ye/detail.php?ID=11294
+- Public Prosecutor legal library, Law No. 26/1991: https://agoyemen.net/lib_details.php?id=51
+- ILO NATLEX metadata, Law No. 16/2008 amendment: https://www.ilo.org/dyn/natlex/natlex4.detail?p_classcount=11&p_classification=15&p_count=89&p_country=YEM&p_isn=49356&p_lang=en
+- Yemen public legal catalogue, listing Law No. 16/2008: https://www.yemencg.com/yc2001-2023.html
+- Sana'a-hosted Law No. 13 bis/2013 PDF, inspected at Articles 1–10, 24, 31–34, and 128: https://gcss.ye/wp-content/uploads/2020/09/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9-2013%D9%85.pdf
+- ISSA 2018 country profile: https://www.issa.int/node/183768
+- World Bank ESMF (secondary corroboration of Law 26/1991 as amended by Law 16/2008 and age-15 coverage): https://documents1.worldbank.org/curated/en/099102426092033238/pdf/P516972-f8821fcf-d45f-4373-b16f-fe588e61243c.pdf
