@@ -23,6 +23,22 @@ concurrency:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: social_insurance_test
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d social_insurance_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      ConnectionStrings__Platform: Host=localhost;Port=5432;Database=social_insurance_test;Username=ci;Password=ci
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,6 +47,9 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+
+      - name: Restore tools
+        run: dotnet tool restore
 
       - name: Restore
         run: dotnet restore tests/Platform.Api.Tests/Platform.Api.Tests.csproj
