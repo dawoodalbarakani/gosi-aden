@@ -1,6 +1,5 @@
 import { ArrowLeft, ArrowUpLeft, Building2, CheckCircle2, CircleDashed, FileCheck2, Layers3, ShieldAlert, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
@@ -36,8 +35,8 @@ export default function HomePage() {
           <h2 className="mt-5 text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">تهيئة مؤسسة التأمينات،<br className="hidden sm:block" /> من مكان واحد.</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">ابدأ بتعريف المؤسسة وضبط الاختصاص والقواعد والهيكل التنظيمي. تُفعّل الوحدات بعد اكتمال التحقق والموافقات المطلوبة.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/institution" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-teal-400 px-4 text-sm font-semibold text-slate-950 transition-colors hover:bg-teal-300">استكمال إعداد المؤسسة <ArrowLeft className="size-4" /></Link>
-            <Link href="/configuration" className="inline-flex h-11 items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10">عرض دليل التهيئة</Link>
+            <a href="#setup-steps" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-teal-400 px-4 text-sm font-semibold text-slate-950 transition-colors hover:bg-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">عرض خطوات التأسيس <ArrowLeft className="size-4" /></a>
+            <a href="#modules" className="inline-flex h-11 items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">استعراض الوحدات</a>
           </div>
         </div>
         <div className="relative mt-8 flex flex-wrap gap-2 text-xs text-slate-300 sm:absolute sm:bottom-7 sm:left-8 sm:mt-0">
@@ -63,7 +62,7 @@ export default function HomePage() {
       </section>
 
       <div className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
-        <Card>
+        <Card id="setup-steps">
           <CardHeader className="flex-row items-center justify-between">
             <div><CardTitle>خطوات التأسيس</CardTitle><CardDescription>المسار المقترح قبل بدء التشغيل المؤسسي</CardDescription></div>
             <Badge variant="neutral">4 خطوات أساسية</Badge>
@@ -92,7 +91,7 @@ export default function HomePage() {
         </Card>
       </div>
 
-      <section aria-labelledby="modules-heading">
+      <section id="modules" aria-labelledby="modules-heading">
         <div className="mb-4 flex items-end justify-between">
           <div><h2 id="modules-heading" className="text-base font-bold">كتالوج الوحدات</h2><p className="mt-1 text-xs text-muted-foreground">كتالوج أولي قابل للتخصيص وفق نطاق المؤسسة.</p></div>
           <span className="flex items-center gap-1 text-xs font-semibold text-primary">إدارة الوحدات <ArrowUpLeft className="size-3.5" /></span>
