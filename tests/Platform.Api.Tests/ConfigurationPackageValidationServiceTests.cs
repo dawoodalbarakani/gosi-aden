@@ -11,7 +11,7 @@ public sealed class ConfigurationPackageValidationServiceTests
     public void Accepts_a_supported_package_with_a_valid_effective_period()
     {
         var service = CreateService();
-        using var payload = JsonDocument.Parse("""{"defaultLanguage":"ar","timeZone":"Asia/Aden"}""");
+        using var payload = JsonDocument.Parse("""{"officialName":"Synthetic Institution","countryCode":"ZZ","jurisdictionCode":"TEST","defaultLanguage":"ar","timeZone":"UTC"}""");
 
         var result = service.Validate(new ConfigurationPackageDraft(
             "institution", 1, "1.0", DateTimeOffset.Parse("2026-01-01T00:00:00Z"),
@@ -62,28 +62,7 @@ public sealed class ConfigurationPackageValidationServiceTests
     }
 
     private static ConfigurationPackageValidationService CreateService() =>
-        new([new InstitutionSchemaValidator()]);
+        new([new InstitutionConfigurationPayloadValidator()]);
 
-    private sealed class InstitutionSchemaValidator : IConfigurationPayloadValidator
-    {
-        public bool Supports(string packageType, string schemaVersion) =>
-            packageType == "institution" && schemaVersion == "1.0";
 
-        public IReadOnlyCollection<ConfigurationDiagnostic> Validate(JsonElement payload)
-        {
-            var diagnostics = new List<ConfigurationDiagnostic>();
-            if (!payload.TryGetProperty("defaultLanguage", out var language) ||
-                language.ValueKind != JsonValueKind.String ||
-                string.IsNullOrWhiteSpace(language.GetString()))
-            {
-                diagnostics.Add(new(
-                    "INSTITUTION_DEFAULT_LANGUAGE_REQUIRED",
-                    "A default language is required.",
-                    "error",
-                    "$.defaultLanguage"));
-            }
-
-            return diagnostics;
-        }
-    }
 }
