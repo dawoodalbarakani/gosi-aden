@@ -65,6 +65,7 @@ jobs:
           --startup-project src/Platform.Api/Platform.Api.csproj
           --context SocialInsurance.Platform.Infrastructure.Identity.IdentityPlatformDbContext
           --output-dir Identity/Migrations
+          --configuration Release
           --no-build
 
       - name: Upload generated identity migration
