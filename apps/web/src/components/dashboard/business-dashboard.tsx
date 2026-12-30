@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, ArrowUpRight, BadgeCheck,
@@ -187,7 +188,7 @@ export function BusinessDashboard() {
               </table>
               {filteredTasks.length === 0 && <p className="py-8 text-center text-xs text-muted-foreground">لا توجد مهام تطابق عبارة البحث.</p>}
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-[10px] text-muted-foreground"><span>عرض {filteredTasks.length} من {tasks.length} مهام توضيحية</span><a href="/workflows" className="inline-flex items-center gap-1 font-semibold text-primary">فتح مركز الإجراءات <ArrowLeft className="size-3" /></a></div>
+            <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-[10px] text-muted-foreground"><span>عرض {filteredTasks.length} من {tasks.length} مهام توضيحية</span><Link href="/workflows" className="inline-flex items-center gap-1 font-semibold text-primary">فتح مركز الإجراءات <ArrowLeft className="size-3" /></Link></div>
           </CardContent>
         </Card>
 
@@ -205,7 +206,7 @@ export function BusinessDashboard() {
       <section>
         <div className="mb-3 flex items-center justify-between"><div><h2 className="text-sm font-bold">الوصول السريع</h2><p className="mt-1 text-xs text-muted-foreground">المهام الأكثر استخداماً في العمل اليومي</p></div><Badge variant="neutral">مسارات واجهة أولية</Badge></div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {quickActions.map(({ label, description, icon: Icon, href }) => <a key={href} href={href} className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-accent/40"><div className="grid size-10 shrink-0 place-items-center rounded-xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground"><Icon className="size-[18px]" /></div><div className="min-w-0 flex-1"><p className="text-xs font-semibold">{label}</p><p className="mt-1 text-[10px] text-muted-foreground">{description}</p></div><ArrowUpLeft className="size-4 text-muted-foreground transition group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" /></a>)}
+          {quickActions.map(({ label, description, icon: Icon, href }) => <Link key={href} href={href} className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-accent/40"><div className="grid size-10 shrink-0 place-items-center rounded-xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground"><Icon className="size-[18px]" /></div><div className="min-w-0 flex-1"><p className="text-xs font-semibold">{label}</p><p className="mt-1 text-[10px] text-muted-foreground">{description}</p></div><ArrowUpLeft className="size-4 text-muted-foreground transition group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" /></Link>)}
         </div>
       </section>
 
