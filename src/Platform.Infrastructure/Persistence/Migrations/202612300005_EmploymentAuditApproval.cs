@@ -10,6 +10,8 @@ public sealed class EmploymentAuditApproval : Migration
 {
     protected override void Up(MigrationBuilder migrationBuilder)
     {
+        migrationBuilder.DropCheckConstraint(name: "ck_employment_coverage_status", table: "employment_relationship");
+        migrationBuilder.AddCheckConstraint(name: "ck_employment_coverage_status", table: "employment_relationship", sql: "coverage_status IN ('pending_review','active','suspended','ended','rejected')");
         migrationBuilder.AddColumn<Guid>(
             name: "created_by_user_id",
             table: "employment_relationship",
@@ -59,6 +61,8 @@ public sealed class EmploymentAuditApproval : Migration
     protected override void Down(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.DropTable(name: "employment_lifecycle_event");
+        migrationBuilder.DropCheckConstraint(name: "ck_employment_coverage_status", table: "employment_relationship");
+        migrationBuilder.AddCheckConstraint(name: "ck_employment_coverage_status", table: "employment_relationship", sql: "coverage_status IN ('pending_review','active','suspended','ended')");
         migrationBuilder.DropColumn(name: "created_by_user_id", table: "employment_relationship");
     }
 }
