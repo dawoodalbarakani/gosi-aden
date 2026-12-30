@@ -38,7 +38,15 @@ public sealed class OrganizationStructure : Migration
             name: "ux_organization_unit_parent_code",
             table: "organization_unit",
             columns: new[] { "parent_id", "code" },
-            unique: true);
+            unique: true,
+            filter: "parent_id IS NOT NULL");
+
+        migrationBuilder.CreateIndex(
+            name: "ux_organization_unit_root_code",
+            table: "organization_unit",
+            column: "code",
+            unique: true,
+            filter: "parent_id IS NULL");
 
         migrationBuilder.CreateTable(
             name: "organization_unit_closure",
