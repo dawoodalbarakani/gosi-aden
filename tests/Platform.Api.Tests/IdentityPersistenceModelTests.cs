@@ -53,6 +53,33 @@ public sealed class IdentityPersistenceModelTests
             ]));
     }
 
+
+    [Fact]
+    public void Identity_audit_events_are_indexed_structured_and_restrict_actor_deletion()
+    {
+        using var context = CreateContext();
+        var entity = context.Model.FindEntityType(typeof(IdentityAuditEvent));
+
+        Assert.NotNull(entity);
+        Assert.Equal("identity_audit_event", entity!.GetTableName());
+        Assert.Equal("jsonb", entity.FindProperty(nameof(IdentityAuditEvent.ChangeSummaryJson))!
+            .GetColumnType());
+        Assert.Contains(entity.GetIndexes(), index =>
+            index.Properties.Select(property => property.Name)
+                .SequenceEqual([nameof(IdentityAuditEvent.OccurredAt)]));
+        Assert.Contains(entity.GetIndexes(), index =>
+            index.Properties.Select(property => property.Name)
+                .SequenceEqual([
+                    nameof(IdentityAuditEvent.TargetType),
+                    nameof(IdentityAuditEvent.TargetId)
+                ]));
+
+        var actorRelationship = entity.GetForeignKeys().Single(foreignKey =>
+            foreignKey.PrincipalEntityType.ClrType == typeof(ApplicationUser));
+        Assert.Equal(DeleteBehavior.Restrict, actorRelationship.DeleteBehavior);
+        Assert.True(actorRelationship.Properties.Single().IsNullable);
+    }
+
     private static IdentityPlatformDbContext CreateContext()
     {
         var options = new DbContextOptionsBuilder<IdentityPlatformDbContext>()
