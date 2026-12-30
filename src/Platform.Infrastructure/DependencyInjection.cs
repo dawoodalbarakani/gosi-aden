@@ -13,7 +13,7 @@ namespace SocialInsurance.Platform.Infrastructure;
 public static class DependencyInjection {
  public static IServiceCollection AddPlatformInfrastructure(this IServiceCollection services,IConfiguration configuration) {
   var platformConnectionString=configuration.GetConnectionString("Platform");
-  if(!string.IsNullOrWhiteSpace(platformConnectionString)){services.AddDbContext<PlatformDbContext>(options=>options.UseNpgsql(platformConnectionString));services.AddScoped<IInstitutionProfileStore,EfInstitutionProfileStore>();services.AddScoped<IEmployerRegistryStore,EfEmployerRegistryStore>();services.AddScoped<IInsuredRegistryStore,EfInsuredRegistryStore>();services.AddScoped<IEmploymentRegistryStore,EfEmploymentRegistryStore>();services.AddScoped<IEmploymentLifecycleStore,EfEmploymentLifecycleStore>();}
+  if(!string.IsNullOrWhiteSpace(platformConnectionString)){services.AddDbContext<PlatformDbContext>(options=>options.UseNpgsql(platformConnectionString));services.AddScoped<IInstitutionProfileStore,EfInstitutionProfileStore>();services.AddScoped<IEmployerRegistryStore,EfEmployerRegistryStore>();services.AddScoped<IInsuredRegistryStore,EfInsuredRegistryStore>();services.AddScoped<IEmploymentRegistryStore,EfEmploymentRegistryStore>();services.AddScoped<IEmploymentLifecycleStore,EfEmploymentLifecycleStore>();services.AddScoped<IEmploymentReviewStore,EfEmploymentReviewStore>();}
   var identityConnectionString=configuration.GetConnectionString("Identity");
   if(!string.IsNullOrWhiteSpace(identityConnectionString)){
    services.AddDbContext<IdentityPlatformDbContext>(options=>options.UseNpgsql(identityConnectionString,postgres=>postgres.MigrationsHistoryTable("__IdentityMigrationsHistory")));
