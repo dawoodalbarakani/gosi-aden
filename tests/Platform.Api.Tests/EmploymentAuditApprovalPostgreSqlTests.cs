@@ -60,6 +60,9 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
         Assert.Equal("pending_review", registered.CoverageStatus);
 
         context.ChangeTracker.Clear(); // A lifecycle command runs in a new request-scoped unit of work.
+        var reviewStore = new EfEmploymentReviewStore(context);
+        var queue = await reviewStore.ListPendingAsync(1, 25);
+        Assert.Contains(queue.Items, x => x.Id == registered.Id);
         var lifecycle = new EfEmploymentLifecycleStore(context);
         await Assert.ThrowsAsync<EmploymentRegistryConflictException>(() =>
             lifecycle.TransitionAsync(new EmploymentLifecycleCommand(
@@ -85,6 +88,11 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
         Assert.Equal("DOCUMENTS_VERIFIED", events[1].ReasonCode);
         Assert.Equal("Synthetic review completed.", events[1].Notes);
         Assert.Equal("approval-test", events[1].CorrelationId);
+        var history = await reviewStore.ListEventsAsync(registered.Id, 50);
+        Assert.Equal(2, history.Count);
+        Assert.Equal("approve", history[0].Action);
+        var emptyQueue = await reviewStore.ListPendingAsync(1, 25);
+        Assert.DoesNotContain(emptyQueue.Items, x => x.Id == registered.Id);
 
         var immutableEvent = await context.EmploymentLifecycleEvents
             .SingleAsync(x => x.EmploymentRelationshipId == registered.Id &&
