@@ -51,7 +51,7 @@ function Trend({ value, positive = true }: { value: string; positive?: boolean }
 }
 
 function MetricCard({ title, value, unit, note, trend, icon: Icon, accent }: {
-  title: string; value: string; unit: string; note: string; trend: string; icon: typeof Users; accent: string;
+  title: string; value: string; unit: string; note: string; trend: string; icon: typeof Users; accent: string; positive?: boolean;
 }) {
   return (
     <Card className="group relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30">
@@ -66,7 +66,7 @@ function MetricCard({ title, value, unit, note, trend, icon: Icon, accent }: {
           <span className="text-[11px] text-muted-foreground">{unit}</span>
         </div>
         <div className="mt-3 flex items-center justify-between gap-2 border-t border-border/70 pt-3">
-          <Trend value={trend} />
+          <Trend value={trend} positive={positive} />
           <span className="text-[10px] text-muted-foreground">{note}</span>
         </div>
       </CardContent>
