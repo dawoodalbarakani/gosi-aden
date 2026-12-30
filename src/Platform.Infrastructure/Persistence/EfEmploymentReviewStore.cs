@@ -9,7 +9,7 @@ public sealed class EfEmploymentReviewStore(PlatformDbContext context,IOrganizat
     public async Task<EmploymentReviewPage> ListPendingAsync(int page, int pageSize, CancellationToken cancellationToken = default)
     {
         var query = context.EmploymentRelationships.AsNoTracking()
-            .WithinOrganizationScope(context,scopes.ScopeIds)
+            .WithinOrganizationScope(context,scopes.Grants)
             .Where(x => x.CoverageStatus == "pending_review");
         var total = await query.CountAsync(cancellationToken);
         var rows = await query.Include(x => x.InsuredPerson).Include(x => x.Employer)
