@@ -41,10 +41,11 @@ builder.Services
         options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
         options.MapInboundClaims = false;
     });
-builder.Services.AddTransient<IClaimsTransformation, LocalIdentityClaimsTransformation>();
+builder.Services.AddScoped<IClaimsTransformation, LocalIdentityClaimsTransformation>();
 builder.Services.AddAuthorization();
 builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
 builder.Services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
+builder.Services.AddSingleton<IAuthorizationHandler, OrganizationScopeAuthorizationHandler>();
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IConfigurationPayloadValidator, InstitutionConfigurationPayloadValidator>();
 builder.Services.AddSingleton<ConfigurationPackageValidationService>();

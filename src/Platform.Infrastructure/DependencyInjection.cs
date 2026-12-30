@@ -46,6 +46,13 @@ public static class DependencyInjection
                 .AddEntityFrameworkStores<IdentityPlatformDbContext>();
 
             services.AddScoped<ILocalIdentityResolver, EfLocalIdentityResolver>();
+            services.AddScoped<IIdentityAuditWriter, EfIdentityAuditWriter>();
+            services.AddHttpContextAccessor();
+            services.AddSingleton(TimeProvider.System);
+        }
+        else
+        {
+            services.AddScoped<ILocalIdentityResolver, DenyAllLocalIdentityResolver>();
         }
 
         services.AddHealthChecks()

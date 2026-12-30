@@ -6,85 +6,74 @@ using SocialInsurance.Platform.Infrastructure.Identity;
 namespace SocialInsurance.Platform.Api.Authentication;
 
 /// <summary>
-/// Replaces externally supplied authorization claims with permissions and scopes
-/// resolved from the installation's local identity database.
+/// Converts a validated external token into a locally authorized principal.
+/// An external token without an enabled local account is anonymous to this application.
 /// </summary>
-public sealed class LocalIdentityClaimsTransformation(IServiceProvider services)
+public sealed class LocalIdentityClaimsTransformation(ILocalIdentityResolver resolver)
     : IClaimsTransformation
 {
-    public const string LocalUserIdClaim = "local_user_id";
-    public const string OrganizationScopeClaim = "organization_scope";
-    private const string TransformedClaim = "social_insurance_identity_resolved";
+    private const string TransformationMarker = "social_insurance_identity_resolved";
 
     public async Task<ClaimsPrincipal> TransformAsync(ClaimsPrincipal principal)
     {
         ArgumentNullException.ThrowIfNull(principal);
 
-        if (principal.HasClaim(TransformedClaim, "true"))
-        {
-            return principal;
-        }
+        var identities = principal.Identities
+            .Select(identity => new ClaimsIdentity(
+                identity.Claims.Where(claim =>
+                    claim.Type != IdentityClaimTypes.Permission &&
+                    claim.Type != IdentityClaimTypes.LocalUserId &&
+                    claim.Type != IdentityClaimTypes.OrganizationScope &&
+                    claim.Type != TransformationMarker),
+                identity.AuthenticationType,
+                identity.NameClaimType,
+                identity.RoleClaimType))
+            .ToArray();
 
-        var transformed = new ClaimsPrincipal(
-            principal.Identities.Select(identity => new ClaimsIdentity(identity)));
-
-        foreach (var identity in transformed.Identities)
-        {
-            foreach (var claim in identity.FindAll(PermissionClaims.Permission).ToArray())
-            {
-                identity.RemoveClaim(claim);
-            }
-
-            foreach (var claim in identity.FindAll(LocalUserIdClaim).ToArray())
-            {
-                identity.RemoveClaim(claim);
-            }
-
-            foreach (var claim in identity.FindAll(OrganizationScopeClaim).ToArray())
-            {
-                identity.RemoveClaim(claim);
-            }
-        }
-
-        var authenticatedIdentity = transformed.Identities.FirstOrDefault(identity => identity.IsAuthenticated);
+        var transformed = new ClaimsPrincipal(identities);
+        var authenticatedIdentity = identities.FirstOrDefault(identity => identity.IsAuthenticated);
         if (authenticatedIdentity is null)
         {
             return transformed;
         }
 
-        var resolver = services.GetService<ILocalIdentityResolver>();
         var issuer = principal.FindFirst("iss")?.Value;
         var subject = principal.FindFirst("sub")?.Value;
+        LocalIdentitySnapshot? localIdentity = null;
 
-        if (resolver is not null &&
-            !string.IsNullOrWhiteSpace(issuer) &&
-            !string.IsNullOrWhiteSpace(subject))
+        if (!string.IsNullOrWhiteSpace(issuer) && !string.IsNullOrWhiteSpace(subject))
         {
-            var localIdentity = await resolver.ResolveAsync(issuer, subject);
-            if (localIdentity is not null)
+            localIdentity = await resolver.ResolveAsync(issuer, subject);
+        }
+
+        if (localIdentity is null)
+        {
+            var anonymousIdentities = identities.Select(identity =>
+                identity.IsAuthenticated
+                    ? new ClaimsIdentity(identity.Claims, null, identity.NameClaimType, identity.RoleClaimType)
+                    : identity);
+            return new ClaimsPrincipal(anonymousIdentities);
+        }
+
+        authenticatedIdentity.AddClaim(new Claim(
+            IdentityClaimTypes.LocalUserId,
+            localIdentity.UserId.ToString("D")));
+
+        foreach (var permission in localIdentity.PermissionKeys.Distinct(StringComparer.Ordinal))
+        {
+            if (!string.IsNullOrWhiteSpace(permission))
             {
-                authenticatedIdentity.AddClaim(new Claim(
-                    LocalUserIdClaim,
-                    localIdentity.UserId.ToString("D")));
-
-                foreach (var permission in localIdentity.PermissionKeys.Distinct(StringComparer.Ordinal))
-                {
-                    if (!string.IsNullOrWhiteSpace(permission))
-                    {
-                        authenticatedIdentity.AddClaim(new Claim(PermissionClaims.Permission, permission));
-                    }
-                }
-
-                foreach (var scope in localIdentity.OrganizationScopes)
-                {
-                    authenticatedIdentity.AddClaim(new Claim(
-                        OrganizationScopeClaim,
-                        $"{scope.ScopeType}:{scope.ScopeId:D}"));
-                }
+                authenticatedIdentity.AddClaim(new Claim(IdentityClaimTypes.Permission, permission));
             }
         }
 
-        authenticatedIdentity.AddClaim(new Claim(TransformedClaim, "true"));
+        foreach (var scope in localIdentity.OrganizationScopes)
+        {
+            authenticatedIdentity.AddClaim(new Claim(
+                IdentityClaimTypes.OrganizationScope,
+                $"{scope.ScopeType}:{scope.ScopeId:D}"));
+        }
+
         return transformed;
     }
 }

@@ -1,6 +1,5 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.Extensions.DependencyInjection;
 using SocialInsurance.Platform.Api.Authentication;
 using SocialInsurance.Platform.Infrastructure.Authorization;
 using SocialInsurance.Platform.Infrastructure.Identity;
@@ -11,15 +10,32 @@ namespace Platform.Api.Tests;
 public sealed class LocalIdentityClaimsTransformationTests
 {
     [Fact]
-    public async Task Transformation_removes_external_permissions_when_no_local_mapping_exists()
+    public async Task Transformation_removes_external_permissions_and_anonymizes_unmapped_user()
     {
         var principal = CreatePrincipal(
-            new Claim(PermissionClaims.Permission, "system.admin"));
+            new Claim(IdentityClaimTypes.Permission, "system.admin"),
+            new Claim(IdentityClaimTypes.LocalUserId, Guid.NewGuid().ToString()),
+            new Claim(IdentityClaimTypes.OrganizationScope, $"branch:{Guid.NewGuid()}"));
 
         var transformed = await CreateTransformation(null).TransformAsync(principal);
 
-        Assert.DoesNotContain(transformed.Claims, claim => claim.Type == PermissionClaims.Permission);
-        Assert.DoesNotContain(transformed.Claims, claim => claim.Type == LocalIdentityClaimsTransformation.LocalUserIdClaim);
+        Assert.False(transformed.Identity?.IsAuthenticated);
+        Assert.DoesNotContain(transformed.Claims, claim => claim.Type == IdentityClaimTypes.Permission);
+        Assert.DoesNotContain(transformed.Claims, claim => claim.Type == IdentityClaimTypes.LocalUserId);
+        Assert.DoesNotContain(transformed.Claims, claim => claim.Type == IdentityClaimTypes.OrganizationScope);
+    }
+
+    [Fact]
+    public async Task Forged_transformation_marker_cannot_bypass_local_resolution()
+    {
+        var principal = CreatePrincipal(
+            new Claim("social_insurance_identity_resolved", "true"),
+            new Claim(IdentityClaimTypes.Permission, "system.admin"));
+
+        var transformed = await CreateTransformation(null).TransformAsync(principal);
+
+        Assert.False(transformed.Identity?.IsAuthenticated);
+        Assert.DoesNotContain(transformed.Claims, claim => claim.Type == IdentityClaimTypes.Permission);
     }
 
     [Fact]
@@ -32,21 +48,22 @@ public sealed class LocalIdentityClaimsTransformationTests
             ["contributions.read", "contributions.read"],
             [new OrganizationScopeClaim("branch", branchId)]));
         var principal = CreatePrincipal(
-            new Claim(PermissionClaims.Permission, "system.admin"));
+            new Claim(IdentityClaimTypes.Permission, "system.admin"));
 
         var transformed = await CreateTransformation(resolver).TransformAsync(principal);
 
+        Assert.True(transformed.Identity?.IsAuthenticated);
         Assert.DoesNotContain(transformed.Claims, claim =>
-            claim.Type == PermissionClaims.Permission && claim.Value == "system.admin");
+            claim.Type == IdentityClaimTypes.Permission && claim.Value == "system.admin");
         Assert.Contains(transformed.Claims, claim =>
-            claim.Type == PermissionClaims.Permission && claim.Value == "contributions.read");
-        Assert.Single(transformed.Claims.Where(claim =>
-            claim.Type == PermissionClaims.Permission && claim.Value == "contributions.read"));
+            claim.Type == IdentityClaimTypes.Permission && claim.Value == "contributions.read");
+        Assert.Single(transformed.Claims, claim =>
+            claim.Type == IdentityClaimTypes.Permission && claim.Value == "contributions.read");
         Assert.Contains(transformed.Claims, claim =>
-            claim.Type == LocalIdentityClaimsTransformation.LocalUserIdClaim &&
+            claim.Type == IdentityClaimTypes.LocalUserId &&
             claim.Value == userId.ToString("D"));
         Assert.Contains(transformed.Claims, claim =>
-            claim.Type == LocalIdentityClaimsTransformation.OrganizationScopeClaim &&
+            claim.Type == IdentityClaimTypes.OrganizationScope &&
             claim.Value == $"branch:{branchId:D}");
     }
 
@@ -61,7 +78,8 @@ public sealed class LocalIdentityClaimsTransformationTests
         var transformed = await CreateTransformation(resolver).TransformAsync(principal);
 
         Assert.Equal(0, resolver.CallCount);
-        Assert.DoesNotContain(transformed.Claims, claim => claim.Type == PermissionClaims.Permission);
+        Assert.False(transformed.Identity?.IsAuthenticated);
+        Assert.DoesNotContain(transformed.Claims, claim => claim.Type == IdentityClaimTypes.Permission);
     }
 
     [Fact]
@@ -77,24 +95,14 @@ public sealed class LocalIdentityClaimsTransformationTests
         Assert.True(first.Length <= 128);
     }
 
-    private static ClaimsPrincipal CreatePrincipal(params Claim[] additionalClaims)
-    {
-        return new ClaimsPrincipal(new ClaimsIdentity(
+    private static ClaimsPrincipal CreatePrincipal(params Claim[] additionalClaims) =>
+        new(new ClaimsIdentity(
             [new Claim("iss", "https://identity.example.test/"),
-             new Claim("sub", "stable-subject") , .. additionalClaims],
+             new Claim("sub", "stable-subject"), .. additionalClaims],
             authenticationType: "Bearer"));
-    }
 
-    private static LocalIdentityClaimsTransformation CreateTransformation(ILocalIdentityResolver? resolver)
-    {
-        var services = new ServiceCollection();
-        if (resolver is not null)
-        {
-            services.AddSingleton(resolver);
-        }
-
-        return new LocalIdentityClaimsTransformation(services.BuildServiceProvider());
-    }
+    private static LocalIdentityClaimsTransformation CreateTransformation(ILocalIdentityResolver? resolver) =>
+        new(resolver ?? new DenyAllLocalIdentityResolver());
 
     private sealed class FakeResolver(LocalIdentitySnapshot? snapshot) : ILocalIdentityResolver
     {

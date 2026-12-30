@@ -1,54 +1,55 @@
 # Identity, OIDC and RBAC Foundation
 
-**Status:** JWT bearer validation and local identity resolution are wired. Role-derived permission and organizational-scope claims are generated from the installation-local Identity database. Identity administration, audited mutation workflows and bootstrap enrollment remain pending.
+**Status:** JWT bearer validation, local identity resolution, exact permission grants, organization-scope authorization and an append-only audit writer are implemented on the feature branch. Identity administration, audited mutation orchestration, external-login linking and bootstrap enrollment remain pending.
 
 ## Deployment trust boundary
 
-Each installation is a single institution with its own identity configuration, user population, database and secrets. The platform is an OIDC relying party / JWT resource server. It does not issue tokens and must not accept unsigned, locally fabricated or implicitly trusted tokens.
+Each installation is one institution with its own identity configuration, users, database and secrets. The platform is an OIDC relying party / JWT resource server. It does not issue tokens.
 
-## OIDC validation
+## OIDC validation and local identity
 
-- Authority and Audience are per-installation deployment configuration, not source-code constants.
-- OidcAuthenticationConfiguration validates configuration before the API host starts.
-- Production/staging environments require Authority, Audience and ConnectionStrings:Identity; missing values prevent startup.
-- Authority must be an absolute URI and must use HTTPS outside Development.
-- Development may omit both OIDC values and the Identity connection string for local API/health tests. When Identity storage is configured, local identity resolution is enabled.
-- No issuer, audience, client secret or signing key is committed to the repository.
-- JWT bearer validation validates signature, issuer, audience and lifetime using provider metadata and signing keys.
-- The identity provider is responsible for MFA, credential lifecycle, recovery and interactive login. The platform validates access tokens on API requests.
+- Authority and Audience are per-installation configuration. Production requires Authority, Audience and ConnectionStrings:Identity; missing configuration prevents startup.
+- Authority must be an absolute URI and HTTPS outside Development.
+- JWT Bearer validates token signature, issuer, audience and lifetime using provider metadata and signing keys.
+- The exact validated iss + sub pair maps to an existing local user through ASP.NET Identity external-login records.
+- LoginProvider is a stable SHA-256 namespace derived from the exact issuer string; subject is the provider key. Same subject from different issuers cannot collide.
+- No email auto-linking. Account linking must be operator-controlled and audited.
+- Missing mappings and disabled local accounts are converted to anonymous principals. A valid external token alone is insufficient to authenticate into the institution's application.
+- Incoming permission, local_user_id, organization_scope and internal transformation-marker claims are removed before local values are derived. No caller-supplied marker can bypass resolution.
+- Development without an Identity connection uses a deny-all resolver; protected endpoints do not accept external-only identities.
+- JWT Bearer remains the API scheme. ASP.NET Identity provides local persistence and role stores, not cookie sign-in.
 
-## Local account mapping
+## Permission and scope authorization
 
-- The validated token's exact iss and sub pair is mapped to an existing local user through ASP.NET Identity's external-login mapping.
-- LoginProvider is a stable SHA-256 namespace derived from the exact issuer string (oidc:<hex digest>); the subject remains the provider key. Identical subjects from different issuers therefore cannot collide.
-- Account linking/provisioning must use a controlled administrative process. Email matching and automatic linking are prohibited.
-- Missing mappings and disabled local users receive no local identity, permissions or organization scopes.
-- A local_user_id claim is added only after successful local mapping.
-- The API continues to use JWT Bearer; ASP.NET Core Identity is used for persistence, user/role stores and controlled account administration, not as a replacement cookie authentication scheme.
+- Permission claim: permission. Dynamic policy: Permission:<permission-key>.
+- Permissions come only from local user-role membership joined to identity_role_permission; matching is exact and case-sensitive; no wildcard grants.
+- Organization scope claim: organization_scope in scopeType:guid form.
+- Dynamic scope policy: OrganizationScope:<scopeType>:<scope-guid>.
+- Scope authorization requires both a local_user_id and an exact organization_scope claim. Missing or mismatched scopes are denied.
+- Claims-based scope authorization is an endpoint-level gate. Business services and database queries must additionally constrain returned rows to the authorized scope; claims must never replace query predicates.
 
-## Permission model
+## Audit controls
 
-- Authorization is permission-based, not role-name based at endpoint boundaries.
-- Permission claim type: permission.
-- API policy name: Permission:<permission-key>.
-- Permission keys are loaded from identity_role_permission through local user-role membership. Duplicate grants are collapsed; matching remains exact and case-sensitive.
-- Any inbound permission, local_user_id or organization_scope claims are removed by the claims transformation before local values are added. An external OIDC token cannot grant local permissions by including a same-named claim.
-- No wildcard permissions are implemented.
-- Data scopes are emitted as organization_scope claims in scopeType:guid form. They are identity context only; business query filters and scoped authorization policies must still enforce them server-side before exposing scoped records.
+- IIdentityAuditWriter appends identity audit events with actor, action, target, UTC timestamp and request correlation identifier.
+- Change summaries use an explicit allow-list (displayName, isEnabled, roleName, permissionKey, scopeType, scopeId, externalIssuerHash, accountStatus); unknown keys and null values are omitted; values over 512 characters are rejected.
+- Passwords, tokens, secrets, raw credentials and unapproved personal fields are not serialized.
+- IdentityPlatformDbContext rejects EF-tracked update/delete operations against audit events.
+- This is an application-boundary safeguard, not a database-level immutable ledger. Production database roles, triggers/WORM retention and privileged access controls are separate hardening work.
+- The writer is infrastructure only. Account/role/grant/scope mutation services must append audit records in the same transaction before administrative APIs are enabled.
 
 ## Persistence and startup
 
-- IdentityPlatformDbContext is registered only when ConnectionStrings:Identity is present.
-- The dedicated context uses __IdentityMigrationsHistory, separate from platform migration history.
-- Production startup fails closed if the Identity connection string is missing.
-- Identity password/lockout options are explicit and conservative. No default user, password or signing key is seeded.
-- Migrations remain a deployment responsibility. The API does not call Database.Migrate() at startup.
+- IdentityPlatformDbContext is separate from PlatformDbContext and uses __IdentityMigrationsHistory.
+- Identity stores are registered with AddIdentityCore, AddRoles and AddEntityFrameworkStores.
+- Password complexity and lockout options are explicit.
+- No default administrator, default password or signing key is seeded.
+- No automatic Database.Migrate() call occurs during API startup.
 
 ## Remaining security gates
 
-- Implement organization-scope authorization requirements and mandatory query-level enforcement for branch/department resources.
-- Implement audited account/role/grant/scope mutation services with append-only event writes and strict change-summary allow-lists.
-- Implement one-time, operator-controlled administrator enrollment; no public self-registration.
-- Add administrative workflows for external-login linking with issuer/subject collision checks and audit.
-- Do not enable user-management endpoints until audit and bootstrap gates are complete.
-- Never log access tokens, refresh tokens, passwords, password hashes or provider secrets.
+- Operator-controlled external-login link/provisioning flow with issuer/subject uniqueness checks and audit.
+- Transactional account/role/grant/scope mutation services.
+- Server-side query filters/specifications for every branch/department-scoped business dataset.
+- One-time administrator enrollment with deployment-provided secret, single-use semantics and audit.
+- Database-level audit protection and retention policy.
+- Do not expose user-management or sensitive business endpoints until these gates and PostgreSQL integration tests are complete.

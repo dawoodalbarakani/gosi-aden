@@ -12,6 +12,30 @@ public sealed class IdentityPlatformDbContext(
     public DbSet<UserOrganizationScope> UserOrganizationScopes => Set<UserOrganizationScope>();
     public DbSet<IdentityAuditEvent> AuditEvents => Set<IdentityAuditEvent>();
 
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        EnsureAuditEventsAreAppendOnly();
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+
+    public override Task<int> SaveChangesAsync(
+        bool acceptAllChangesOnSuccess,
+        CancellationToken cancellationToken = default)
+    {
+        EnsureAuditEventsAreAppendOnly();
+        return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
+    private void EnsureAuditEventsAreAppendOnly()
+    {
+        if (ChangeTracker.Entries<IdentityAuditEvent>().Any(entry =>
+                entry.State is EntityState.Modified or EntityState.Deleted))
+        {
+            throw new InvalidOperationException(
+                "Identity audit events are append-only and cannot be updated or deleted.");
+        }
+    }
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -52,7 +76,6 @@ public sealed class IdentityPlatformDbContext(
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("fk_identity_role_permission_role");
         });
-
 
         builder.Entity<IdentityAuditEvent>(entity =>
         {
