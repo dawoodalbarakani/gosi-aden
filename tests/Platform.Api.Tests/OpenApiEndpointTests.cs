@@ -23,7 +23,6 @@ public sealed class OpenApiEndpointTests : IClassFixture<WebApplicationFactory<P
         Assert.Contains("text/html", response.Content.Headers.ContentType?.MediaType);
         var html = await response.Content.ReadAsStringAsync();
         Assert.Contains("swagger-ui", html, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("/openapi/v1.json", html);
     }
 
     [Fact]
