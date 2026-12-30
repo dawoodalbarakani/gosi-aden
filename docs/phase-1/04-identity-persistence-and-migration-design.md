@@ -104,3 +104,17 @@ The following model foundation has now been added on the existing feature branch
 - Focused model tests for GUID keys, unique normalized usernames, duplicate role-permission prevention, and duplicate scope prevention.
 
 **Not yet wired into application startup:** the context is intentionally not registered with the runtime service collection and no Identity stores or user-management endpoints are exposed. The generated migration/snapshot, PostgreSQL integration test, local-user resolution, enabled-account enforcement, and audited bootstrap remain mandatory gates. This avoids allowing runtime code to write to a schema that has not yet been migrated and verified.
+
+
+## 10. Audit event model progress
+
+An initial audit-event persistence model has now been added to the Identity context:
+
+- Nullable actor reference for system-originated events, with restrictive deletion behavior when an actor exists.
+- Required action, target type, and target identifier.
+- UTC event timestamp and optional correlation identifier.
+- Structured change summary stored as PostgreSQL `jsonb`.
+- Indexes for chronological queries, target history, and actor history.
+- Model tests assert the JSONB mapping, query indexes, and restrictive actor relationship.
+
+The first generated migration artifact (CI run 240) predates this audit-event addition. It was reviewed as an EF-generated artifact but is **not yet the migration to commit or apply**. Regenerate the Identity migration from the updated model, inspect it, and run PostgreSQL migration tests before registering the context at runtime. The audit entity is a persistence model only at this stage; an audited write service, append-only enforcement, retention policy, and redaction/allow-list policy remain to be implemented before production use.
