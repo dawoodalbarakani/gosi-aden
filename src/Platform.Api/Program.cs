@@ -82,6 +82,21 @@ app.MapGet("/api/v1", () => TypedResults.Ok(new
 .WithSummary("Get platform information")
 .Produces(StatusCodes.Status200OK);
 
+app.MapGet("/api/v1/dashboard/overview", () => TypedResults.Ok(new DashboardOverviewResponse(
+    "unavailable",
+    DateTimeOffset.UtcNow,
+    null,
+    Array.Empty<DashboardMetric>(),
+    new Dictionary<string, int>(),
+    Array.Empty<DashboardTaskItem>(),
+    Array.Empty<DashboardActivityItem>(),
+    ["DASHBOARD_DOMAIN_DATA_NOT_AVAILABLE"])))
+.RequireAuthorization()
+.WithName("GetDashboardOverview")
+.WithTags("Dashboard")
+.WithSummary("Get the authenticated user dashboard overview for the institution scope")
+.Produces<DashboardOverviewResponse>(StatusCodes.Status200OK)
+.Produces(StatusCodes.Status401Unauthorized);
 app.MapPost("/api/v1/configuration/validate", (ValidateConfigurationRequest request, ConfigurationPackageValidationService validator) =>
 {
     var result = validator.Validate(new ConfigurationPackageDraft(
