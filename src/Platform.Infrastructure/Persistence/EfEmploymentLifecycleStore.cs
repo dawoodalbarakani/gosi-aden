@@ -5,7 +5,14 @@ using SocialInsurance.Platform.Infrastructure.Authorization;
 namespace SocialInsurance.Platform.Infrastructure.Persistence;
 public sealed class EfEmploymentLifecycleStore(PlatformDbContext context,IOrganizationScopeAccessor scopes):IEmploymentLifecycleStore {
  public async Task<EmploymentSummary?> TransitionAsync(EmploymentLifecycleCommand command,CancellationToken cancellationToken=default){
-  var row=await context.EmploymentRelationships.WithinOrganizationScope(context,scopes.Grants).Include(x=>x.InsuredPerson).Include(x=>x.Employer).SingleOrDefaultAsync(x=>x.Id==command.EmploymentId,cancellationToken);
+  var isVisible = await context.EmploymentRelationships.AsNoTracking()
+   .WithinOrganizationScope(context, scopes.Grants)
+   .AnyAsync(x => x.Id == command.EmploymentId, cancellationToken);
+  if (!isVisible) return null;
+
+  // Perform the authorization predicate first, then load the tracked aggregate by key for mutation.
+  var row=await context.EmploymentRelationships.Include(x=>x.InsuredPerson).Include(x=>x.Employer)
+   .SingleOrDefaultAsync(x=>x.Id==command.EmploymentId,cancellationToken);
   if(row is null||row.Version!=command.ExpectedVersion)return null;
   if(command.ActorUserId==Guid.Empty)throw new EmploymentRegistryConflictException("A verified local actor is required for lifecycle changes.");
   if(command.Action=="approve"&&(row.CreatedByUserId is null||row.CreatedByUserId==command.ActorUserId))throw new EmploymentRegistryConflictException("Approval requires a different local user from the registering user; legacy records without creator attribution must be reviewed through a controlled migration.");
