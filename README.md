@@ -102,8 +102,11 @@ Initial platform endpoints:
 - `GET /api/v1` — product metadata and single-institution deployment mode.
 - `GET /openapi/v1.json` — generated OpenAPI document.
 - `POST /api/v1/configuration/validate` — validate an institution configuration payload without persisting or activating it.
+- `GET /api/v1/employers` — permission-protected employer search and pagination.
+- `GET /api/v1/employers/{id}` — permission-protected employer detail.
+- `POST /api/v1/employers` — permission-protected employer registration; new records always start in `pending_review`.
 
-The API now has an EF Core/Npgsql persistence foundation, an initial installation/institution schema migration, configuration validation and a validated institution draft setup service. The HTTP bootstrap workflow remains gated until identity and authorization are in place. Identity, authorization, audit persistence and operational insurance modules remain in progress. The web app is an Arabic RTL design preview and is not yet connected to API data. Do not expose the current slice as a production service.
+The API now has an EF Core/Npgsql persistence foundation, configuration validation, institution setup, OIDC/JWT authentication, local identity resolution, permission and organization-scope authorization, and identity audit persistence. Audited identity administration/bootstrap and query-level branch-scope enforcement remain pending. The Employer Registry vertical slice includes PostgreSQL entities and migration, application validation, protected list/detail/create endpoints, and an Arabic RTL directory at `/employers`. Its same-origin proxy requires a caller-provided bearer token; browser OIDC sign-in is not yet integrated. The main business dashboard remains a clearly labelled synthetic preview, not live financial or workflow data. Employer mutation audit integration and approval workflows remain production gates. Do not expose the current slice as a production service.
 
 To apply the initial migration to a disposable or approved target database, configure `ConnectionStrings__Platform` and run:
 
@@ -120,6 +123,8 @@ Never run this against a production database without the institution's release a
 - [Frontend design system](docs/phase-1/02-frontend-design-system.md)
 - [Institution setup service](docs/phase-1/03-institution-setup-service.md)
 - [Frontend design review](docs/phase-1/04-frontend-design-review.md)
+- [Business dashboard experience](docs/phase-1/05-business-dashboard-experience.md)
+- [Employer registry design](docs/phase-1/06-employer-registry-design.md)
 
 ## Web application
 
