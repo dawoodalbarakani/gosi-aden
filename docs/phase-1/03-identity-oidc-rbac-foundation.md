@@ -8,7 +8,12 @@ Each installation is a single institution with its own identity configuration, u
 
 ## OIDC validation
 
-- Authority (issuer/metadata endpoint) and Audience are deployment secrets/configuration, not source-code constants.
+- Authority (issuer/metadata endpoint) and Audience are per-installation deployment configuration, not source-code constants.
+- `OidcAuthenticationConfiguration` validates the configuration before the API host starts.
+- Production/staging environments require both values; a missing value prevents startup rather than silently leaving authentication unconfigured.
+- Authority must be an absolute URI and must use HTTPS outside the Development environment.
+- Development may omit both values so local health checks and integration tests can run without an external identity provider; partially configured or malformed values are still rejected.
+- No issuer, audience, client secret or signing key is committed to the repository.
 - JWT bearer validation must validate signature, issuer, audience and lifetime using provider metadata and signing keys.
 - HTTPS metadata is required outside explicitly isolated local development.
 - Missing or invalid authority configuration must fail closed; no development signing key or fallback issuer is permitted.
