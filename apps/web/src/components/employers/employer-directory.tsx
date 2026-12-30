@@ -1,5 +1,5 @@
 "use client";
-import {useCallback,useEffect,useState} from "react";
+import {useCallback,useEffect,useState,type FormEvent} from "react";
 import {BriefcaseBusiness,Building2,ChevronLeft,ChevronRight,CircleAlert,Plus,RefreshCw,Search,ShieldAlert} from "lucide-react";
 import {Badge} from "@/components/ui/badge";
 import {Button} from "@/components/ui/button";
@@ -22,7 +22,7 @@ export function EmployerDirectory(){
   }catch(error){setMessage(error instanceof Error?error.message:"حدث خطأ غير متوقع.");setState("error");}
  },[page,search]);
  useEffect(()=>{const timer=window.setTimeout(()=>void load(),250);return()=>window.clearTimeout(timer);},[load]);
- async function submit(event:React.FormEvent<HTMLFormElement>){event.preventDefault();setSaving(true);setMessage(null);
+ async function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();setSaving(true);setMessage(null);
   const identifiers=form.identifierTypeCode.trim()&&form.identifierValue.trim()?[{issuingCountryCode:form.countryCode,identifierTypeCode:form.identifierTypeCode,identifierValue:form.identifierValue,isPrimary:true}]:[];
   try{const response=await fetch("/api/platform/employers",{method:"POST",headers:{"content-type":"application/json",accept:"application/json"},body:JSON.stringify({...form,tradingName:form.tradingName||null,registeredOn:null,identifiers})});
    if(response.status===401||response.status===403){setState("unauthorized");setMessage("يلزم تسجيل الدخول بصلاحية employers.create لإتمام التسجيل.");return;}
