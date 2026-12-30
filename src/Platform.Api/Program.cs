@@ -9,6 +9,8 @@ using SocialInsurance.Platform.Api.Authentication;
 using SocialInsurance.Platform.Api.Employers;
 using SocialInsurance.Platform.Api.Insured;
 using SocialInsurance.Platform.Api.Employment;
+using SocialInsurance.Platform.Api.Organization;
+using SocialInsurance.Platform.Application.Organization;
 using SocialInsurance.Platform.Infrastructure;
 using SocialInsurance.Platform.Api.Contracts;
 using SocialInsurance.Platform.Abstractions.Configuration;
@@ -107,6 +109,7 @@ builder.Services.AddScoped<InsuredRegistrationService>();
 builder.Services.AddScoped<EmploymentRegistrationService>();
 builder.Services.AddScoped<EmploymentLifecycleService>();
 builder.Services.AddScoped<EmploymentReviewService>();
+builder.Services.AddScoped<OrganizationUnitService>();
 builder.Services.AddHealthChecks()
     .AddCheck("self", () => HealthCheckResult.Healthy(), tags: ["live"]);
 
@@ -178,6 +181,7 @@ app.MapInsuredEndpoints();
 app.MapEmploymentEndpoints();
 app.MapEmploymentLifecycleEndpoints();
 app.MapEmploymentReviewEndpoints();
+app.MapOrganizationUnitEndpoints();
 
 app.MapPost(
     "/api/v1/configuration/validate",
