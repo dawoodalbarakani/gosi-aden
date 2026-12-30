@@ -34,9 +34,10 @@ public sealed class IdentityPostgreSqlMigrationTests
 
         foreach (var table in requiredTables)
         {
-            var exists = await context.Database.SqlQuery<bool>($"""
-                SELECT to_regclass('public.{table}') IS NOT NULL AS "Value"
-                """).SingleAsync();
+            var qualifiedTable = $"public.{table}";
+            var exists = await context.Database.SqlQuery<bool>(
+                $"SELECT to_regclass({qualifiedTable}) IS NOT NULL AS \"Value\"")
+                .SingleAsync();
             Assert.True(exists, $"Expected PostgreSQL table '{table}' to exist.");
         }
 
@@ -84,6 +85,7 @@ public sealed class IdentityPostgreSqlMigrationTests
         Assert.Equal(1, await context.UserOrganizationScopes.CountAsync());
         Assert.Equal(1, await context.AuditEvents.CountAsync());
 
+        context.ChangeTracker.Clear();
         context.RolePermissionGrants.Add(new RolePermissionGrant
         {
             RoleId = role.Id,
