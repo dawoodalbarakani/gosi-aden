@@ -6,7 +6,7 @@ export function Topbar() {
     <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur-xl sm:px-7">
       <div className="flex items-center gap-3">
         
-        <div><p className="text-xs text-muted-foreground">مساحة العمل / التأسيس</p><h1 className="mt-0.5 text-sm font-semibold">لوحة التحكم</h1></div>
+        <div><p className="text-xs text-muted-foreground">مساحة العمل / العمليات</p><h1 className="mt-0.5 text-sm font-semibold">لوحة الأعمال</h1></div>
       </div>
       <div className="flex items-center gap-2 sm:gap-3">
         <Badge variant="warning">معاينة الواجهة</Badge>
