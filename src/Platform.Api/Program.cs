@@ -3,6 +3,7 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using SocialInsurance.Platform.Infrastructure.Authorization;
+using SocialInsurance.Platform.Api.Authentication;
 using SocialInsurance.Platform.Infrastructure;
 using SocialInsurance.Platform.Api.Contracts;
 using SocialInsurance.Platform.Abstractions.Configuration;
@@ -12,6 +13,17 @@ using SocialInsurance.Platform.Application.Institution;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddProblemDetails();
+
+var oidcConfigurationErrors = OidcAuthenticationConfiguration.Validate(
+    builder.Configuration,
+    builder.Environment.IsDevelopment());
+if (oidcConfigurationErrors.Count > 0)
+{
+    throw new InvalidOperationException(
+        "Invalid OIDC authentication configuration:" + Environment.NewLine +
+        string.Join(Environment.NewLine, oidcConfigurationErrors));
+}
+
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
