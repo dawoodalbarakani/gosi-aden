@@ -23,6 +23,7 @@ public sealed class OpenApiEndpointTests : IClassFixture<WebApplicationFactory<P
         var document = await response.Content.ReadAsStringAsync();
         Assert.Contains("GetPlatformInformation", document);
         Assert.Contains("/api/v1", document);
+        Assert.Contains("/api/v1/dashboard/overview", document);
         Assert.Contains("/api/v1/configuration/validate", document);
     }
 }
