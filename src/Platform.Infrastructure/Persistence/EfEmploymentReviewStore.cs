@@ -27,7 +27,7 @@ public sealed class EfEmploymentReviewStore(PlatformDbContext context,IOrganizat
         Guid employmentId, int limit, CancellationToken cancellationToken = default)
     {
         var isVisible = await context.EmploymentRelationships.AsNoTracking()
-            .WithinOrganizationScope(context,scopes.ScopeIds)
+            .WithinOrganizationScope(context,scopes.Grants)
             .AnyAsync(x => x.Id == employmentId, cancellationToken);
         if (!isVisible) return Array.Empty<EmploymentLifecycleEventSummary>();
 
