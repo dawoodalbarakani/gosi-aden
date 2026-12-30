@@ -20,6 +20,27 @@ internal static class OrganizationScopeQueries
                 scopeIds.Contains(closure.AncestorId)));
     }
 
+
+    public static IQueryable<EmployerRecord> WithinOrganizationScope(
+        this IQueryable<EmployerRecord> query, PlatformDbContext context, IReadOnlyCollection<Guid> scopeIds)
+    {
+        if (scopeIds.Count == 0) return query.Where(_ => false);
+        return query.Where(record => record.OrganizationUnitId.HasValue &&
+            context.OrganizationUnitClosures.Any(closure =>
+                closure.DescendantId == record.OrganizationUnitId.Value &&
+                scopeIds.Contains(closure.AncestorId)));
+    }
+
+    public static IQueryable<InsuredPersonRecord> WithinOrganizationScope(
+        this IQueryable<InsuredPersonRecord> query, PlatformDbContext context, IReadOnlyCollection<Guid> scopeIds)
+    {
+        if (scopeIds.Count == 0) return query.Where(_ => false);
+        return query.Where(record => record.OrganizationUnitId.HasValue &&
+            context.OrganizationUnitClosures.Any(closure =>
+                closure.DescendantId == record.OrganizationUnitId.Value &&
+                scopeIds.Contains(closure.AncestorId)));
+    }
+
     public static Task<bool> CanAccessUnitAsync(
         this PlatformDbContext context,
         Guid unitId,
