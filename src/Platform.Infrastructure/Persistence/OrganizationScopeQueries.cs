@@ -17,6 +17,14 @@ internal static class OrganizationScopeQueries
             record.OrganizationUnitId.HasValue &&
             context.OrganizationUnitClosures.Any(closure =>
                 closure.DescendantId == record.OrganizationUnitId.Value &&
+                scopeIds.Contains(closure.AncestorId)) &&
+            record.InsuredPerson.OrganizationUnitId.HasValue &&
+            context.OrganizationUnitClosures.Any(closure =>
+                closure.DescendantId == record.InsuredPerson.OrganizationUnitId.Value &&
+                scopeIds.Contains(closure.AncestorId)) &&
+            record.Employer.OrganizationUnitId.HasValue &&
+            context.OrganizationUnitClosures.Any(closure =>
+                closure.DescendantId == record.Employer.OrganizationUnitId.Value &&
                 scopeIds.Contains(closure.AncestorId)));
     }
 
