@@ -10,6 +10,7 @@ public sealed class IdentityPlatformDbContext(
 {
     public DbSet<RolePermissionGrant> RolePermissionGrants => Set<RolePermissionGrant>();
     public DbSet<UserOrganizationScope> UserOrganizationScopes => Set<UserOrganizationScope>();
+    public DbSet<IdentityAuditEvent> AuditEvents => Set<IdentityAuditEvent>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -50,6 +51,38 @@ public sealed class IdentityPlatformDbContext(
                 .HasForeignKey(grant => grant.RoleId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("fk_identity_role_permission_role");
+        });
+
+
+        builder.Entity<IdentityAuditEvent>(entity =>
+        {
+            entity.ToTable("identity_audit_event");
+            entity.HasKey(auditEvent => auditEvent.Id).HasName("pk_identity_audit_event");
+            entity.Property(auditEvent => auditEvent.Id).HasColumnName("id");
+            entity.Property(auditEvent => auditEvent.ActorUserId).HasColumnName("actor_user_id");
+            entity.Property(auditEvent => auditEvent.Action).HasColumnName("action")
+                .HasMaxLength(128).IsRequired();
+            entity.Property(auditEvent => auditEvent.TargetType).HasColumnName("target_type")
+                .HasMaxLength(128).IsRequired();
+            entity.Property(auditEvent => auditEvent.TargetId).HasColumnName("target_id")
+                .HasMaxLength(128).IsRequired();
+            entity.Property(auditEvent => auditEvent.OccurredAt).HasColumnName("occurred_at")
+                .HasColumnType("timestamptz");
+            entity.Property(auditEvent => auditEvent.CorrelationId).HasColumnName("correlation_id")
+                .HasMaxLength(128);
+            entity.Property(auditEvent => auditEvent.ChangeSummaryJson).HasColumnName("change_summary")
+                .HasColumnType("jsonb");
+            entity.HasIndex(auditEvent => auditEvent.OccurredAt)
+                .HasDatabaseName("ix_identity_audit_event_occurred_at");
+            entity.HasIndex(auditEvent => new { auditEvent.TargetType, auditEvent.TargetId })
+                .HasDatabaseName("ix_identity_audit_event_target");
+            entity.HasIndex(auditEvent => auditEvent.ActorUserId)
+                .HasDatabaseName("ix_identity_audit_event_actor");
+            entity.HasOne(auditEvent => auditEvent.Actor)
+                .WithMany()
+                .HasForeignKey(auditEvent => auditEvent.ActorUserId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("fk_identity_audit_event_actor");
         });
 
         builder.Entity<UserOrganizationScope>(entity =>
