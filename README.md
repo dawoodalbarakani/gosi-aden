@@ -128,6 +128,9 @@ Never run this against a production database without the institution's release a
 - [Frontend design review](docs/phase-1/04-frontend-design-review.md)
 - [Business dashboard experience](docs/phase-1/05-business-dashboard-experience.md)
 - [Employer registry design](docs/phase-1/06-employer-registry-design.md)
+- [Insured person registry](docs/phase-1/07-insured-person-registry.md)
+- [Business dashboard experience](docs/phase-1/05-business-dashboard-experience.md)
+- [Employer registry design](docs/phase-1/06-employer-registry-design.md)
 
 ## Web application
 
