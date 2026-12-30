@@ -3,6 +3,7 @@
 ## Controlled transitions
 New employment relationships start in pending_review. The lifecycle API supports:
 - pending_review -> active (approve)
+- pending_review -> rejected (reject; reason code required)
 - active -> suspended (suspend)
 - suspended -> active (reactivate)
 - active/suspended -> ended (end)
@@ -15,12 +16,12 @@ Ending a relationship requires an end date on or after its start date and not be
 ## API
 POST /api/v1/employments/{id}/lifecycle
 Body: action, expectedVersion, optional endDate, reasonCode and notes.
-Actions: approve, suspend, reactivate, end.
+Actions: approve, reject, suspend, reactivate, end.
 
 The client cannot directly set an arbitrary coverage status. The endpoint is a controlled state machine.
 
 ## Governance
-Reason codes and notes are accepted by the command contract but are not yet persisted as an immutable lifecycle event. A dedicated transactionally coupled audit/event ledger is required before operational approval or service termination. Use synthetic data only until audit, field-level access, scope filtering, retention and encryption gates are closed.
+Lifecycle transitions and registration append their events to `employment_lifecycle_event` in the same EF Core save transaction as the business state change. The event records the actor, prior/new status, timestamp, reason, notes, correlation ID and resulting version. The application context rejects update/delete operations. This is not a DBA-proof immutable store; database roles/triggers or WORM retention remain production hardening requirements.
 
 
 ## Employment audit and separation-of-duties extension
@@ -34,3 +35,12 @@ The EF context rejects update/delete operations against lifecycle events. This i
 The frontend does not yet expose approval buttons. The current Next.js same-origin proxy requires a bearer token supplied by an authenticated caller, while frontend OIDC sign-in/token acquisition is not yet implemented. Showing apparently actionable approval controls before that integration would be misleading and unsafe. The review UI is deferred until the frontend identity session and scoped API access are implemented.
 
 Synthetic data only. Do not use for live coverage approval until institution-specific delegation, scope filtering, policy configuration, operational monitoring and security review are approved.
+
+
+## Review queue and history read APIs
+
+- `GET /api/v1/employment-review/queue?page=1&pageSize=25` requires `employment.review`; returns pending-review relationships oldest-first with bounded pagination (maximum 100).
+- `GET /api/v1/employment-review/{employmentId}/history?limit=50` requires `employment.audit.read`; returns the relationship's append-only lifecycle event timeline (maximum 200).
+- The review queue is read-only. Approve/reject continue through the versioned lifecycle command endpoint, requiring `employment.manage`, local actor attribution and separation-of-duties validation.
+- These read endpoints do not yet enforce branch/department query scopes because employment relationships do not yet carry an approved organizational ownership key. Do not grant these permissions broadly in a multi-branch operational environment until scope-aware data ownership is implemented.
+- The Next.js frontend still has no OIDC session/token acquisition. The APIs are protected and should be exercised through a trusted API client until the browser identity integration is delivered.
