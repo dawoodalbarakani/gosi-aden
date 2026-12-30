@@ -5,6 +5,9 @@ public sealed class EfEmploymentLifecycleStore(PlatformDbContext context):IEmplo
  public async Task<EmploymentSummary?> TransitionAsync(EmploymentLifecycleCommand command,CancellationToken cancellationToken=default){
   var row=await context.EmploymentRelationships.Include(x=>x.InsuredPerson).Include(x=>x.Employer).SingleOrDefaultAsync(x=>x.Id==command.EmploymentId,cancellationToken);
   if(row is null||row.Version!=command.ExpectedVersion)return null;
+  if(command.ActorUserId==Guid.Empty)throw new EmploymentRegistryConflictException("A verified local actor is required for lifecycle changes.");
+  if(command.Action=="approve"&&(row.CreatedByUserId is null||row.CreatedByUserId==command.ActorUserId))throw new EmploymentRegistryConflictException("Approval requires a different local user from the registering user; legacy records without creator attribution must be reviewed through a controlled migration.");
+  var previousStatus=row.CoverageStatus;
   var next=command.Action switch {
    "approve" when row.CoverageStatus=="pending_review"=>"active",
    "suspend" when row.CoverageStatus=="active"=>"suspended",
@@ -17,6 +20,7 @@ public sealed class EfEmploymentLifecycleStore(PlatformDbContext context):IEmplo
   if(next=="invalid_end_date")throw new EmploymentRegistryConflictException("End date cannot precede service start or extend beyond an existing end date.");
   row.CoverageStatus=next;if(command.Action=="end")row.EndDate=command.EndDate;
   row.UpdatedAt=DateTimeOffset.UtcNow;row.Version++;
+  context.EmploymentLifecycleEvents.Add(new EmploymentLifecycleEventRecord{Id=Guid.NewGuid(),EmploymentRelationshipId=row.Id,Action=command.Action,PreviousStatus=previousStatus,NewStatus=row.CoverageStatus,EndDate=row.EndDate,ActorUserId=command.ActorUserId,OccurredAt=row.UpdatedAt,ReasonCode=command.ReasonCode,Notes=command.Notes,CorrelationId=command.CorrelationId,ResultingVersion=row.Version});
   context.Entry(row).Property(x=>x.Version).OriginalValue=command.ExpectedVersion;
   try{await context.SaveChangesAsync(cancellationToken);}catch(DbUpdateConcurrencyException){return null;}
   return new EmploymentSummary(row.Id,row.InsuredPersonId,row.InsuredPerson.PersonNumber,row.InsuredPerson.GivenName+" "+row.InsuredPerson.FamilyName,row.EmployerId,row.Employer.EmployerNumber,row.Employer.LegalName,row.StartDate,row.EndDate,row.JobClassificationCode,row.WorkLocationCode,row.CoverageStatus,row.CreatedAt,row.Version,false);
