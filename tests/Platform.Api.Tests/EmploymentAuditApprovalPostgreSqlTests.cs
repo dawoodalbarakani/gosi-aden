@@ -25,11 +25,13 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
         var creatorId = Guid.NewGuid();
         var approverId = Guid.NewGuid();
         var personId = Guid.NewGuid();
+        var otherPersonId = Guid.NewGuid();
         var rootId = Guid.NewGuid();
         var branchId = Guid.NewGuid();
         var otherBranchId = Guid.NewGuid();
         var otherEmploymentId = Guid.NewGuid();
         var employerId = Guid.NewGuid();
+        var otherEmployerId = Guid.NewGuid();
         var now = DateTimeOffset.UtcNow;
 
         context.OrganizationUnits.AddRange(
@@ -45,6 +47,7 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
         context.InsuredPeople.Add(new InsuredPersonRecord
         {
             Id = personId,
+            OrganizationUnitId = branchId,
             PersonNumber = $"AUDI-I-{Guid.NewGuid():N}",
             GivenName = "Synthetic",
             FamilyName = "Insured",
@@ -57,6 +60,7 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
         context.Employers.Add(new EmployerRecord
         {
             Id = employerId,
+            OrganizationUnitId = branchId,
             EmployerNumber = $"AUDI-E-{Guid.NewGuid():N}",
             LegalName = "Synthetic Audit Employer",
             EntityTypeCode = "COMPANY",
@@ -66,10 +70,30 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
             CreatedAt = now,
             UpdatedAt = now
         });
+        context.InsuredPeople.Add(new InsuredPersonRecord
+        {
+            Id = otherPersonId, OrganizationUnitId = otherBranchId,
+            PersonNumber = $"AUDI-I-{Guid.NewGuid():N}", GivenName = "Other",
+            FamilyName = "Branch", CountryCode = "ZZ", JurisdictionCode = "TEST",
+            Status = "pending_review", CreatedAt = now, UpdatedAt = now
+        });
+        context.Employers.Add(new EmployerRecord
+        {
+            Id = otherEmployerId, OrganizationUnitId = otherBranchId,
+            EmployerNumber = $"AUDI-E-{Guid.NewGuid():N}", LegalName = "Other Branch Employer",
+            EntityTypeCode = "COMPANY", CountryCode = "ZZ", JurisdictionCode = "TEST",
+            Status = "active", CreatedAt = now, UpdatedAt = now
+        });
         await context.SaveChangesAsync();
 
         var scope = new FixedOrganizationScopeAccessor(branchId);
         var registry = new EfEmploymentRegistryStore(context, scope);
+        var employerRegistry = new EfEmployerRegistryStore(context, scope);
+        var insuredRegistry = new EfInsuredRegistryStore(context, scope);
+        Assert.Single((await employerRegistry.ListAsync(null, 1, 25)).Items);
+        Assert.Null(await employerRegistry.GetAsync(otherEmployerId));
+        Assert.Single((await insuredRegistry.ListAsync(null, 1, 25)).Items);
+        Assert.Null(await insuredRegistry.GetAsync(otherPersonId));
         var registered = await registry.RegisterAsync(new EmploymentDraft(
             personId, employerId, new DateOnly(2026, 1, 1), null, null, null,
             creatorId, "registration-test", branchId));
