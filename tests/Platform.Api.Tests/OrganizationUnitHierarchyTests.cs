@@ -25,7 +25,7 @@ public sealed class OrganizationUnitHierarchyTests
             AncestorId = rootId, DescendantId = rootId, Depth = 0
         });
         await context.SaveChangesAsync();
-        var store = new EfOrganizationUnitStore(context);
+        var store = new EfOrganizationUnitStore(context, new FixedScopeAccessor(rootId));
         var child = await store.CreateAsync(new(
             "BR-01", "Branch 01", "BRANCH", rootId, new DateOnly(2026, 1, 1), null));
         var closure = await context.OrganizationUnitClosures.AsNoTracking()
@@ -41,8 +41,13 @@ public sealed class OrganizationUnitHierarchyTests
         var options = new DbContextOptionsBuilder<PlatformDbContext>()
             .UseInMemoryDatabase(Guid.NewGuid().ToString("N")).Options;
         await using var context = new PlatformDbContext(options);
-        var store = new EfOrganizationUnitStore(context);
+        var store = new EfOrganizationUnitStore(context, new FixedScopeAccessor(Guid.NewGuid()));
         await Assert.ThrowsAsync<InvalidOperationException>(() => store.CreateAsync(new(
             "BR-02", "Branch 02", "BRANCH", Guid.NewGuid(), new DateOnly(2026, 1, 1), null)));
+    }
+    private sealed class FixedScopeAccessor(Guid id) : SocialInsurance.Platform.Infrastructure.Authorization.IOrganizationScopeAccessor
+    {
+        public IReadOnlyCollection<SocialInsurance.Platform.Infrastructure.Authorization.OrganizationScopeGrant> Grants =>
+            [new("HEAD_OFFICE", id)];
     }
 }
