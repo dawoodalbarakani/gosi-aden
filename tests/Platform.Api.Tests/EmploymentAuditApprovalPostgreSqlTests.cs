@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using SocialInsurance.Platform.Abstractions.Employment;
 using SocialInsurance.Platform.Infrastructure.Persistence;
 using SocialInsurance.Platform.Infrastructure.Persistence.Entities;
+using SocialInsurance.Platform.Infrastructure.Authorization;
 using Xunit;
 
 namespace Platform.Api.Tests;
@@ -24,9 +25,23 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
         var creatorId = Guid.NewGuid();
         var approverId = Guid.NewGuid();
         var personId = Guid.NewGuid();
+        var rootId = Guid.NewGuid();
+        var branchId = Guid.NewGuid();
+        var otherBranchId = Guid.NewGuid();
+        var otherEmploymentId = Guid.NewGuid();
         var employerId = Guid.NewGuid();
         var now = DateTimeOffset.UtcNow;
 
+        context.OrganizationUnits.AddRange(
+            new OrganizationUnitRecord { Id = rootId, Code = "HQ", Name = "Head office", UnitTypeCode = "HEAD_OFFICE", Status = "active", EffectiveFrom = new DateOnly(2020, 1, 1), CreatedAt = now, UpdatedAt = now },
+            new OrganizationUnitRecord { Id = branchId, Code = "BR-A", Name = "Branch A", UnitTypeCode = "BRANCH", ParentId = rootId, Status = "active", EffectiveFrom = new DateOnly(2020, 1, 1), CreatedAt = now, UpdatedAt = now },
+            new OrganizationUnitRecord { Id = otherBranchId, Code = "BR-B", Name = "Branch B", UnitTypeCode = "BRANCH", ParentId = rootId, Status = "active", EffectiveFrom = new DateOnly(2020, 1, 1), CreatedAt = now, UpdatedAt = now });
+        context.OrganizationUnitClosures.AddRange(
+            new OrganizationUnitClosureRecord { AncestorId = rootId, DescendantId = rootId, Depth = 0 },
+            new OrganizationUnitClosureRecord { AncestorId = branchId, DescendantId = branchId, Depth = 0 },
+            new OrganizationUnitClosureRecord { AncestorId = otherBranchId, DescendantId = otherBranchId, Depth = 0 },
+            new OrganizationUnitClosureRecord { AncestorId = rootId, DescendantId = branchId, Depth = 1 },
+            new OrganizationUnitClosureRecord { AncestorId = rootId, DescendantId = otherBranchId, Depth = 1 });
         context.InsuredPeople.Add(new InsuredPersonRecord
         {
             Id = personId,
@@ -53,17 +68,34 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
         });
         await context.SaveChangesAsync();
 
-        var registry = new EfEmploymentRegistryStore(context);
+        var scope = new FixedOrganizationScopeAccessor(branchId);
+        var registry = new EfEmploymentRegistryStore(context, scope);
         var registered = await registry.RegisterAsync(new EmploymentDraft(
             personId, employerId, new DateOnly(2026, 1, 1), null, null, null,
-            creatorId, "registration-test"));
+            creatorId, "registration-test", branchId));
         Assert.Equal("pending_review", registered.CoverageStatus);
 
+        context.EmploymentRelationships.Add(new EmploymentRelationshipRecord
+        {
+            Id = otherEmploymentId, OrganizationUnitId = otherBranchId, InsuredPersonId = personId,
+            EmployerId = employerId, StartDate = new DateOnly(2026, 2, 1),
+            CoverageStatus = "pending_review", CreatedByUserId = creatorId,
+            CreatedAt = now, UpdatedAt = now, Version = 1
+        });
+        await context.SaveChangesAsync();
+
+        var visibleEmployment = await registry.ListAsync(null, 1, 25);
+        Assert.Single(visibleEmployment.Items);
+        Assert.Equal(registered.Id, visibleEmployment.Items[0].Id);
+
         context.ChangeTracker.Clear(); // A lifecycle command runs in a new request-scoped unit of work.
-        var reviewStore = new EfEmploymentReviewStore(context);
+        var reviewStore = new EfEmploymentReviewStore(context, scope);
         var queue = await reviewStore.ListPendingAsync(1, 25);
         Assert.Contains(queue.Items, x => x.Id == registered.Id);
-        var lifecycle = new EfEmploymentLifecycleStore(context);
+        Assert.DoesNotContain(queue.Items, x => x.Id == otherEmploymentId);
+        Assert.Empty(await reviewStore.ListEventsAsync(otherEmploymentId, 50));
+        var lifecycle = new EfEmploymentLifecycleStore(context, scope);
+        Assert.Null(await lifecycle.TransitionAsync(new EmploymentLifecycleCommand(otherEmploymentId, "approve", 1, ActorUserId: approverId)));
         await Assert.ThrowsAsync<EmploymentRegistryConflictException>(() =>
             lifecycle.TransitionAsync(new EmploymentLifecycleCommand(
                 registered.Id, "approve", 1, ActorUserId: creatorId)));
