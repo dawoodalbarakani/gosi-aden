@@ -159,8 +159,8 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
         immutableEvent.Notes = "tampered";
         await Assert.ThrowsAsync<InvalidOperationException>(() => context.SaveChangesAsync());
     }
-    private sealed class FixedOrganizationScopeAccessor(Guid scopeId) : IOrganizationScopeAccessor
+    private sealed class FixedOrganizationScopeAccessor(Guid scopeId, string scopeType = "BRANCH") : IOrganizationScopeAccessor
     {
-        public IReadOnlyCollection<OrganizationScopeGrant> Grants => [new OrganizationScopeGrant("BRANCH", scopeId)];
+        public IReadOnlyCollection<OrganizationScopeGrant> Grants => [new OrganizationScopeGrant(scopeType, scopeId)];
     }
 }
