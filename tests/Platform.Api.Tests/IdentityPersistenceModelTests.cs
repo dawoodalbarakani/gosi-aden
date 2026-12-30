@@ -24,7 +24,7 @@ public sealed class IdentityPersistenceModelTests
     public void Role_permissions_reject_duplicate_grants_for_the_same_role_and_key()
     {
         using var context = CreateContext();
-        var entity = context.GetService<IDesignTimeModel>().Model
+        var entity = context.Model
             .FindEntityType(typeof(RolePermissionGrant));
 
         Assert.NotNull(entity);
@@ -39,7 +39,7 @@ public sealed class IdentityPersistenceModelTests
     public void User_scope_assignments_are_unique_per_user_scope_kind_and_scope_id()
     {
         using var context = CreateContext();
-        var entity = context.GetService<IDesignTimeModel>().Model
+        var entity = context.Model
             .FindEntityType(typeof(UserOrganizationScope));
 
         Assert.NotNull(entity);
