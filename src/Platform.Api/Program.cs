@@ -36,6 +36,7 @@ builder.Services.AddScoped<EmployerRegistrationService>();
 builder.Services.AddScoped<InsuredRegistrationService>();
 builder.Services.AddScoped<EmploymentRegistrationService>();
 builder.Services.AddScoped<EmploymentLifecycleService>();
+builder.Services.AddScoped<EmploymentReviewService>();
 builder.Services.AddHealthChecks().AddCheck("self",()=>HealthCheckResult.Healthy(),tags:["live"]);
 builder.Services.AddPlatformInfrastructure(builder.Configuration);
 var app=builder.Build();
@@ -48,6 +49,7 @@ app.MapEmployerEndpoints();
 app.MapInsuredEndpoints();
 app.MapEmploymentEndpoints();
 app.MapEmploymentLifecycleEndpoints();
+app.MapEmploymentReviewEndpoints();
 app.MapPost("/api/v1/configuration/validate",(ValidateConfigurationRequest request,ConfigurationPackageValidationService validator)=>{var result=validator.Validate(new ConfigurationPackageDraft(request.PackageType,request.Version,request.SchemaVersion,request.EffectiveFrom,request.EffectiveTo,request.Payload));return TypedResults.Ok(result);}).WithName("ValidateConfigurationPackage").WithTags("Configuration").WithSummary("Validate a versioned configuration package without persisting it").Produces<ConfigurationValidationResult>(200);
 app.Run();
 public partial class Program { }
