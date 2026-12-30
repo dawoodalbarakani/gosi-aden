@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using SocialInsurance.Platform.Abstractions.Employment;
+using SocialInsurance.Platform.Infrastructure.Persistence.Entities;
 namespace SocialInsurance.Platform.Infrastructure.Persistence;
 public sealed class EfEmploymentLifecycleStore(PlatformDbContext context):IEmploymentLifecycleStore {
  public async Task<EmploymentSummary?> TransitionAsync(EmploymentLifecycleCommand command,CancellationToken cancellationToken=default){
