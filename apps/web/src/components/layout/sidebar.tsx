@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Activity, Banknote, Building2, BriefcaseBusiness, ClipboardList, FileBarChart, FileSliders, FolderKanban, Gauge, Landmark, Settings2, ShieldCheck, Users, Wallet, UserRoundCheck } from "lucide-react";
 
 const sections = [
-  { label: "الرئيسية", items: [{ label: "لوحة التأسيس", href: "/", icon: Gauge }] },
+  { label: "الرئيسية", items: [{ label: "لوحة الأعمال", href: "/", icon: Gauge }] },
   { label: "إدارة المؤسسة", items: [
     { label: "ملف المؤسسة", href: "/institution", icon: Building2 },
     { label: "الهيكل التنظيمي", href: "/organization", icon: FolderKanban },
