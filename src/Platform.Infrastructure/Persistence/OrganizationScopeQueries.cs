@@ -22,6 +22,16 @@ internal static class OrganizationScopeQueries
         return validIds ?? context.OrganizationUnits.Where(_ => false).Select(unit => unit.Id);
     }
 
+    public static IQueryable<OrganizationUnitRecord> WithinOrganizationScope(
+        this IQueryable<OrganizationUnitRecord> query,
+        PlatformDbContext context,
+        IReadOnlyCollection<OrganizationScopeGrant> grants)
+    {
+        var validScopeIds = ValidScopeIds(context, grants);
+        return query.Where(unit => context.OrganizationUnitClosures.Any(closure =>
+            closure.DescendantId == unit.Id && validScopeIds.Contains(closure.AncestorId)));
+    }
+
     public static IQueryable<EmploymentRelationshipRecord> WithinOrganizationScope(
         this IQueryable<EmploymentRelationshipRecord> query,
         PlatformDbContext context,
