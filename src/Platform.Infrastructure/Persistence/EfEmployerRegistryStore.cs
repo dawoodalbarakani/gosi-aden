@@ -6,7 +6,7 @@ using SocialInsurance.Platform.Infrastructure.Authorization;
 namespace SocialInsurance.Platform.Infrastructure.Persistence;
 public sealed class EfEmployerRegistryStore(PlatformDbContext context,IOrganizationScopeAccessor scopes):IEmployerRegistryStore {
  public async Task<EmployerPage> ListAsync(string? search,int page,int pageSize,CancellationToken cancellationToken=default) {
-  var query=context.Employers.AsNoTracking().WithinOrganizationScope(context,scopes.ScopeIds).AsQueryable();
+  var query=context.Employers.AsNoTracking().WithinOrganizationScope(context,scopes.Grants).AsQueryable();
   if(!string.IsNullOrWhiteSpace(search)){var escaped=search.Trim().Replace("\\","\\\\",StringComparison.Ordinal).Replace("%","\\%",StringComparison.Ordinal).Replace("_","\\_",StringComparison.Ordinal);var pattern=$"%{escaped}%";query=query.Where(x=>EF.Functions.ILike(x.EmployerNumber,pattern)||EF.Functions.ILike(x.LegalName,pattern)||(x.TradingName!=null&&EF.Functions.ILike(x.TradingName,pattern)));}
   var total=await query.CountAsync(cancellationToken);
   var rows=await query.Include(x=>x.Identifiers).OrderBy(x=>x.EmployerNumber).ThenBy(x=>x.Id).Skip((page-1)*pageSize).Take(pageSize).ToListAsync(cancellationToken);
