@@ -158,6 +158,6 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
     }
     private sealed class FixedOrganizationScopeAccessor(Guid scopeId) : IOrganizationScopeAccessor
     {
-        public IReadOnlyCollection<Guid> ScopeIds => [scopeId];
+        public IReadOnlyCollection<OrganizationScopeGrant> Grants => [new OrganizationScopeGrant("BRANCH", scopeId)];
     }
 }
