@@ -42,7 +42,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   if (!title) notFound();
   return (
     <div className="mx-auto max-w-3xl space-y-6 py-8">
-      <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowRight className="size-4" />العودة إلى لوحة التأسيس</Link>
+      <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowRight className="size-4" />العودة إلى لوحة الأعمال</Link>
       <Card>
         <CardContent className="flex flex-col items-center px-6 py-14 text-center">
           <div className="grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary"><Construction className="size-6" /></div>
