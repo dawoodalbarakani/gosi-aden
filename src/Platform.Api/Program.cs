@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using SocialInsurance.Platform.Infrastructure.Authorization;
@@ -24,6 +25,13 @@ if (oidcConfigurationErrors.Count > 0)
         string.Join(Environment.NewLine, oidcConfigurationErrors));
 }
 
+if (!builder.Environment.IsDevelopment() &&
+    string.IsNullOrWhiteSpace(builder.Configuration.GetConnectionString("Identity")))
+{
+    throw new InvalidOperationException(
+        "ConnectionStrings:Identity must be configured outside the Development environment.");
+}
+
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -33,6 +41,7 @@ builder.Services
         options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
         options.MapInboundClaims = false;
     });
+builder.Services.AddTransient<IClaimsTransformation, LocalIdentityClaimsTransformation>();
 builder.Services.AddAuthorization();
 builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
 builder.Services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
