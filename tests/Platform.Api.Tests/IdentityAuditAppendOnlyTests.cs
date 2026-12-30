@@ -9,8 +9,7 @@ public sealed class IdentityAuditAppendOnlyTests
     [Fact]
     public void Updating_an_audit_event_is_rejected_before_database_io()
     {
-        using var db = new IdentityPlatformDbContext(
-            new DbContextOptionsBuilder<IdentityPlatformDbContext>().Options);
+        using var db = CreateContext();
         var auditEvent = new IdentityAuditEvent
         {
             Id = Guid.NewGuid(),
@@ -29,8 +28,7 @@ public sealed class IdentityAuditAppendOnlyTests
     [Fact]
     public void Deleting_an_audit_event_is_rejected_before_database_io()
     {
-        using var db = new IdentityPlatformDbContext(
-            new DbContextOptionsBuilder<IdentityPlatformDbContext>().Options);
+        using var db = CreateContext();
         var auditEvent = new IdentityAuditEvent
         {
             Id = Guid.NewGuid(),
@@ -42,5 +40,13 @@ public sealed class IdentityAuditAppendOnlyTests
         db.Entry(auditEvent).State = EntityState.Deleted;
 
         Assert.Throws<InvalidOperationException>(() => db.SaveChanges());
+    }
+
+    private static IdentityPlatformDbContext CreateContext()
+    {
+        var options = new DbContextOptionsBuilder<IdentityPlatformDbContext>()
+            .UseNpgsql("Host=localhost;Database=identity_test;Username=test;Password=test")
+            .Options;
+        return new IdentityPlatformDbContext(options);
     }
 }
