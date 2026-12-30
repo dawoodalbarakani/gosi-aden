@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
 using SocialInsurance.Platform.Infrastructure.Identity;
 using Xunit;
 
@@ -11,7 +10,7 @@ public sealed class IdentityPersistenceModelTests
     public void Identity_model_uses_guid_keys_and_unique_normalized_user_names()
     {
         using var context = CreateContext();
-        var model = context.GetService<IDesignTimeModel>().Model;
+        var model = context.Model;
         var user = model.FindEntityType(typeof(ApplicationUser));
 
         Assert.NotNull(user);
