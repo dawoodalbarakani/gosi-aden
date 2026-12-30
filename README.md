@@ -107,12 +107,12 @@ Initial platform endpoints:
 - `POST /api/v1/employers` — permission-protected employer registration; new records always start in `pending_review`.
 - `GET /api/v1/insured` — permission-protected insured-person search and pagination.
 - `GET /api/v1/insured/{id}` — permission-protected insured-person detail.
-- `POST /api/v1/insured` — permission-protected insured-person registration; new records always start in `pending_review`.
+- `POST /api/v1/insured` — permission-protected insured-person registration; requires an in-scope organization unit and new records always start in `pending_review`.\n- `GET /api/v1/organization-units` and `GET /api/v1/organization-units/{id}` — permission- and organization-scope-protected hierarchy reads.\n- `POST /api/v1/organization-units` — create a configurable organization unit under an active parent; requires `organization.units.manage`.
 - `GET /api/v1/employment-review/queue` — permission-protected pending employment review queue.
 - `GET /api/v1/employment-review/{id}/history` — permission-protected employment lifecycle audit history.
 - `POST /api/v1/employments/{id}/lifecycle` — versioned lifecycle transitions; requires a verified local actor and `employment.manage`.
 
-The API has an EF Core/Npgsql persistence foundation, configuration validation, institution setup, OIDC/JWT authentication, local identity resolution, permission and organization-scope authorization, and identity audit persistence. Audited identity administration/bootstrap and query-level branch-scope enforcement remain pending. Employer and insured-person registry vertical slices include PostgreSQL entities and migrations, application validation, protected endpoints, and Arabic RTL workspaces. Employment lifecycle transitions write transactionally coupled audit events, with separation-of-duties checks, reasoned rejection, a protected review queue and protected event-history API. Frontend OIDC sign-in/token acquisition and branch/department query-scope enforcement remain pending. Do not expose the current slice as a production service.
+The API has an EF Core/Npgsql persistence foundation, configuration validation, institution setup, OIDC/JWT authentication, local identity resolution, permission and typed organization-scope authorization, and identity audit persistence. A configurable organization hierarchy and closure-table query predicates now scope employer, insured-person and employment reads/writes; employment access also requires scope over both linked master records. PostgreSQL integration tests verify that a branch cannot read or mutate another branch's records. Employment lifecycle transitions write transactionally coupled audit events, with separation-of-duties checks, reasoned rejection, a protected review queue and protected event-history API. Remaining production gates include frontend OIDC sign-in/token acquisition, audited scope provisioning, scope-aware future modules/reports/exports/background jobs, field-level privacy controls, and independent security review. Do not expose the current slice as a production service.
 
 ### API documentation
 
@@ -136,11 +136,11 @@ Never run this against a production database without the institution's release a
 - [Business dashboard experience](docs/phase-1/05-business-dashboard-experience.md)
 - [Employer registry design](docs/phase-1/06-employer-registry-design.md)
 - [Insured person registry](docs/phase-1/07-insured-person-registry.md)
-- [API documentation and Swagger UI](docs/phase-1/10-api-documentation-swagger-ui.md)
+- [API documentation and Swagger UI](docs/phase-1/10-api-documentation-swagger-ui.md)\n- [Organizational structure and data-scope enforcement](docs/phase-1/11-organizational-structure-and-scope-model.md)
 
 ## Web application
 
-The Next.js application is located in `apps/web`. It uses React, TypeScript, Tailwind CSS v4 and shadcn/ui-compatible components. The current Arabic RTL dashboard is a clearly labelled design preview; its status indicators are not live data.
+The Next.js application is located in `apps/web`. It uses React, TypeScript, Tailwind CSS v4 and shadcn/ui-compatible components. The Arabic RTL dashboard and registry workspaces use API-backed states; no synthetic or preview data is presented as live institutional data. The organization workspace manages the configurable hierarchy. Browser API access still requires a trusted bearer token; frontend OIDC session acquisition is not yet implemented.
 
 ```bash
 cd apps/web
