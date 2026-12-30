@@ -15,7 +15,7 @@ public sealed class EmployerRegistrationService(IEmployerRegistryStore store) {
  public Task<EmployerPage> ListAsync(string? search,int page,int pageSize,CancellationToken cancellationToken=default) {
   var safeSearch=string.IsNullOrWhiteSpace(search)?null:search.Trim();
   if(safeSearch?.Length>100)safeSearch=safeSearch[..100];
-  return store.ListAsync(safeSearch,Math.Max(page,1),Math.Clamp(pageSize,1,100),cancellationToken);
+  return store.ListAsync(safeSearch,Math.Clamp(page,1,1_000_000),Math.Clamp(pageSize,1,100),cancellationToken);
  }
  public Task<EmployerSummary?> GetAsync(Guid id,CancellationToken cancellationToken=default)=>store.GetAsync(id,cancellationToken);
  private static EmployerDraft Normalize(EmployerDraft draft) {
@@ -33,7 +33,7 @@ public sealed class EmployerRegistrationService(IEmployerRegistryStore store) {
   if(ids.Count>10)errors.Add(E("EMPLOYER_IDENTIFIERS_LIMIT_EXCEEDED","No more than ten identifiers may be registered at once.","$.identifiers"));
   if(ids.Count(x=>x.IsPrimary)>1)errors.Add(E("EMPLOYER_MULTIPLE_PRIMARY_IDENTIFIERS","Only one identifier may be primary.","$.identifiers"));
   if(ids.GroupBy(x=>(x.IssuingCountryCode,x.IdentifierTypeCode,x.IdentifierValue)).Any(g=>g.Count()>1))errors.Add(E("EMPLOYER_DUPLICATE_IDENTIFIER_IN_REQUEST","The request contains duplicate identifiers.","$.identifiers"));
-  for(var i=0;i<ids.Count;i++){var x=ids.ElementAt(i);Country(x.IssuingCountryCode,$"identifiers[{i}].issuingCountryCode",errors);if(!CodePattern.IsMatch(x.IdentifierTypeCode))errors.Add(E("EMPLOYER_IDENTIFIER_TYPE_INVALID","Identifier type must be a non-empty uppercase code.",$"$.identifiers[{i}].identifierTypeCode"));Required(x.IdentifierValue,$"identifiers[{i}].identifierValue",errors);Max(x.IdentifierValue,120,$"identifiers[{i}].identifierValue",errors);}
+  for(var i=0;i<ids.Count;i++){var x=ids.ElementAt(i);Required(x.IssuingCountryCode,$"identifiers[{i}].issuingCountryCode",errors);Country(x.IssuingCountryCode,$"identifiers[{i}].issuingCountryCode",errors);if(!CodePattern.IsMatch(x.IdentifierTypeCode))errors.Add(E("EMPLOYER_IDENTIFIER_TYPE_INVALID","Identifier type must be a non-empty uppercase code.",$"$.identifiers[{i}].identifierTypeCode"));Required(x.IdentifierValue,$"identifiers[{i}].identifierValue",errors);Max(x.IdentifierValue,120,$"identifiers[{i}].identifierValue",errors);}
   return errors;
  }
  private static void Country(string value,string path,ICollection<EmployerDiagnostic> errors){if(value.Length>0&&(value.Length!=2||value.Any(c=>c<'A'||c>'Z')))errors.Add(E("EMPLOYER_COUNTRY_CODE_INVALID","Country code must be two uppercase ASCII letters.",$"$.{path}"));}
