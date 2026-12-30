@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, ArrowUpRight, BadgeCheck,
   Banknote, Bell, BriefcaseBusiness, CalendarDays,
@@ -34,7 +34,7 @@ const tasks = [
 ];
 
 const activities = [
-  { icon: Users, title: "تسجيل مؤمن عليه جديد", detail: "مركز خدمة عدن · رقم الطلب SI-10482", time: "منذ 12 دقيقة", tone: "teal" },
+  { icon: Users, title: "تسجيل مؤمن عليه جديد", detail: "مركز الخدمة الرئيسي · رقم الطلب SI-10482", time: "منذ 12 دقيقة", tone: "teal" },
   { icon: Banknote, title: "استلام دفعة اشتراكات", detail: "إدارة التحصيل · مرجع PAY-2081", time: "منذ 38 دقيقة", tone: "blue" },
   { icon: BadgeCheck, title: "اعتماد طلب تحديث منشأة", detail: "إدارة أصحاب الأعمال · EMP-00941", time: "منذ ساعة", tone: "violet" },
   { icon: FileText, title: "إحالة ملف استحقاق للمراجعة", detail: "إدارة المنافع · BEN-00127", time: "منذ ساعتين", tone: "amber" },
@@ -116,6 +116,10 @@ function exportTasksCsv() {
 
 export function BusinessDashboard() {
   const [period, setPeriod] = useState<Period>("30d");
+  const [todayLabel, setTodayLabel] = useState("تاريخ اليوم");
+  useEffect(() => {
+    setTodayLabel(new Intl.DateTimeFormat("ar", { calendar: "gregory", dateStyle: "full" }).format(new Date()));
+  }, []);
   const [query, setQuery] = useState("");
   const [showAllActivity, setShowAllActivity] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -131,7 +135,7 @@ export function BusinessDashboard() {
           <p className="mt-1.5 text-sm text-muted-foreground">نظرة تشغيلية موحدة على أداء مؤسسة التأمينات الاجتماعية.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-3 text-xs text-muted-foreground"><CalendarDays className="size-4" />الثلاثاء، 30 ديسمبر 2026</div>
+          <div className="flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-3 text-xs text-muted-foreground"><CalendarDays className="size-4" />{todayLabel}</div>
           <Button size="sm" onClick={() => setNotice("لا توجد خدمة API تشغيلية متصلة بعد. البيانات الحالية توضيحية.")}><Plus className="size-4" />إجراء جديد</Button>
         </div>
       </div>
@@ -144,7 +148,7 @@ export function BusinessDashboard() {
       <section aria-label="المؤشرات الرئيسية" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard title="المؤمن عليهم النشطون" value="128,450" unit="ملفاً" note="مقارنة بالفترة السابقة" trend="+4.8%" icon={Users} accent="bg-teal-500/10 text-teal-300" />
         <MetricCard title="أصحاب الأعمال المسجلون" value="8,642" unit="منشأة" note="مقارنة بالفترة السابقة" trend="+2.1%" icon={BriefcaseBusiness} accent="bg-sky-500/10 text-sky-300" />
-        <MetricCard title="الاشتراكات المحصلة" value="2.84" unit="مليار ر.ي" note="مقارنة بالفترة السابقة" trend="+8.6%" icon={Banknote} accent="bg-violet-500/10 text-violet-300" />
+        <MetricCard title="الاشتراكات المحصلة" value="2.84" unit="مليار · عملة المؤسسة" note="مقارنة بالفترة السابقة" trend="+8.6%" icon={Banknote} accent="bg-violet-500/10 text-violet-300" />
         <MetricCard title="المعاشات قيد الصرف" value="24,180" unit="مستفيداً" note="مقارنة بالفترة السابقة" trend="-0.6%" positive={false} icon={Landmark} accent="bg-amber-500/10 text-amber-300" />
       </section>
 
@@ -156,7 +160,7 @@ export function BusinessDashboard() {
               {periods.map((item) => <button key={item.value} onClick={() => setPeriod(item.value)} aria-pressed={period === item.value} className={period === item.value ? "rounded-lg bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground" : "rounded-lg px-3 py-1.5 text-[11px] text-muted-foreground transition hover:text-foreground"}>{item.label}</button>)}
             </div>
           </CardHeader>
-          <CardContent><ContributionsChart period={period} /><div className="mt-2 flex flex-wrap gap-6 border-t border-border pt-4"><div><p className="text-[10px] text-muted-foreground">إجمالي التحصيل للفترة</p><p className="mt-1 text-lg font-bold tabular-nums">842.6 <span className="text-xs font-normal text-muted-foreground">مليون ر.ي</span></p></div><div><p className="text-[10px] text-muted-foreground">إجمالي المنافع للفترة</p><p className="mt-1 text-lg font-bold tabular-nums">316.2 <span className="text-xs font-normal text-muted-foreground">مليون ر.ي</span></p></div><div className="mr-auto self-end"><Trend value="+8.6%" /><span className="mr-1 text-[10px] text-muted-foreground">عن الفترة السابقة</span></div></div></CardContent>
+          <CardContent><ContributionsChart period={period} /><div className="mt-2 flex flex-wrap gap-6 border-t border-border pt-4"><div><p className="text-[10px] text-muted-foreground">إجمالي التحصيل للفترة</p><p className="mt-1 text-lg font-bold tabular-nums">842.6 <span className="text-xs font-normal text-muted-foreground">مليون · عملة المؤسسة</span></p></div><div><p className="text-[10px] text-muted-foreground">إجمالي المنافع للفترة</p><p className="mt-1 text-lg font-bold tabular-nums">316.2 <span className="text-xs font-normal text-muted-foreground">مليون · عملة المؤسسة</span></p></div><div className="mr-auto self-end"><Trend value="+8.6%" /><span className="mr-1 text-[10px] text-muted-foreground">عن الفترة السابقة</span></div></div></CardContent>
         </Card>
 
         <Card>
