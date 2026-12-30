@@ -1,0 +1,70 @@
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
+using SocialInsurance.Platform.Infrastructure.Persistence;
+
+namespace SocialInsurance.Platform.Infrastructure.Persistence.Migrations;
+
+[DbContext(typeof(PlatformDbContext))]
+[Migration("202612310001_OrganizationStructure")]
+public sealed class OrganizationStructure : Migration
+{
+    protected override void Up(MigrationBuilder migrationBuilder)
+    {
+        migrationBuilder.CreateTable(
+            name: "organization_unit",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uuid", nullable: false),
+                code = table.Column<string>(type: "character varying(40)", maxLength: 40, nullable: false),
+                name = table.Column<string>(type: "character varying(160)", maxLength: 160, nullable: false),
+                unit_type_code = table.Column<string>(type: "character varying(40)", maxLength: 40, nullable: false),
+                parent_id = table.Column<Guid>(type: "uuid", nullable: true),
+                status = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false, defaultValue: "active"),
+                effective_from = table.Column<DateOnly>(type: "date", nullable: false),
+                effective_to = table.Column<DateOnly>(type: "date", nullable: true),
+                version = table.Column<int>(type: "integer", nullable: false, defaultValue: 1),
+                created_at = table.Column<DateTimeOffset>(type: "timestamptz", nullable: false),
+                updated_at = table.Column<DateTimeOffset>(type: "timestamptz", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_organization_unit", x => x.id);
+                table.CheckConstraint("ck_organization_unit_status", "status IN ('active','suspended','retired')");
+                table.CheckConstraint("ck_organization_unit_effective_range", "effective_to IS NULL OR effective_to >= effective_from");
+                table.ForeignKey("fk_organization_unit_parent", x => x.parent_id, "organization_unit", "id", onDelete: ReferentialAction.Restrict);
+            });
+
+        migrationBuilder.CreateIndex(
+            name: "ux_organization_unit_parent_code",
+            table: "organization_unit",
+            columns: new[] { "parent_id", "code" },
+            unique: true);
+
+        migrationBuilder.CreateTable(
+            name: "organization_unit_closure",
+            columns: table => new
+            {
+                ancestor_id = table.Column<Guid>(type: "uuid", nullable: false),
+                descendant_id = table.Column<Guid>(type: "uuid", nullable: false),
+                depth = table.Column<int>(type: "integer", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_organization_unit_closure", x => new { x.ancestor_id, x.descendant_id });
+                table.ForeignKey("fk_org_unit_closure_ancestor", x => x.ancestor_id, "organization_unit", "id", onDelete: ReferentialAction.Restrict);
+                table.ForeignKey("fk_org_unit_closure_descendant", x => x.descendant_id, "organization_unit", "id", onDelete: ReferentialAction.Restrict);
+                table.CheckConstraint("ck_org_unit_closure_depth", "depth >= 0");
+            });
+
+        migrationBuilder.CreateIndex(
+            name: "ix_organization_unit_closure_descendant",
+            table: "organization_unit_closure",
+            columns: new[] { "descendant_id", "ancestor_id" });
+    }
+
+    protected override void Down(MigrationBuilder migrationBuilder)
+    {
+        migrationBuilder.DropTable(name: "organization_unit_closure");
+        migrationBuilder.DropTable(name: "organization_unit");
+    }
+}
