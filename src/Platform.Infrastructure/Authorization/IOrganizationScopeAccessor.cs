@@ -19,7 +19,7 @@ public sealed class HttpOrganizationScopeAccessor(IHttpContextAccessor httpConte
             .Where(parts => parts.Length == 2 &&
                             !string.IsNullOrWhiteSpace(parts[0]) &&
                             Guid.TryParse(parts[1], out _))
-            .Select(parts => new OrganizationScopeGrant(parts[0], Guid.Parse(parts[1])))
+            .Select(parts => new OrganizationScopeGrant(parts[0].Trim().ToUpperInvariant(), Guid.Parse(parts[1])))
             .Distinct()
             .ToArray() ?? Array.Empty<OrganizationScopeGrant>();
 }
