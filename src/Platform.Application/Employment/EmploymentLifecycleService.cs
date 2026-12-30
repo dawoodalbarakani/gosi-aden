@@ -5,7 +5,7 @@ public sealed class EmploymentLifecycleService(IEmploymentLifecycleStore store) 
  public async Task<EmploymentLifecycleResult> ExecuteAsync(EmploymentLifecycleCommand command,CancellationToken cancellationToken=default) {
   if(command.EmploymentId==Guid.Empty)return Fail("EMPLOYMENT_ID_REQUIRED","Employment relationship id is required.");
   if(command.ExpectedVersion<1)return Fail("EMPLOYMENT_VERSION_REQUIRED","A positive expected version is required.");
-  var action=command.Action.Trim().ToLowerInvariant();
+  var action=(command.Action??string.Empty).Trim().ToLowerInvariant();
   if(action is not ("approve" or "suspend" or "reactivate" or "end"))return Fail("EMPLOYMENT_ACTION_INVALID","Supported actions are approve, suspend, reactivate and end.");
   if(action=="end"&&command.EndDate is null)return Fail("EMPLOYMENT_END_DATE_REQUIRED","An end date is required.");
   if(action!="end"&&command.EndDate is not null)return Fail("EMPLOYMENT_END_DATE_NOT_ALLOWED","An end date is accepted only for the end action.");
