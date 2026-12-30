@@ -2,56 +2,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using SocialInsurance.Platform.Infrastructure.Persistence;
 using SocialInsurance.Platform.Infrastructure.Persistence.Entities;
-
 namespace SocialInsurance.Platform.Infrastructure.Persistence.Migrations;
-
 [DbContext(typeof(PlatformDbContext))]
-public sealed class PlatformDbContextModelSnapshot : ModelSnapshot
-{
-    protected override void BuildModel(ModelBuilder modelBuilder)
-    {
-        modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
-
-        modelBuilder.Entity<InstallationRecord>(entity =>
-        {
-            entity.ToTable("installation", table =>
-                table.HasCheckConstraint("ck_installation_singleton_key", "singleton_key = 1"));
-            entity.HasKey(x => x.Id).HasName("pk_installation");
-            entity.HasIndex(x => x.SingletonKey)
-                .IsUnique()
-                .HasDatabaseName("ux_installation_singleton_key");
-            entity.Property(x => x.Id).HasColumnName("id").HasColumnType("uuid");
-            entity.Property(x => x.SingletonKey).HasColumnName("singleton_key").HasColumnType("integer").HasDefaultValue(1);
-            entity.Property(x => x.ProductVersion).HasColumnName("product_version").HasColumnType("text").IsRequired();
-            entity.Property(x => x.Environment).HasColumnName("environment").HasColumnType("text").IsRequired();
-            entity.Property(x => x.LifecycleState).HasColumnName("lifecycle_state").HasColumnType("text").IsRequired();
-            entity.Property(x => x.CreatedAt).HasColumnName("created_at").HasColumnType("timestamptz");
-        });
-
-        modelBuilder.Entity<InstitutionProfileRecord>(entity =>
-        {
-            entity.ToTable("institution_profile");
-            entity.HasKey(x => x.Id).HasName("pk_institution_profile");
-            entity.HasIndex(x => x.InstallationId)
-                .IsUnique()
-                .HasDatabaseName("ux_institution_profile_installation_id");
-            entity.Property(x => x.Id).HasColumnName("id").HasColumnType("uuid");
-            entity.Property(x => x.InstallationId).HasColumnName("installation_id").HasColumnType("uuid");
-            entity.Property(x => x.OfficialName).HasColumnName("official_name").HasColumnType("text").IsRequired();
-            entity.Property(x => x.ShortName).HasColumnName("short_name").HasColumnType("text");
-            entity.Property(x => x.CountryCode).HasColumnName("country_code").HasColumnType("text").IsRequired();
-            entity.Property(x => x.JurisdictionCode).HasColumnName("jurisdiction_code").HasColumnType("text").IsRequired();
-            entity.Property(x => x.DefaultLanguage).HasColumnName("default_language").HasColumnType("text").IsRequired();
-            entity.Property(x => x.TimeZone).HasColumnName("time_zone").HasColumnType("text").IsRequired();
-            entity.Property(x => x.ProfileVersion).HasColumnName("profile_version").HasColumnType("integer").HasDefaultValue(1);
-            entity.Property(x => x.Status).HasColumnName("status").HasColumnType("text").HasDefaultValue("draft").IsRequired();
-            entity.Property(x => x.CreatedAt).HasColumnName("created_at").HasColumnType("timestamptz");
-            entity.Property(x => x.UpdatedAt).HasColumnName("updated_at").HasColumnType("timestamptz");
-            entity.HasOne(x => x.Installation)
-                .WithOne(x => x.InstitutionProfile)
-                .HasForeignKey<InstitutionProfileRecord>(x => x.InstallationId)
-                .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("fk_institution_profile_installation_installation_id");
-        });
-    }
+public sealed class PlatformDbContextModelSnapshot:ModelSnapshot {
+ protected override void BuildModel(ModelBuilder m) {
+  m.HasAnnotation("ProductVersion","10.0.16");
+  m.Entity<InstallationRecord>(e=>{e.ToTable("installation",t=>t.HasCheckConstraint("ck_installation_singleton_key","singleton_key = 1"));e.HasKey(x=>x.Id).HasName("pk_installation");e.HasIndex(x=>x.SingletonKey).IsUnique().HasDatabaseName("ux_installation_singleton_key");e.Property(x=>x.Id).HasColumnName("id").HasColumnType("uuid");e.Property(x=>x.SingletonKey).HasColumnName("singleton_key").HasColumnType("integer").HasDefaultValue(1);e.Property(x=>x.ProductVersion).HasColumnName("product_version").HasColumnType("text").IsRequired();e.Property(x=>x.Environment).HasColumnName("environment").HasColumnType("text").IsRequired();e.Property(x=>x.LifecycleState).HasColumnName("lifecycle_state").HasColumnType("text").IsRequired();e.Property(x=>x.CreatedAt).HasColumnName("created_at").HasColumnType("timestamptz");});
+  m.Entity<InstitutionProfileRecord>(e=>{e.ToTable("institution_profile");e.HasKey(x=>x.Id).HasName("pk_institution_profile");e.HasIndex(x=>x.InstallationId).IsUnique().HasDatabaseName("ux_institution_profile_installation_id");e.Property(x=>x.Id).HasColumnName("id").HasColumnType("uuid");e.Property(x=>x.InstallationId).HasColumnName("installation_id").HasColumnType("uuid");e.Property(x=>x.OfficialName).HasColumnName("official_name").HasColumnType("text").IsRequired();e.Property(x=>x.ShortName).HasColumnName("short_name").HasColumnType("text");e.Property(x=>x.CountryCode).HasColumnName("country_code").HasColumnType("text").IsRequired();e.Property(x=>x.JurisdictionCode).HasColumnName("jurisdiction_code").HasColumnType("text").IsRequired();e.Property(x=>x.DefaultLanguage).HasColumnName("default_language").HasColumnType("text").IsRequired();e.Property(x=>x.TimeZone).HasColumnName("time_zone").HasColumnType("text").IsRequired();e.Property(x=>x.ProfileVersion).HasColumnName("profile_version").HasColumnType("integer").HasDefaultValue(1);e.Property(x=>x.Status).HasColumnName("status").HasColumnType("text").HasDefaultValue("draft").IsRequired();e.Property(x=>x.CreatedAt).HasColumnName("created_at").HasColumnType("timestamptz");e.Property(x=>x.UpdatedAt).HasColumnName("updated_at").HasColumnType("timestamptz");e.HasOne(x=>x.Installation).WithOne(x=>x.InstitutionProfile).HasForeignKey<InstitutionProfileRecord>(x=>x.InstallationId).OnDelete(DeleteBehavior.Restrict).HasConstraintName("fk_institution_profile_installation_installation_id");});
+  m.Entity<EmployerRecord>(e=>{e.ToTable("employer",t=>t.HasCheckConstraint("ck_employer_status","status IN ('pending_review', 'active', 'suspended', 'closed')"));e.HasKey(x=>x.Id).HasName("pk_employer");e.HasIndex(x=>x.EmployerNumber).IsUnique().HasDatabaseName("ux_employer_employer_number");e.HasIndex(x=>new{x.Status,x.EmployerNumber}).HasDatabaseName("ix_employer_status_employer_number");e.HasIndex(x=>x.LegalName).HasDatabaseName("ix_employer_legal_name");e.Property(x=>x.Id).HasColumnName("id").HasColumnType("uuid");e.Property(x=>x.EmployerNumber).HasColumnName("employer_number").HasMaxLength(40).IsRequired();e.Property(x=>x.LegalName).HasColumnName("legal_name").HasMaxLength(250).IsRequired();e.Property(x=>x.TradingName).HasColumnName("trading_name").HasMaxLength(250);e.Property(x=>x.EntityTypeCode).HasColumnName("entity_type_code").HasMaxLength(40).IsRequired();e.Property(x=>x.CountryCode).HasColumnName("country_code").HasMaxLength(2).IsRequired();e.Property(x=>x.JurisdictionCode).HasColumnName("jurisdiction_code").HasMaxLength(32).IsRequired();e.Property(x=>x.Status).HasColumnName("status").HasMaxLength(24).HasDefaultValue("pending_review").IsRequired();e.Property(x=>x.RegisteredOn).HasColumnName("registered_on").HasColumnType("date");e.Property(x=>x.CreatedAt).HasColumnName("created_at").HasColumnType("timestamptz");e.Property(x=>x.UpdatedAt).HasColumnName("updated_at").HasColumnType("timestamptz");e.Property(x=>x.Version).HasColumnName("version").HasDefaultValue(1).IsConcurrencyToken();});
+  m.Entity<EmployerIdentifierRecord>(e=>{e.ToTable("employer_identifier");e.HasKey(x=>x.Id).HasName("pk_employer_identifier");e.HasIndex(x=>new{x.IssuingCountryCode,x.IdentifierTypeCode,x.IdentifierValue}).IsUnique().HasDatabaseName("ux_employer_identifier_namespace_value");e.HasIndex(x=>x.EmployerId).HasDatabaseName("ix_employer_identifier_employer_id");e.HasIndex(x=>x.EmployerId).IsUnique().HasFilter("is_primary = TRUE").HasDatabaseName("ux_employer_identifier_primary");e.Property(x=>x.Id).HasColumnName("id").HasColumnType("uuid");e.Property(x=>x.EmployerId).HasColumnName("employer_id").HasColumnType("uuid");e.Property(x=>x.IssuingCountryCode).HasColumnName("issuing_country_code").HasMaxLength(2).IsRequired();e.Property(x=>x.IdentifierTypeCode).HasColumnName("identifier_type_code").HasMaxLength(40).IsRequired();e.Property(x=>x.IdentifierValue).HasColumnName("identifier_value").HasMaxLength(120).IsRequired();e.Property(x=>x.IsPrimary).HasColumnName("is_primary").IsRequired();e.Property(x=>x.CreatedAt).HasColumnName("created_at").HasColumnType("timestamptz");e.HasOne(x=>x.Employer).WithMany(x=>x.Identifiers).HasForeignKey(x=>x.EmployerId).OnDelete(DeleteBehavior.Restrict).HasConstraintName("fk_employer_identifier_employer_employer_id");});
+ }
 }
