@@ -91,3 +91,16 @@ If CI cannot run the EF tooling or provision PostgreSQL, keep the feature explic
 ## 8. Completion criteria
 
 Persistent Identity is complete only when the dedicated context, generated migration and snapshot, PostgreSQL CI integration, local-user resolution, account-state enforcement, role-permission administration, organizational scopes, audit records, and one-time bootstrap are implemented and verified. Until then, the API remains an OIDC JWT resource server with claim-based permission enforcement only.
+
+## 9. Initial model implementation progress
+
+The following model foundation has now been added on the existing feature branch:
+
+- `ApplicationUser : IdentityUser<Guid>` with display name, enabled state, creation timestamp, and explicit organizational-scope navigation.
+- `ApplicationRole : IdentityRole<Guid>` with a description and permission-grant navigation.
+- `RolePermissionGrant` with a composite primary key over role ID and permission key.
+- `UserOrganizationScope` with a required scope identifier and unique user/type/scope assignment index.
+- Dedicated `IdentityPlatformDbContext` with explicitly named Identity tables, PostgreSQL timestamp types, restrictive foreign keys, and the custom authorization tables.
+- Focused model tests for GUID keys, unique normalized usernames, duplicate role-permission prevention, and duplicate scope prevention.
+
+**Not yet wired into application startup:** the context is intentionally not registered with the runtime service collection and no Identity stores or user-management endpoints are exposed. The generated migration/snapshot, PostgreSQL integration test, local-user resolution, enabled-account enforcement, and audited bootstrap remain mandatory gates. This avoids allowing runtime code to write to a schema that has not yet been migrated and verified.
