@@ -34,8 +34,11 @@ public sealed class PostgreSqlMigrationTests
         context.InstitutionProfiles.Add(CreateProfile(installation.Id));
         await context.SaveChangesAsync();
 
-        context.InstitutionProfiles.Add(CreateProfile(installation.Id));
-        await Assert.ThrowsAsync<DbUpdateException>(() => context.SaveChangesAsync());
+        await using (var duplicateProfileContext = new PlatformDbContext(options))
+        {
+            duplicateProfileContext.InstitutionProfiles.Add(CreateProfile(installation.Id));
+            await Assert.ThrowsAsync<DbUpdateException>(() => duplicateProfileContext.SaveChangesAsync());
+        }
 
         await using var secondContext = new PlatformDbContext(options);
         secondContext.Installations.Add(new InstallationRecord
