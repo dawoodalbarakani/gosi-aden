@@ -2,13 +2,14 @@ using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using SocialInsurance.Platform.Abstractions.Organization;
 using SocialInsurance.Platform.Infrastructure.Persistence.Entities;
+using SocialInsurance.Platform.Infrastructure.Authorization;
 
 namespace SocialInsurance.Platform.Infrastructure.Persistence;
 
-public sealed class EfOrganizationUnitStore(PlatformDbContext context) : IOrganizationUnitStore
+public sealed class EfOrganizationUnitStore(PlatformDbContext context,IOrganizationScopeAccessor scopes) : IOrganizationUnitStore
 {
     public async Task<IReadOnlyList<OrganizationUnitSummary>> ListAsync(CancellationToken cancellationToken = default) =>
-        await context.OrganizationUnits.AsNoTracking()
+        await context.OrganizationUnits.AsNoTracking().WithinOrganizationScope(context,scopes.Grants)
             .OrderBy(x => x.ParentId).ThenBy(x => x.UnitTypeCode).ThenBy(x => x.Code)
             .Select(x => new OrganizationUnitSummary(
                 x.Id, x.Code, x.Name, x.UnitTypeCode, x.ParentId, x.Status,
@@ -16,7 +17,7 @@ public sealed class EfOrganizationUnitStore(PlatformDbContext context) : IOrgani
             .ToListAsync(cancellationToken);
 
     public async Task<OrganizationUnitSummary?> GetAsync(Guid id, CancellationToken cancellationToken = default) =>
-        await context.OrganizationUnits.AsNoTracking()
+        await context.OrganizationUnits.AsNoTracking().WithinOrganizationScope(context,scopes.Grants)
             .Where(x => x.Id == id)
             .Select(x => new OrganizationUnitSummary(
                 x.Id, x.Code, x.Name, x.UnitTypeCode, x.ParentId, x.Status,
