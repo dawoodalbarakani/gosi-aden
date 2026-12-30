@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Building2, ClipboardList, FileSliders, FolderKanban, Gauge, Landmark, Settings2, ShieldCheck, Users } from "lucide-react";
+import { Activity, Banknote, Building2, BriefcaseBusiness, ClipboardList, FileBarChart, FileSliders, FolderKanban, Gauge, Landmark, Settings2, ShieldCheck, Users, Wallet, UserRoundCheck } from "lucide-react";
 
 const sections = [
   { label: "الرئيسية", items: [{ label: "لوحة التأسيس", href: "/", icon: Gauge }] },
@@ -11,7 +11,19 @@ const sections = [
     { label: "الهيكل التنظيمي", href: "/organization", icon: FolderKanban },
     { label: "المستخدمون والصلاحيات", href: "/access", icon: Users },
   ] },
-  { label: "التشغيل والتكوين", items: [
+  { label: "إدارة السجلات", items: [
+    { label: "المؤمن عليهم", href: "/insured", icon: Users },
+    { label: "أصحاب الأعمال", href: "/employers", icon: BriefcaseBusiness },
+    { label: "الفروع ومراكز الخدمة", href: "/branches", icon: Building2 },
+  ] },
+  { label: "العمليات المالية", items: [
+    { label: "الاشتراكات والتحصيل", href: "/contributions", icon: Banknote },
+    { label: "المنافع والمعاشات", href: "/benefits", icon: Wallet },
+    { label: "طلبات الخدمة", href: "/service-requests", icon: UserRoundCheck },
+  ] },
+  { label: "التشغيل والحوكمة", items: [
+    { label: "التقارير والمؤشرات", href: "/reports", icon: FileBarChart },
+    { label: "سجل التدقيق", href: "/audit", icon: ShieldCheck },
     { label: "كتالوج الوحدات", href: "/modules", icon: ClipboardList },
     { label: "حزم الإعدادات", href: "/configuration", icon: FileSliders },
     { label: "القواعد واللوائح", href: "/legal-rules", icon: Landmark },
