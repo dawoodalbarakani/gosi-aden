@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, ArrowUpRight, BadgeCheck,
   Banknote, Bell, BriefcaseBusiness, CalendarDays,
@@ -116,10 +116,7 @@ function exportTasksCsv() {
 
 export function BusinessDashboard() {
   const [period, setPeriod] = useState<Period>("30d");
-  const [todayLabel, setTodayLabel] = useState("تاريخ اليوم");
-  useEffect(() => {
-    setTodayLabel(new Intl.DateTimeFormat("ar", { calendar: "gregory", dateStyle: "full" }).format(new Date()));
-  }, []);
+  const todayLabel = "تاريخ اليوم";
   const [query, setQuery] = useState("");
   const [showAllActivity, setShowAllActivity] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
