@@ -17,9 +17,9 @@ public sealed class OrganizationUnitService(IOrganizationUnitStore store)
         OrganizationUnitDraft draft, CancellationToken cancellationToken = default)
     {
         var errors = new Dictionary<string, string[]>();
-        var code = draft.Code.Trim().ToUpperInvariant();
-        var name = draft.Name.Trim();
-        var type = draft.UnitTypeCode.Trim().ToUpperInvariant();
+        var code = draft.Code?.Trim().ToUpperInvariant() ?? string.Empty;
+        var name = draft.Name?.Trim() ?? string.Empty;
+        var type = draft.UnitTypeCode?.Trim().ToUpperInvariant() ?? string.Empty;
         if (code.Length is < 2 or > 40 || code.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '-' && c != '_'))
             errors["code"] = ["Code must be 2–40 characters using letters, digits, hyphens or underscores."];
         if (name.Length is < 2 or > 160)
