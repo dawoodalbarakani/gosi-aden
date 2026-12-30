@@ -34,7 +34,7 @@ The EF context rejects update/delete operations against lifecycle events. This i
 
 The frontend does not yet expose approval buttons. The current Next.js same-origin proxy requires a bearer token supplied by an authenticated caller, while frontend OIDC sign-in/token acquisition is not yet implemented. Showing apparently actionable approval controls before that integration would be misleading and unsafe. The review UI is deferred until the frontend identity session and scoped API access are implemented.
 
-Synthetic data only. Do not use for live coverage approval until institution-specific delegation, scope filtering, policy configuration, operational monitoring and security review are approved.
+Synthetic data only. Query-level organization scope is implemented for employer, insured-person and employment registry vertical slices. Do not use for live coverage approval until institution-specific delegation, policy configuration, audited provisioning, operational monitoring, field-level privacy controls and security review are approved.
 
 
 ## Review queue and history read APIs
