@@ -94,6 +94,9 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
         Assert.Null(await employerRegistry.GetAsync(otherEmployerId));
         Assert.Single((await insuredRegistry.ListAsync(null, 1, 25)).Items);
         Assert.Null(await insuredRegistry.GetAsync(otherPersonId));
+        var mismatchedScopeRegistry = new EfInsuredRegistryStore(context, new FixedOrganizationScopeAccessor(branchId, "DEPARTMENT"));
+        Assert.Empty((await mismatchedScopeRegistry.ListAsync(null, 1, 25)).Items);
+        Assert.Null(await mismatchedScopeRegistry.GetAsync(personId));
         var registered = await registry.RegisterAsync(new EmploymentDraft(
             personId, employerId, new DateOnly(2026, 1, 1), null, null, null,
             creatorId, "registration-test", branchId));
