@@ -31,7 +31,7 @@ public sealed class OrganizationStructure : Migration
                 table.PrimaryKey("pk_organization_unit", x => x.id);
                 table.CheckConstraint("ck_organization_unit_status", "status IN ('active','suspended','retired')");
                 table.CheckConstraint("ck_organization_unit_effective_range", "effective_to IS NULL OR effective_to >= effective_from");
-                table.ForeignKey("fk_organization_unit_parent", x => x.parent_id, "organization_unit", "id", onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(name: "fk_organization_unit_parent", column: x => x.parent_id, principalTable: "organization_unit", principalColumn: "id", onDelete: ReferentialAction.Restrict);
             });
 
         migrationBuilder.CreateIndex(
@@ -59,8 +59,8 @@ public sealed class OrganizationStructure : Migration
             constraints: table =>
             {
                 table.PrimaryKey("pk_organization_unit_closure", x => new { x.ancestor_id, x.descendant_id });
-                table.ForeignKey("fk_org_unit_closure_ancestor", x => x.ancestor_id, "organization_unit", "id", onDelete: ReferentialAction.Restrict);
-                table.ForeignKey("fk_org_unit_closure_descendant", x => x.descendant_id, "organization_unit", "id", onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(name: "fk_org_unit_closure_ancestor", column: x => x.ancestor_id, principalTable: "organization_unit", principalColumn: "id", onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(name: "fk_org_unit_closure_descendant", column: x => x.descendant_id, principalTable: "organization_unit", principalColumn: "id", onDelete: ReferentialAction.Restrict);
                 table.CheckConstraint("ck_org_unit_closure_depth", "depth >= 0");
             });
 
