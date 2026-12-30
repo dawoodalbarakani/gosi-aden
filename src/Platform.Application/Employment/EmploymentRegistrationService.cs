@@ -5,6 +5,7 @@ public sealed record EmploymentRegistrationResult(bool Succeeded,bool Conflict,E
 public sealed class EmploymentRegistrationService(IEmploymentRegistryStore store) {
  public async Task<EmploymentRegistrationResult> RegisterAsync(EmploymentDraft draft,CancellationToken cancellationToken=default) {
   var errors=new List<EmploymentDiagnostic>();
+  if(draft.CreatedByUserId==Guid.Empty)errors.Add(new("EMPLOYMENT_CREATOR_REQUIRED","A verified local creator is required.","$.createdByUserId"));
   if(draft.InsuredPersonId==Guid.Empty)errors.Add(new("EMPLOYMENT_PERSON_REQUIRED","An insured person is required.","$.insuredPersonId"));
   if(draft.EmployerId==Guid.Empty)errors.Add(new("EMPLOYMENT_EMPLOYER_REQUIRED","An employer is required.","$.employerId"));
   if(draft.EndDate is not null&&draft.EndDate<draft.StartDate)errors.Add(new("EMPLOYMENT_DATE_RANGE_INVALID","End date cannot precede start date.","$.endDate"));
