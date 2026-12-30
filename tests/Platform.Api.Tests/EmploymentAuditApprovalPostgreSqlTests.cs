@@ -30,7 +30,7 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
         context.InsuredPeople.Add(new InsuredPersonRecord
         {
             Id = personId,
-            PersonNumber = $"AUDIT-INS-{Guid.NewGuid():N}",
+            PersonNumber = $"AUDI-I-{Guid.NewGuid():N}",
             GivenName = "Synthetic",
             FamilyName = "Insured",
             CountryCode = "ZZ",
@@ -42,7 +42,7 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
         context.Employers.Add(new EmployerRecord
         {
             Id = employerId,
-            EmployerNumber = $"AUDIT-EMP-{Guid.NewGuid():N}",
+            EmployerNumber = $"AUDI-E-{Guid.NewGuid():N}",
             LegalName = "Synthetic Audit Employer",
             EntityTypeCode = "COMPANY",
             CountryCode = "ZZ",
