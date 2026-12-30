@@ -30,6 +30,9 @@ Validation:
 - Responsive right-side desktop navigation and fixed mobile bottom navigation.
 - Keyboard-visible focus, skip link, semantic page sections and accessible navigation labels.
 - Dashboard is labelled as a preview and does not fabricate live institutional data.
+- Business dashboard composition includes executive KPIs, period trends, workflow summary, searchable task queue, recent activity and module shortcuts.
+- All displayed business metrics remain synthetic demo fixtures until a scope-filtered dashboard API is implemented.
+- Currency presentation is jurisdiction-neutral and must be sourced from the active institution configuration.
 
 ## Current boundary
 
