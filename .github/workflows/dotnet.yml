@@ -68,6 +68,9 @@ jobs:
           --configuration Release
           --no-build
 
+      - name: Build generated identity migration
+        run: dotnet build tests/Platform.Api.Tests/Platform.Api.Tests.csproj --configuration Release --no-restore
+
       - name: Upload generated identity migration
         uses: actions/upload-artifact@v4
         with:
