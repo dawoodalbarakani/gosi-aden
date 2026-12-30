@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, ArrowUpRight, BadgeCheck,
-  Banknote, Bell, BriefcaseBusiness, CalendarDays, Check, ChevronDown,
+  Banknote, Bell, BriefcaseBusiness, CalendarDays,
   CircleAlert, Clock3, Download, FileText, Filter, Landmark, MoreHorizontal,
   Plus, Search, ShieldCheck, Users, Wallet, X,
 } from "lucide-react";
@@ -50,7 +50,7 @@ function Trend({ value, positive = true }: { value: string; positive?: boolean }
   return <span className={positive ? "inline-flex items-center gap-1 text-xs font-semibold text-emerald-400" : "inline-flex items-center gap-1 text-xs font-semibold text-amber-400"}>{positive ? <ArrowUpRight className="size-3.5" /> : <ArrowDownLeft className="size-3.5" />}{value}</span>;
 }
 
-function MetricCard({ title, value, unit, note, trend, icon: Icon, accent }: {
+function MetricCard({ title, value, unit, note, trend, icon: Icon, accent, positive }: {
   title: string; value: string; unit: string; note: string; trend: string; icon: typeof Users; accent: string; positive?: boolean;
 }) {
   return (
@@ -58,7 +58,7 @@ function MetricCard({ title, value, unit, note, trend, icon: Icon, accent }: {
       <CardContent className="p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <div className={`grid size-10 place-items-center rounded-xl ${accent}`}><Icon className="size-[19px]" /></div>
-          <button aria-label={`خيارات ${title}`} className="rounded-lg p-1.5 text-muted-foreground opacity-70 transition hover:bg-muted hover:text-foreground"><MoreHorizontal className="size-4" /></button>
+          <span aria-hidden="true" className="rounded-lg p-1.5 text-muted-foreground opacity-70"><MoreHorizontal className="size-4" /></span>
         </div>
         <p className="mt-4 text-xs font-medium text-muted-foreground">{title}</p>
         <div className="mt-1 flex flex-wrap items-baseline gap-1.5">
@@ -195,7 +195,7 @@ export function BusinessDashboard() {
           <CardHeader className="flex-row items-center justify-between"><div><CardTitle>آخر النشاطات</CardTitle><CardDescription className="mt-1">سجل الأحداث على المنصة</CardDescription></div><Bell className="size-4 text-muted-foreground" /></CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {shownActivities.map(({ icon: Icon, title, detail, time, tone }, index) => <div key={title} className="relative flex gap-3"><div className={`relative z-10 grid size-9 shrink-0 place-items-center rounded-xl ${tone === "teal" ? "bg-teal-500/10 text-teal-300" : tone === "blue" ? "bg-sky-500/10 text-sky-300" : tone === "violet" ? "bg-violet-500/10 text-violet-300" : "bg-amber-500/10 text-amber-300"}`}><Icon className="size-4" /></div><div className="min-w-0 flex-1 border-b border-border/60 pb-4 last:border-0"><p className="text-xs font-semibold">{title}</p><p className="mt-1 truncate text-[10px] text-muted-foreground">{detail}</p><p className="mt-2 text-[10px] text-muted-foreground">{time}</p></div></div>)}
+              {shownActivities.map(({ icon: Icon, title, detail, time, tone }) => <div key={title} className="relative flex gap-3"><div className={`relative z-10 grid size-9 shrink-0 place-items-center rounded-xl ${tone === "teal" ? "bg-teal-500/10 text-teal-300" : tone === "blue" ? "bg-sky-500/10 text-sky-300" : tone === "violet" ? "bg-violet-500/10 text-violet-300" : "bg-amber-500/10 text-amber-300"}`}><Icon className="size-4" /></div><div className="min-w-0 flex-1 border-b border-border/60 pb-4 last:border-0"><p className="text-xs font-semibold">{title}</p><p className="mt-1 truncate text-[10px] text-muted-foreground">{detail}</p><p className="mt-2 text-[10px] text-muted-foreground">{time}</p></div></div>)}
             </div>
             <button onClick={() => setShowAllActivity((value) => !value)} className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary">{showAllActivity ? "عرض أقل" : "عرض جميع النشاطات"}<ArrowLeft className="size-3.5" /></button>
           </CardContent>
