@@ -1,13 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using SocialInsurance.Platform.Abstractions.Employment;
+using SocialInsurance.Platform.Infrastructure.Authorization;
 
 namespace SocialInsurance.Platform.Infrastructure.Persistence;
 
-public sealed class EfEmploymentReviewStore(PlatformDbContext context) : IEmploymentReviewStore
+public sealed class EfEmploymentReviewStore(PlatformDbContext context,IOrganizationScopeAccessor scopes) : IEmploymentReviewStore
 {
     public async Task<EmploymentReviewPage> ListPendingAsync(int page, int pageSize, CancellationToken cancellationToken = default)
     {
         var query = context.EmploymentRelationships.AsNoTracking()
+            .WithinOrganizationScope(context,scopes.ScopeIds)
             .Where(x => x.CoverageStatus == "pending_review");
         var total = await query.CountAsync(cancellationToken);
         var rows = await query.Include(x => x.InsuredPerson).Include(x => x.Employer)
@@ -24,6 +26,11 @@ public sealed class EfEmploymentReviewStore(PlatformDbContext context) : IEmploy
     public async Task<IReadOnlyList<EmploymentLifecycleEventSummary>> ListEventsAsync(
         Guid employmentId, int limit, CancellationToken cancellationToken = default)
     {
+        var isVisible = await context.EmploymentRelationships.AsNoTracking()
+            .WithinOrganizationScope(context,scopes.ScopeIds)
+            .AnyAsync(x => x.Id == employmentId, cancellationToken);
+        if (!isVisible) return Array.Empty<EmploymentLifecycleEventSummary>();
+
         return await context.EmploymentLifecycleEvents.AsNoTracking()
             .Where(x => x.EmploymentRelationshipId == employmentId)
             .OrderByDescending(x => x.ResultingVersion)
