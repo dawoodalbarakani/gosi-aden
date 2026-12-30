@@ -1,6 +1,7 @@
 using SocialInsurance.Platform.Abstractions.Employment;
 using SocialInsurance.Platform.Api.Contracts;
 using SocialInsurance.Platform.Application.Employment;
+using SocialInsurance.Platform.Infrastructure.Authorization;
 namespace SocialInsurance.Platform.Api.Employment;
 public static class EmploymentLifecycleEndpoints {
  public static IEndpointRouteBuilder MapEmploymentLifecycleEndpoints(this IEndpointRouteBuilder endpoints){
