@@ -100,6 +100,42 @@ public sealed class PostgreSqlMigrationTests
             await Assert.ThrowsAsync<DbUpdateException>(() => duplicateNumberContext.SaveChangesAsync());
         }
 
+
+        var insuredNumber = $"INS-{Guid.NewGuid():N}";
+        var insuredIdentifier = $"NID-{Guid.NewGuid():N}";
+        await using (var insuredContext = new PlatformDbContext(options))
+        {
+            insuredContext.InsuredPeople.Add(new InsuredPersonRecord
+            {
+                Id = Guid.NewGuid(), PersonNumber = insuredNumber, GivenName = "Synthetic",
+                FamilyName = "Person", CountryCode = "ZZ", JurisdictionCode = "TEST",
+                Status = "pending_review", CreatedAt = DateTimeOffset.UtcNow, UpdatedAt = DateTimeOffset.UtcNow,
+                Identifiers = [new InsuredIdentifierRecord { Id = Guid.NewGuid(), IssuingCountryCode = "ZZ",
+                    IdentifierTypeCode = "NATIONAL_ID", IdentifierValue = insuredIdentifier, IsPrimary = true,
+                    CreatedAt = DateTimeOffset.UtcNow }]
+            });
+            await insuredContext.SaveChangesAsync();
+        }
+        await using (var duplicateInsuredContext = new PlatformDbContext(options))
+        {
+            duplicateInsuredContext.InsuredPeople.Add(new InsuredPersonRecord { Id = Guid.NewGuid(),
+                PersonNumber = insuredNumber, GivenName = "Duplicate", FamilyName = "Person",
+                CountryCode = "ZZ", JurisdictionCode = "TEST", Status = "pending_review",
+                CreatedAt = DateTimeOffset.UtcNow, UpdatedAt = DateTimeOffset.UtcNow });
+            await Assert.ThrowsAsync<DbUpdateException>(() => duplicateInsuredContext.SaveChangesAsync());
+        }
+        await using (var duplicateInsuredIdentifierContext = new PlatformDbContext(options))
+        {
+            duplicateInsuredIdentifierContext.InsuredPeople.Add(new InsuredPersonRecord { Id = Guid.NewGuid(),
+                PersonNumber = $"INS-{Guid.NewGuid():N}", GivenName = "Duplicate", FamilyName = "Identifier",
+                CountryCode = "ZZ", JurisdictionCode = "TEST", Status = "pending_review",
+                CreatedAt = DateTimeOffset.UtcNow, UpdatedAt = DateTimeOffset.UtcNow,
+                Identifiers = [new InsuredIdentifierRecord { Id = Guid.NewGuid(), IssuingCountryCode = "ZZ",
+                    IdentifierTypeCode = "NATIONAL_ID", IdentifierValue = insuredIdentifier, IsPrimary = true,
+                    CreatedAt = DateTimeOffset.UtcNow }] });
+            await Assert.ThrowsAsync<DbUpdateException>(() => duplicateInsuredIdentifierContext.SaveChangesAsync());
+        }
+
         await using (var duplicateIdentifierContext = new PlatformDbContext(options))
         {
             duplicateIdentifierContext.Employers.Add(new EmployerRecord
