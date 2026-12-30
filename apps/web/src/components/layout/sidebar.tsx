@@ -14,6 +14,7 @@ const sections = [
   { label: "إدارة السجلات", items: [
     { label: "المؤمن عليهم", href: "/insured", icon: Users },
     { label: "أصحاب الأعمال", href: "/employers", icon: BriefcaseBusiness },
+    { label: "علاقات العمل والتغطية", href: "/employments", icon: UserRoundCheck },
     { label: "الفروع ومراكز الخدمة", href: "/branches", icon: Building2 },
   ] },
   { label: "العمليات المالية", items: [
