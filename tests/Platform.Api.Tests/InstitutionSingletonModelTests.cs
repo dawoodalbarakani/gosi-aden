@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 using SocialInsurance.Platform.Infrastructure.Persistence;
 using SocialInsurance.Platform.Infrastructure.Persistence.Entities;
 using Xunit;
@@ -11,7 +13,7 @@ public sealed class InstitutionSingletonModelTests
     public void Installation_model_enforces_one_installation_record()
     {
         using var context = CreateContext();
-        var entity = context.Model.FindEntityType(typeof(InstallationRecord));
+        var entity = context.GetService<IDesignTimeModel>().Model.FindEntityType(typeof(InstallationRecord));
         Assert.NotNull(entity);
 
         var singletonIndex = Assert.Single(entity!.GetIndexes());
@@ -25,7 +27,7 @@ public sealed class InstitutionSingletonModelTests
     public void Institution_profile_model_enforces_one_profile_per_installation()
     {
         using var context = CreateContext();
-        var entity = context.Model.FindEntityType(typeof(InstitutionProfileRecord));
+        var entity = context.GetService<IDesignTimeModel>().Model.FindEntityType(typeof(InstitutionProfileRecord));
         Assert.NotNull(entity);
 
         var profileIndex = Assert.Single(entity!.GetIndexes());
