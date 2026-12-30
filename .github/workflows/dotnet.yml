@@ -40,6 +40,7 @@ jobs:
           --health-retries 5
     env:
       ConnectionStrings__Platform: Host=localhost;Port=5432;Database=social_insurance_test;Username=ci;Password=ci
+      ConnectionStrings__Identity: Host=localhost;Port=5432;Database=social_insurance_test;Username=ci;Password=ci
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -55,29 +56,14 @@ jobs:
       - name: Restore
         run: dotnet restore tests/Platform.Api.Tests/Platform.Api.Tests.csproj
 
+      - name: Verify checked-in identity migration
+        run: |
+          test -f src/Platform.Infrastructure/Identity/Migrations/20261230172710_IdentityInitial.cs
+          test -f src/Platform.Infrastructure/Identity/Migrations/20261230172710_IdentityInitial.Designer.cs
+          test -f src/Platform.Infrastructure/Identity/Migrations/IdentityPlatformDbContextModelSnapshot.cs
+
       - name: Build
         run: dotnet build tests/Platform.Api.Tests/Platform.Api.Tests.csproj --configuration Release --no-restore
-
-      - name: Generate identity migration for review
-        run: >-
-          dotnet ef migrations add IdentityInitial
-          --project src/Platform.Infrastructure/Platform.Infrastructure.csproj
-          --startup-project src/Platform.Api/Platform.Api.csproj
-          --context SocialInsurance.Platform.Infrastructure.Identity.IdentityPlatformDbContext
-          --output-dir Identity/Migrations
-          --configuration Release
-          --no-build
-
-      - name: Build generated identity migration
-        run: dotnet build tests/Platform.Api.Tests/Platform.Api.Tests.csproj --configuration Release --no-restore
-
-      - name: Upload generated identity migration
-        uses: actions/upload-artifact@v4
-        with:
-          name: identity-ef-migration-${{ github.sha }}
-          path: src/Platform.Infrastructure/Identity/Migrations/
-          if-no-files-found: error
-          retention-days: 7
 
       - name: Test
         run: dotnet test tests/Platform.Api.Tests/Platform.Api.Tests.csproj --configuration Release --no-build --logger "trx;LogFileName=platform-api-tests.trx"
