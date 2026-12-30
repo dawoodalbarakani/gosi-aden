@@ -41,7 +41,7 @@ export function OrganizationWorkspace() {
     }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { const timer = window.setTimeout(() => void load(), 0); return () => window.clearTimeout(timer); }, [load]);
   const tree = useMemo(() => buildTree(units), [units]);
   const roots = units.filter((unit) => unit.parentId === null);
   const activeCount = units.filter((unit) => unit.status === "active").length;
