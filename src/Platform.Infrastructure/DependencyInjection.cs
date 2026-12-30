@@ -7,7 +7,6 @@ using SocialInsurance.Platform.Abstractions.Employment;
 using SocialInsurance.Platform.Abstractions.Institution;
 using SocialInsurance.Platform.Abstractions.Insured;
 using SocialInsurance.Platform.Abstractions.Organization;
-using SocialInsurance.Platform.Application.Organization;
 using SocialInsurance.Platform.Infrastructure.Authorization;
 using SocialInsurance.Platform.Infrastructure.Health;
 using SocialInsurance.Platform.Infrastructure.Identity;
