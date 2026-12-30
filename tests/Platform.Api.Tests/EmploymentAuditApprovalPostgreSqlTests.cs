@@ -59,7 +59,7 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
             creatorId, "registration-test"));
         Assert.Equal("pending_review", registered.CoverageStatus);
 
-        var lifecycle = new EfEmploymentLifecycleStore(context);
+        context.ChangeTracker.Clear(); // A lifecycle command runs in a new request-scoped unit of work.\n        var lifecycle = new EfEmploymentLifecycleStore(context);
         await Assert.ThrowsAsync<EmploymentRegistryConflictException>(() =>
             lifecycle.TransitionAsync(new EmploymentLifecycleCommand(
                 registered.Id, "approve", 1, ActorUserId: creatorId)));
