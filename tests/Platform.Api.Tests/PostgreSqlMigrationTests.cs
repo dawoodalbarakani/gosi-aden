@@ -51,6 +51,83 @@ public sealed class PostgreSqlMigrationTests
             LifecycleState = "unprovisioned"
         });
         await Assert.ThrowsAsync<DbUpdateException>(() => secondContext.SaveChangesAsync());
+
+        var employerNumber = $"TEST-{Guid.NewGuid():N}";
+        var identifierValue = $"TAX-{Guid.NewGuid():N}";
+        await using (var employerContext = new PlatformDbContext(options))
+        {
+            await employerContext.Employers.AddAsync(new EmployerRecord
+            {
+                Id = Guid.NewGuid(),
+                EmployerNumber = employerNumber,
+                LegalName = "Synthetic Employer",
+                EntityTypeCode = "COMPANY",
+                CountryCode = "ZZ",
+                JurisdictionCode = "TEST",
+                Status = "pending_review",
+                CreatedAt = DateTimeOffset.UtcNow,
+                UpdatedAt = DateTimeOffset.UtcNow,
+                Identifiers =
+                [
+                    new EmployerIdentifierRecord
+                    {
+                        Id = Guid.NewGuid(),
+                        IssuingCountryCode = "ZZ",
+                        IdentifierTypeCode = "TAX_ID",
+                        IdentifierValue = identifierValue,
+                        IsPrimary = true,
+                        CreatedAt = DateTimeOffset.UtcNow
+                    }
+                ]
+            });
+            await employerContext.SaveChangesAsync();
+        }
+
+        await using (var duplicateNumberContext = new PlatformDbContext(options))
+        {
+            duplicateNumberContext.Employers.Add(new EmployerRecord
+            {
+                Id = Guid.NewGuid(),
+                EmployerNumber = employerNumber,
+                LegalName = "Duplicate Number Employer",
+                EntityTypeCode = "COMPANY",
+                CountryCode = "ZZ",
+                JurisdictionCode = "TEST",
+                Status = "pending_review",
+                CreatedAt = DateTimeOffset.UtcNow,
+                UpdatedAt = DateTimeOffset.UtcNow
+            });
+            await Assert.ThrowsAsync<DbUpdateException>(() => duplicateNumberContext.SaveChangesAsync());
+        }
+
+        await using (var duplicateIdentifierContext = new PlatformDbContext(options))
+        {
+            duplicateIdentifierContext.Employers.Add(new EmployerRecord
+            {
+                Id = Guid.NewGuid(),
+                EmployerNumber = $"TEST-{Guid.NewGuid():N}",
+                LegalName = "Duplicate Identifier Employer",
+                EntityTypeCode = "COMPANY",
+                CountryCode = "ZZ",
+                JurisdictionCode = "TEST",
+                Status = "pending_review",
+                CreatedAt = DateTimeOffset.UtcNow,
+                UpdatedAt = DateTimeOffset.UtcNow,
+                Identifiers =
+                [
+                    new EmployerIdentifierRecord
+                    {
+                        Id = Guid.NewGuid(),
+                        IssuingCountryCode = "ZZ",
+                        IdentifierTypeCode = "TAX_ID",
+                        IdentifierValue = identifierValue,
+                        IsPrimary = true,
+                        CreatedAt = DateTimeOffset.UtcNow
+                    }
+                ]
+            });
+            await Assert.ThrowsAsync<DbUpdateException>(() => duplicateIdentifierContext.SaveChangesAsync());
+        }
     }
 
     private static InstitutionProfileRecord CreateProfile(Guid installationId) => new()
