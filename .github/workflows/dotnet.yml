@@ -58,5 +58,22 @@ jobs:
       - name: Build
         run: dotnet build tests/Platform.Api.Tests/Platform.Api.Tests.csproj --configuration Release --no-restore
 
+      - name: Generate identity migration for review
+        run: >-
+          dotnet ef migrations add IdentityInitial
+          --project src/Platform.Infrastructure/Platform.Infrastructure.csproj
+          --startup-project src/Platform.Api/Platform.Api.csproj
+          --context SocialInsurance.Platform.Infrastructure.Identity.IdentityPlatformDbContext
+          --output-dir Identity/Migrations
+          --no-build
+
+      - name: Upload generated identity migration
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-ef-migration-${{ github.sha }}
+          path: src/Platform.Infrastructure/Identity/Migrations/
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Test
         run: dotnet test tests/Platform.Api.Tests/Platform.Api.Tests.csproj --configuration Release --no-build --logger "trx;LogFileName=platform-api-tests.trx"
