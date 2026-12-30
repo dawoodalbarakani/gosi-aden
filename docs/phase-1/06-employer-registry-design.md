@@ -17,7 +17,7 @@ Establish the first operational business domain: a governed registry of employer
 - Employer self-service portal, external identity federation or public registration.
 - Contribution rates, payroll declarations, payment capture or financial posting.
 - Legal eligibility decisions or jurisdiction-specific identifier validation.
-- Branch-level organization scopes until branch registry and scope assignment are implemented.
+- Cross-branch sharing and delegated access workflows; registry ownership is assigned to one organization unit in this phase.
 - Editing, suspension or closure workflows; these require approval and audit transitions.
 
 ## Domain model
@@ -53,7 +53,7 @@ An employer may have zero or more identifiers. Each identifier carries an issuin
 ## Security and integrity
 - Authentication must resolve to an enabled local Identity account.
 - Permission checks are enforced on the API, never only in the UI.
-- Read queries are no-tracking, projected and bounded.
+- Read queries are no-tracking, bounded and filtered through the organization closure table using the caller's typed local scope grants.\n- Create requests must select an active, effective-dated organization unit inside the caller's scope; a client-supplied unit outside that scope is rejected.\n- Legacy rows with a null organization owner remain invisible and cannot be used in scoped employment registration until remediated.
 - PostgreSQL constraints enforce uniqueness and primary-identifier invariants.
 - Employer records are not physically deleted through this API.
 - The registry stores master data only; it does not make financial or eligibility decisions.
@@ -62,7 +62,7 @@ An employer may have zero or more identifiers. Each identifier carries an issuin
 ## Frontend experience
 - Dedicated employer directory with summary, search, status filters and paginated table.
 - Employer detail view presents identity, registration identifiers, jurisdiction and lifecycle status.
-- Create form exposes only approved registry fields; status is system-controlled.
+- Create form exposes only approved registry fields, including a required owning organization unit; status is system-controlled.
 - Explicit unavailable/unauthenticated/empty/error states; synthetic preview records are visibly labelled and never submitted to the API.
 - Keyboard navigation, visible focus, reduced motion and responsive layouts are mandatory.
 
