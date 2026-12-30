@@ -24,10 +24,9 @@ export function EmployerDirectory(){
  },[page,search]);
  useEffect(()=>{const timer=window.setTimeout(()=>void load(),250);return()=>window.clearTimeout(timer);},[load]);
  useEffect(()=>{void fetch("/api/platform/organization-units",{cache:"no-store"}).then(async response=>{if(response.ok)setOrganizationUnits(await response.json() as OrganizationUnit[]);}).catch(()=>undefined);},[]);
- useEffect(()=>{if(!form.organizationUnitId){const first=organizationUnits.find(unit=>unit.status==="active");if(first)setForm(current=>({...current,organizationUnitId:first.id}));}},[organizationUnits,form.organizationUnitId]);
  async function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();setSaving(true);setMessage(null);
   const identifiers=form.identifierTypeCode.trim()&&form.identifierValue.trim()?[{issuingCountryCode:form.countryCode,identifierTypeCode:form.identifierTypeCode,identifierValue:form.identifierValue,isPrimary:true}]:[];
-  try{const response=await fetch("/api/platform/employers",{method:"POST",headers:{"content-type":"application/json",accept:"application/json"},body:JSON.stringify({...form,tradingName:form.tradingName||null,registeredOn:null,identifiers})});
+  try{const response=await fetch("/api/platform/employers",{method:"POST",headers:{"content-type":"application/json",accept:"application/json"},body:JSON.stringify({...form,organizationUnitId:form.organizationUnitId||defaultOrganizationUnitId,tradingName:form.tradingName||null,registeredOn:null,identifiers})});
    if(response.status===401||response.status===403){setState("unauthorized");setMessage("يلزم تسجيل الدخول بصلاحية employers.create لإتمام التسجيل.");return;}
    if(response.status===503){setState("unavailable");setMessage("خدمة API غير متاحة أو لم تُضبط بعد.");return;}
    if(response.status===400){const body=await response.json() as {errors?:Record<string,string[]>};setMessage(Object.values(body.errors??{}).flat().join(" ")||"يرجى مراجعة الحقول.");return;}
@@ -37,6 +36,7 @@ export function EmployerDirectory(){
   }catch(error){setMessage(error instanceof Error?error.message:"حدث خطأ غير متوقع.");}finally{setSaving(false);}
  }
  const pages=data?Math.max(1,Math.ceil(data.totalCount/data.pageSize)):1;
+ const defaultOrganizationUnitId=organizationUnits.find(unit=>unit.status==="active")?.id??"";
  return <div className="space-y-6 pb-8">
   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><div className="flex items-center gap-2 text-xs text-muted-foreground"><span>إدارة المؤسسة</span><span>/</span><span className="text-foreground">أصحاب الأعمال</span></div><h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-[28px]">سجل أصحاب الأعمال</h1><p className="mt-1.5 text-sm text-muted-foreground">السجل المؤسسي للمنشآت والجهات الخاضعة لنظام التأمينات.</p></div><Button size="sm" onClick={()=>setShowCreate(v=>!v)}><Plus className="size-4"/>تسجيل صاحب عمل</Button></div>
   <div className="flex items-start gap-3 rounded-2xl border border-sky-500/20 bg-sky-500/[0.06] px-4 py-3"><ShieldAlert className="mt-0.5 size-4 shrink-0 text-sky-300"/><div><p className="text-xs font-semibold">سجل تشغيلي محمي</p><p className="mt-1 text-[11px] leading-5 text-muted-foreground">تُحمّل البيانات من API بعد المصادقة والتحقق من الصلاحيات. لا تُعرض سجلات تجريبية على أنها بيانات حقيقية.</p></div></div>
@@ -47,7 +47,7 @@ export function EmployerDirectory(){
    <Field label="نوع الكيان" value={form.entityTypeCode} onChange={v=>setForm(c=>({...c,entityTypeCode:v}))} required/>
    <Field label="رمز الدولة (ISO)" value={form.countryCode} onChange={v=>setForm(c=>({...c,countryCode:v.toUpperCase()}))} required maxLength={2}/>
    <Field label="رمز الاختصاص" value={form.jurisdictionCode} onChange={v=>setForm(c=>({...c,jurisdictionCode:v}))} required/>
-   <label className="block space-y-1.5 text-xs font-medium">الوحدة التنظيمية المالكة<select required value={form.organizationUnitId} onChange={e=>setForm(c=>({...c,organizationUnitId:e.target.value}))} className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm outline-none focus:border-primary"><option value="">اختر الوحدة</option>{organizationUnits.filter(unit=>unit.status==="active").map(unit=><option key={unit.id} value={unit.id}>{unit.name} · {unit.code}</option>)}</select></label>
+   <label className="block space-y-1.5 text-xs font-medium">الوحدة التنظيمية المالكة<select required value={form.organizationUnitId||defaultOrganizationUnitId} onChange={e=>setForm(c=>({...c,organizationUnitId:e.target.value}))} className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm outline-none focus:border-primary"><option value="">اختر الوحدة</option>{organizationUnits.filter(unit=>unit.status==="active").map(unit=><option key={unit.id} value={unit.id}>{unit.name} · {unit.code}</option>)}</select></label>
    <Field label="نوع المعرّف (اختياري)" value={form.identifierTypeCode} onChange={v=>setForm(c=>({...c,identifierTypeCode:v}))}/>
    <Field label="قيمة المعرّف (اختياري)" value={form.identifierValue} onChange={v=>setForm(c=>({...c,identifierValue:v}))}/>
    <div className="flex items-end gap-2 sm:col-span-2 xl:col-span-3"><Button type="submit" disabled={saving}>{saving?"جارٍ التسجيل...":"إرسال للمراجعة"}</Button><Button type="button" variant="outline" onClick={()=>setShowCreate(false)}>إلغاء</Button></div>
