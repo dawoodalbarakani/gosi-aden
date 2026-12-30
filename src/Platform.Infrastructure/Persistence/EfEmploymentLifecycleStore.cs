@@ -11,6 +11,7 @@ public sealed class EfEmploymentLifecycleStore(PlatformDbContext context):IEmplo
   var previousStatus=row.CoverageStatus;
   var next=command.Action switch {
    "approve" when row.CoverageStatus=="pending_review"=>"active",
+   "reject" when row.CoverageStatus=="pending_review"=>"rejected",
    "suspend" when row.CoverageStatus=="active"=>"suspended",
    "reactivate" when row.CoverageStatus=="suspended"=>"active",
    "end" when (row.CoverageStatus=="active"||row.CoverageStatus=="suspended") && command.EndDate>=row.StartDate && (row.EndDate is null || command.EndDate<=row.EndDate)=>"ended",
