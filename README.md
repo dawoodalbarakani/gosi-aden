@@ -76,7 +76,6 @@ No country's contribution rate, wage base, eligibility rule, pension formula, pe
 - [Public web research log](docs/phase-0/09-public-web-research.md)
 - [Legal article evidence matrix — optional jurisdiction reference](docs/phase-0/10-legal-article-evidence-matrix.md)
 - [Aden process and forms catalogue — optional reference](docs/phase-0/11-aden-process-and-forms-catalogue.md)
-
 - [Configuration and module data model](docs/phase-0/16-configuration-data-model.md)
 - [Configuration and module API contracts](docs/phase-0/17-configuration-api-contracts.md)
 
@@ -100,7 +99,8 @@ Initial platform endpoints:
 - `GET /health/live` — process liveness, independent of PostgreSQL.
 - `GET /health/ready` — readiness; HTTP 503 until PostgreSQL is configured and reachable.
 - `GET /api/v1` — product metadata and single-institution deployment mode.
-- `GET /openapi/v1.json` — generated OpenAPI document.
+- `GET /openapi/v1.json` — generated OpenAPI document (enabled by default in Development).
+- `GET /docs` — interactive Swagger UI (enabled by default in Development).
 - `POST /api/v1/configuration/validate` — validate an institution configuration payload without persisting or activating it.
 - `GET /api/v1/employers` — permission-protected employer search and pagination.
 - `GET /api/v1/employers/{id}` — permission-protected employer detail.
@@ -112,7 +112,11 @@ Initial platform endpoints:
 - `GET /api/v1/employment-review/{id}/history` — permission-protected employment lifecycle audit history.
 - `POST /api/v1/employments/{id}/lifecycle` — versioned lifecycle transitions; requires a verified local actor and `employment.manage`.
 
-The API now has an EF Core/Npgsql persistence foundation, configuration validation, institution setup, OIDC/JWT authentication, local identity resolution, permission and organization-scope authorization, and identity audit persistence. Audited identity administration/bootstrap and query-level branch-scope enforcement remain pending. The Employer Registry vertical slice includes PostgreSQL entities and migration, application validation, protected list/detail/create endpoints, and an Arabic RTL directory at `/employers`. The Insured Persons Registry vertical slice adds a person and multi-identifier schema, validation, protected list/detail/create endpoints, PostgreSQL migration and an Arabic RTL `/insured` workspace. Its same-origin proxy requires a caller-provided bearer token; browser OIDC sign-in is not yet integrated. The main business dashboard remains a clearly labelled synthetic preview, not live financial or workflow data. Employment lifecycle transitions now write transactionally coupled audit events, with separation-of-duties checks, reasoned rejection, a protected review queue and a protected event-history API. Frontend OIDC sign-in/token acquisition and branch/department query-scope enforcement remain pending. Do not expose the current slice as a production service. Do not expose the current slice as a production service.
+The API has an EF Core/Npgsql persistence foundation, configuration validation, institution setup, OIDC/JWT authentication, local identity resolution, permission and organization-scope authorization, and identity audit persistence. Audited identity administration/bootstrap and query-level branch-scope enforcement remain pending. Employer and insured-person registry vertical slices include PostgreSQL entities and migrations, application validation, protected endpoints, and Arabic RTL workspaces. Employment lifecycle transitions write transactionally coupled audit events, with separation-of-duties checks, reasoned rejection, a protected review queue and protected event-history API. Frontend OIDC sign-in/token acquisition and branch/department query-scope enforcement remain pending. Do not expose the current slice as a production service.
+
+### API documentation
+
+Swagger UI is served at `/docs` and consumes the ASP.NET Core-generated OpenAPI document at `/openapi/v1.json`. Documentation is enabled by default only in Development. To enable it in another environment, set `ApiDocumentation__Enabled=true`; production exposure should be restricted by the institution's approved access-control or ingress policy. Swagger's **Authorize** control accepts an existing OIDC-issued Bearer JWT; it does not issue tokens or bypass API authorization.
 
 To apply the initial migration to a disposable or approved target database, configure `ConnectionStrings__Platform` and run:
 
@@ -132,8 +136,7 @@ Never run this against a production database without the institution's release a
 - [Business dashboard experience](docs/phase-1/05-business-dashboard-experience.md)
 - [Employer registry design](docs/phase-1/06-employer-registry-design.md)
 - [Insured person registry](docs/phase-1/07-insured-person-registry.md)
-- [Business dashboard experience](docs/phase-1/05-business-dashboard-experience.md)
-- [Employer registry design](docs/phase-1/06-employer-registry-design.md)
+- [API documentation and Swagger UI](docs/phase-1/10-api-documentation-swagger-ui.md)
 
 ## Web application
 
