@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http;
 namespace SocialInsurance.Platform.Infrastructure.Authorization;
 
 public interface IOrganizationScopeAccessor
