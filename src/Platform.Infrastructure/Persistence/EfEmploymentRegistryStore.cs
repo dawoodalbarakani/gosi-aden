@@ -5,7 +5,7 @@ using SocialInsurance.Platform.Infrastructure.Authorization;
 namespace SocialInsurance.Platform.Infrastructure.Persistence;
 public sealed class EfEmploymentRegistryStore(PlatformDbContext context,IOrganizationScopeAccessor scopes):IEmploymentRegistryStore {
  public async Task<EmploymentPage> ListAsync(Guid? insuredPersonId,int page,int pageSize,CancellationToken cancellationToken=default){
-  var query=context.EmploymentRelationships.AsNoTracking().WithinOrganizationScope(context,scopes.ScopeIds).Include(x=>x.InsuredPerson).Include(x=>x.Employer).AsQueryable();
+  var query=context.EmploymentRelationships.AsNoTracking().WithinOrganizationScope(context,scopes.Grants).Include(x=>x.InsuredPerson).Include(x=>x.Employer).AsQueryable();
   if(insuredPersonId.HasValue)query=query.Where(x=>x.InsuredPersonId==insuredPersonId.Value);
   var total=await query.CountAsync(cancellationToken);
   var rows=await query.OrderByDescending(x=>x.StartDate).ThenBy(x=>x.Id).Skip((page-1)*pageSize).Take(pageSize).ToListAsync(cancellationToken);
