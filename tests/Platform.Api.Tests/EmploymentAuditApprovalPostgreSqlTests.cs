@@ -150,6 +150,9 @@ public sealed class EmploymentAuditApprovalPostgreSqlTests
         var history = await reviewStore.ListEventsAsync(registered.Id, 50);
         Assert.Equal(2, history.Count);
         Assert.Equal("approve", history[0].Action);
+        context.ChangeTracker.Clear();
+        var persistedStatus = await context.EmploymentRelationships.AsNoTracking().Where(x => x.Id == registered.Id).Select(x => x.CoverageStatus).SingleAsync();
+        Assert.Equal("active", persistedStatus);
         var emptyQueue = await reviewStore.ListPendingAsync(1, 25);
         Assert.DoesNotContain(emptyQueue.Items, x => x.Id == registered.Id);
 
