@@ -79,7 +79,7 @@ public sealed class IdentityPostgreSqlMigrationTests
 
         await context.SaveChangesAsync();
 
-        Assert.Equal(1, await context.Users.CountAsync(user => user.Id == user.Id));
+        Assert.Equal(1, await context.Users.CountAsync(candidate => candidate.Id == user.Id));
         Assert.Equal(1, await context.RolePermissionGrants.CountAsync());
         Assert.Equal(1, await context.UserOrganizationScopes.CountAsync());
         Assert.Equal(1, await context.AuditEvents.CountAsync());
