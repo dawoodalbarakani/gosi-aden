@@ -10,10 +10,10 @@ public sealed class EfInsuredRegistryStore(PlatformDbContext context,IOrganizati
   if(!string.IsNullOrWhiteSpace(search)){var escaped=search.Trim().Replace("\\","\\\\",StringComparison.Ordinal).Replace("%","\\%",StringComparison.Ordinal).Replace("_","\\_",StringComparison.Ordinal);var pattern=$"%{escaped}%";query=query.Where(x=>EF.Functions.ILike(x.PersonNumber,pattern)||EF.Functions.ILike(x.GivenName,pattern)||EF.Functions.ILike(x.FamilyName,pattern)||(x.OtherNames!=null&&EF.Functions.ILike(x.OtherNames,pattern)));}
   var total=await query.CountAsync(cancellationToken);var rows=await query.Include(x=>x.Identifiers).OrderBy(x=>x.PersonNumber).ThenBy(x=>x.Id).Skip((page-1)*pageSize).Take(pageSize).ToListAsync(cancellationToken);return new(rows.Select(Map).ToArray(),page,pageSize,total);
  }
- public async Task<InsuredPersonSummary?> GetAsync(Guid id,CancellationToken cancellationToken=default){var row=await context.InsuredPeople.AsNoTracking().WithinOrganizationScope(context,scopes.ScopeIds).Include(x=>x.Identifiers).SingleOrDefaultAsync(x=>x.Id==id,cancellationToken);return row is null?null:Map(row);}
+ public async Task<InsuredPersonSummary?> GetAsync(Guid id,CancellationToken cancellationToken=default){var row=await context.InsuredPeople.AsNoTracking().WithinOrganizationScope(context,scopes.Grants).Include(x=>x.Identifiers).SingleOrDefaultAsync(x=>x.Id==id,cancellationToken);return row is null?null:Map(row);}
  public async Task<InsuredPersonSummary> RegisterAsync(InsuredPersonDraft draft,CancellationToken cancellationToken=default){
   var now=DateTimeOffset.UtcNow;
-  if(draft.OrganizationUnitId is not Guid organizationUnitId || !await context.CanAccessUnitAsync(organizationUnitId,scopes.ScopeIds,cancellationToken))
+  if(draft.OrganizationUnitId is not Guid organizationUnitId || !await context.CanAccessUnitAsync(organizationUnitId,scopes.Grants,cancellationToken))
    throw new InsuredRegistryConflictException("A valid organization unit within the caller scope is required.");
   var effectiveDate=DateOnly.FromDateTime(now.UtcDateTime);
   var unitExists=await context.OrganizationUnits.AsNoTracking().AnyAsync(x=>x.Id==organizationUnitId&&x.Status=="active"&&x.EffectiveFrom<=effectiveDate&&(x.EffectiveTo==null||x.EffectiveTo>=effectiveDate),cancellationToken);
