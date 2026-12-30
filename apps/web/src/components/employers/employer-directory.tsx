@@ -7,14 +7,15 @@ import {Card,CardContent,CardDescription,CardHeader,CardTitle} from "@/component
 type Identifier={id:string;issuingCountryCode:string;identifierTypeCode:string;identifierValue:string;isPrimary:boolean};
 type Employer={id:string;employerNumber:string;legalName:string;tradingName:string|null;entityTypeCode:string;countryCode:string;jurisdictionCode:string;status:"pending_review"|"active"|"suspended"|"closed";registeredOn:string|null;createdAt:string;identifiers:Identifier[]};
 type PageData={items:Employer[];page:number;pageSize:number;totalCount:number};
+type OrganizationUnit={id:string;code:string;name:string;status:"active"|"suspended"|"retired"};
 type ApiError={code?:string;message?:string};
 const labels:Record<Employer["status"],string>={pending_review:"بانتظار المراجعة",active:"نشطة",suspended:"موقوفة",closed:"مغلقة"};
 const variants:Record<Employer["status"],"warning"|"success"|"neutral">={pending_review:"warning",active:"success",suspended:"warning",closed:"neutral"};
 export function EmployerDirectory(){
  const [search,setSearch]=useState("");const [page,setPage]=useState(1);const [data,setData]=useState<PageData|null>(null);
  const [state,setState]=useState<"loading"|"ready"|"unauthorized"|"unavailable"|"error">("loading");const [message,setMessage]=useState<string|null>(null);
- const [showCreate,setShowCreate]=useState(false);const [saving,setSaving]=useState(false);
- const [form,setForm]=useState({employerNumber:"",legalName:"",tradingName:"",entityTypeCode:"COMPANY",countryCode:"",jurisdictionCode:"",identifierTypeCode:"",identifierValue:""});
+ const [showCreate,setShowCreate]=useState(false);const [saving,setSaving]=useState(false);const [organizationUnits,setOrganizationUnits]=useState<OrganizationUnit[]>([]);
+ const [form,setForm]=useState({employerNumber:"",legalName:"",tradingName:"",entityTypeCode:"COMPANY",countryCode:"",jurisdictionCode:"",organizationUnitId:"",identifierTypeCode:"",identifierValue:""});
  const load=useCallback(async()=>{setState("loading");setMessage(null);const params=new URLSearchParams({page:String(page),pageSize:"25"});if(search.trim())params.set("search",search.trim());
   try{const response=await fetch(`/api/platform/employers?${params.toString()}`,{cache:"no-store",headers:{accept:"application/json"}});
    if(response.status===401||response.status===403){setState("unauthorized");return;}if(response.status===503){setState("unavailable");return;}if(!response.ok)throw new Error("تعذر تحميل سجل أصحاب الأعمال.");
@@ -22,6 +23,8 @@ export function EmployerDirectory(){
   }catch(error){setMessage(error instanceof Error?error.message:"حدث خطأ غير متوقع.");setState("error");}
  },[page,search]);
  useEffect(()=>{const timer=window.setTimeout(()=>void load(),250);return()=>window.clearTimeout(timer);},[load]);
+ useEffect(()=>{void fetch("/api/platform/organization-units",{cache:"no-store"}).then(async response=>{if(response.ok)setOrganizationUnits(await response.json() as OrganizationUnit[]);}).catch(()=>undefined);},[]);
+ useEffect(()=>{if(!form.organizationUnitId){const first=organizationUnits.find(unit=>unit.status==="active");if(first)setForm(current=>({...current,organizationUnitId:first.id}));}},[organizationUnits,form.organizationUnitId]);
  async function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();setSaving(true);setMessage(null);
   const identifiers=form.identifierTypeCode.trim()&&form.identifierValue.trim()?[{issuingCountryCode:form.countryCode,identifierTypeCode:form.identifierTypeCode,identifierValue:form.identifierValue,isPrimary:true}]:[];
   try{const response=await fetch("/api/platform/employers",{method:"POST",headers:{"content-type":"application/json",accept:"application/json"},body:JSON.stringify({...form,tradingName:form.tradingName||null,registeredOn:null,identifiers})});
@@ -30,7 +33,7 @@ export function EmployerDirectory(){
    if(response.status===400){const body=await response.json() as {errors?:Record<string,string[]>};setMessage(Object.values(body.errors??{}).flat().join(" ")||"يرجى مراجعة الحقول.");return;}
    if(response.status===409){const body=await response.json() as ApiError;setMessage(body.message??"رقم المنشأة أو المعرّف مسجل مسبقاً.");return;}
    if(!response.ok)throw new Error("تعذر تسجيل المنشأة.");
-   setShowCreate(false);setForm({employerNumber:"",legalName:"",tradingName:"",entityTypeCode:"COMPANY",countryCode:"",jurisdictionCode:"",identifierTypeCode:"",identifierValue:""});await load();
+   setShowCreate(false);setForm({employerNumber:"",legalName:"",tradingName:"",entityTypeCode:"COMPANY",countryCode:"",jurisdictionCode:"",organizationUnitId:"",identifierTypeCode:"",identifierValue:""});await load();
   }catch(error){setMessage(error instanceof Error?error.message:"حدث خطأ غير متوقع.");}finally{setSaving(false);}
  }
  const pages=data?Math.max(1,Math.ceil(data.totalCount/data.pageSize)):1;
@@ -44,6 +47,7 @@ export function EmployerDirectory(){
    <Field label="نوع الكيان" value={form.entityTypeCode} onChange={v=>setForm(c=>({...c,entityTypeCode:v}))} required/>
    <Field label="رمز الدولة (ISO)" value={form.countryCode} onChange={v=>setForm(c=>({...c,countryCode:v.toUpperCase()}))} required maxLength={2}/>
    <Field label="رمز الاختصاص" value={form.jurisdictionCode} onChange={v=>setForm(c=>({...c,jurisdictionCode:v}))} required/>
+   <label className="block space-y-1.5 text-xs font-medium">الوحدة التنظيمية المالكة<select required value={form.organizationUnitId} onChange={e=>setForm(c=>({...c,organizationUnitId:e.target.value}))} className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm outline-none focus:border-primary"><option value="">اختر الوحدة</option>{organizationUnits.filter(unit=>unit.status==="active").map(unit=><option key={unit.id} value={unit.id}>{unit.name} · {unit.code}</option>)}</select></label>
    <Field label="نوع المعرّف (اختياري)" value={form.identifierTypeCode} onChange={v=>setForm(c=>({...c,identifierTypeCode:v}))}/>
    <Field label="قيمة المعرّف (اختياري)" value={form.identifierValue} onChange={v=>setForm(c=>({...c,identifierValue:v}))}/>
    <div className="flex items-end gap-2 sm:col-span-2 xl:col-span-3"><Button type="submit" disabled={saving}>{saving?"جارٍ التسجيل...":"إرسال للمراجعة"}</Button><Button type="button" variant="outline" onClick={()=>setShowCreate(false)}>إلغاء</Button></div>
