@@ -25,7 +25,7 @@ public sealed class EfEmploymentRegistryStore(PlatformDbContext context,IOrganiz
   var now=DateTimeOffset.UtcNow;
   var row=new EmploymentRelationshipRecord{Id=Guid.NewGuid(),OrganizationUnitId=organizationUnitId,CreatedByUserId=draft.CreatedByUserId,InsuredPersonId=draft.InsuredPersonId,EmployerId=draft.EmployerId,StartDate=draft.StartDate,EndDate=draft.EndDate,JobClassificationCode=draft.JobClassificationCode,WorkLocationCode=draft.WorkLocationCode,CoverageStatus="pending_review",CreatedAt=now,UpdatedAt=now,Version=1};
   context.EmploymentRelationships.Add(row);context.EmploymentLifecycleEvents.Add(new EmploymentLifecycleEventRecord{Id=Guid.NewGuid(),EmploymentRelationshipId=row.Id,Action="registered",PreviousStatus="",NewStatus="pending_review",ActorUserId=draft.CreatedByUserId,OccurredAt=now,CorrelationId=draft.CorrelationId,ResultingVersion=1});await context.SaveChangesAsync(cancellationToken);
-  row.InsuredPerson=person;row.Employer=employer;return Map(row,overlap);
+  return new EmploymentSummary(row.Id,row.InsuredPersonId,person.PersonNumber,$"{person.GivenName} {person.FamilyName}",row.EmployerId,employer.EmployerNumber,employer.LegalName,row.StartDate,row.EndDate,row.JobClassificationCode,row.WorkLocationCode,row.CoverageStatus,row.CreatedAt,row.Version,overlap);
  }
  private static EmploymentSummary Map(EmploymentRelationshipRecord x,bool overlap)=>new(x.Id,x.InsuredPersonId,x.InsuredPerson.PersonNumber,$"{x.InsuredPerson.GivenName} {x.InsuredPerson.FamilyName}",x.EmployerId,x.Employer.EmployerNumber,x.Employer.LegalName,x.StartDate,x.EndDate,x.JobClassificationCode,x.WorkLocationCode,x.CoverageStatus,x.CreatedAt,x.Version,overlap);
 }
