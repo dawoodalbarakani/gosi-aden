@@ -16,7 +16,7 @@ The setup form does not store the bootstrap token or password in browser storage
 
 - Access and refresh cookies are HttpOnly, Secure in production and SameSite=Strict.
 - Both cookies use the application root path so the server-side API proxy can renew sessions on any protected API route.
-- Browser mutations are rejected when Origin does not match the application origin or Fetch Metadata indicates a cross-site request.
+- Browser mutations are rejected when Origin does not match the fixed `APP_ORIGIN` deployment setting or Fetch Metadata indicates a cross-site request. Set `APP_ORIGIN=https://gcss.momken.com` on the web application; do not rely on an internal container host or forwarded Host header.
 - The refresh secret is rotated on every refresh; the web proxy forwards the new cookies and retries the original API request once.
 - The catch-all auth proxy permits only the fixed GOSI auth endpoints and methods.
 - No tokens are stored in localStorage or sessionStorage.

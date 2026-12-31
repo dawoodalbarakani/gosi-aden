@@ -36,7 +36,7 @@ export async function forwardPlatformApi(
 
   if (method === "POST" && !isSameOriginMutation(
     request.headers.get("origin"),
-    request.nextUrl.origin,
+    (process.env.APP_ORIGIN ?? request.nextUrl.origin),
     request.headers.get("sec-fetch-site"),
   )) {
     return NextResponse.json({ code: "CROSS_ORIGIN_REQUEST_REJECTED" }, { status: 403 });

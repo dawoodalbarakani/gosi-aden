@@ -22,7 +22,7 @@ async function forward(request: NextRequest, context: RouteContext) {
 
   if (request.method !== "GET" && !isSameOriginMutation(
     request.headers.get("origin"),
-    request.nextUrl.origin,
+    (process.env.APP_ORIGIN ?? request.nextUrl.origin),
     request.headers.get("sec-fetch-site"),
   )) {
     return Response.json({ code: "CROSS_ORIGIN_REQUEST_REJECTED" }, { status: 403 });
