@@ -18,7 +18,7 @@ const tabs: { id: Tab; label: string; icon: typeof Users }[] = [
   { id: "permissions", label: "الصلاحيات", icon: KeyRound }, { id: "scopes", label: "النطاقات التنظيمية", icon: SlidersHorizontal },
 ];
 const messages: Record<string, string> = {
-  users: "identity/users", roles: "identity/roles", permissions: "identity/permissions", scopes: "identity/organization-scopes",
+  users: "users", roles: "roles", permissions: "permissions", scopes: "organization-scopes",
 };
 function records<T>(value: unknown): T[] { if (Array.isArray(value)) return value as T[]; if (value && typeof value === "object" && "items" in value && Array.isArray((value as { items: unknown }).items)) return (value as { items: T[] }).items; return []; }
 
