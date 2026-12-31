@@ -1,0 +1,76 @@
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource/ibm-plex-sans-arabic";
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans Variable", Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0b1218;
+  --foreground: #e7eef1;
+  --card: #111d25;
+  --card-foreground: #e7eef1;
+  --primary: #45c6b0;
+  --primary-foreground: #08221f;
+  --secondary: #1a2a34;
+  --secondary-foreground: #d9e7e9;
+  --accent: #1b353b;
+  --accent-foreground: #dff8f3;
+  --destructive: #ef6464;
+  --input: #263640;
+  --muted: #17242d;
+  --muted-foreground: #91a4ad;
+  --border: #263640;
+  --ring: #45c6b0;
+  --sidebar: #0e1820;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 85% -15%, rgba(39, 120, 117, 0.12), transparent 38rem), var(--background);
+  color: var(--foreground);
+  font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", Arial, sans-serif;
+  font-feature-settings: "ss02" on;
+  text-rendering: optimizeLegibility;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: rgba(69, 198, 176, 0.28); }
+.skip-link {
+  position: absolute; right: 1rem; top: -5rem; z-index: 100;
+  border-radius: .75rem; background: var(--primary); color: var(--primary-foreground);
+  padding: .75rem 1rem;
+}
+.skip-link:focus { top: 1rem; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

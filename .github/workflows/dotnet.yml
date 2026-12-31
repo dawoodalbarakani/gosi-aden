@@ -1,0 +1,69 @@
+name: .NET CI
+
+on:
+  push:
+    branches:
+      - main
+      - "docs/**"
+      - "feat/**"
+      - "feature/**"
+      - "fix/**"
+      - "security/**"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dotnet-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: social_insurance_test
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d social_insurance_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      ConnectionStrings__Platform: Host=localhost;Port=5432;Database=social_insurance_test;Username=ci;Password=ci
+      ConnectionStrings__Identity: Host=localhost;Port=5432;Database=social_insurance_test;Username=ci;Password=ci
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore tools
+        run: dotnet tool restore
+
+      - name: Restore
+        run: dotnet restore tests/Platform.Api.Tests/Platform.Api.Tests.csproj
+
+      - name: Verify checked-in identity migration
+        run: |
+          test -f src/Platform.Infrastructure/Identity/Migrations/20261230172710_IdentityInitial.cs
+          test -f src/Platform.Infrastructure/Identity/Migrations/20261230172710_IdentityInitial.Designer.cs
+          test -f src/Platform.Infrastructure/Identity/Migrations/IdentityPlatformDbContextModelSnapshot.cs
+
+      - name: Build
+        run: dotnet build tests/Platform.Api.Tests/Platform.Api.Tests.csproj --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test tests/Platform.Api.Tests/Platform.Api.Tests.csproj --configuration Release --no-build --logger "trx;LogFileName=platform-api-tests.trx"

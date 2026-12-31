@@ -1,0 +1,21 @@
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+TestResults/
+coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+secrets/
+
+# IDE
+.idea/
+.vscode/
+\n# Next.js / Node\nnode_modules/\n.next/\nout/\nbuild/\ncoverage/\n
