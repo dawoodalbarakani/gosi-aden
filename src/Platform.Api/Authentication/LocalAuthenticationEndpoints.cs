@@ -363,7 +363,7 @@ public static class LocalAuthenticationEndpoints
             Secure = secure,
             SameSite = SameSiteMode.Strict,
             IsEssential = true,
-            Path = "/api/auth",
+            Path = "/",
             MaxAge = settings.RefreshTokenLifetime
         });
     }
@@ -371,7 +371,7 @@ public static class LocalAuthenticationEndpoints
     private static void ClearCookies(HttpContext context)
     {
         context.Response.Cookies.Delete(AccessCookieName, new CookieOptions { Path = "/", SameSite = SameSiteMode.Strict });
-        context.Response.Cookies.Delete(RefreshCookieName, new CookieOptions { Path = "/api/auth", SameSite = SameSiteMode.Strict });
+        context.Response.Cookies.Delete(RefreshCookieName, new CookieOptions { Path = "/", SameSite = SameSiteMode.Strict });
     }
 
     private static string BuildRefreshCookie(Guid userId, string sessionId, string secret) =>
