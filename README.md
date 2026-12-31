@@ -27,8 +27,26 @@ See [Native GOSI Identity and Authentication](docs/phase-1/12-native-gosi-identi
 - Employment and coverage: `/api/v1/employment`
 - Organizational structure: `/api/v1/organization-units`
 
+## Coolify deployment
+
+- Web application: [https://gcss.momken.com](https://gcss.momken.com)
+- API: [https://api.gcss.momken.com](https://api.gcss.momken.com)
+- Coolify applications: `gosi-web` and `gosi-api`
+- Database: private PostgreSQL 18 resource, not publicly exposed.
+- Health checks: web `/login`, API `/health/live`.
+
+### First administrator
+
+1. In Coolify, open the `gosi-api` application's Environment Variables.
+2. Reveal the temporary `Bootstrap__Token` value.
+3. Open [https://gcss.momken.com/setup](https://gcss.momken.com/setup) and create the first GOSI administrator.
+4. Remove `Bootstrap__Token` from the API environment immediately after successful setup.
+5. Sign in at [https://gcss.momken.com/login](https://gcss.momken.com/login).
+
+The browser session uses HttpOnly cookies and GOSI's own local identity. Do not configure Momken Auth or an external OIDC provider for this deployment.
+
 ## Deployment security
 
-Production requires separate platform and identity connection strings, a private PostgreSQL network path, a configured local token issuer/audience/signing key, HTTPS, and a temporary one-time bootstrap secret. Apply EF Core migrations through a controlled deployment operation; the API does not automatically migrate production databases on startup.
+Production uses separate platform and identity connection strings, a private PostgreSQL network path, a GOSI-local token issuer/audience/signing key, HTTPS and a temporary one-time bootstrap secret. EF Core migrations have been applied to both platform and identity contexts through a controlled one-off Coolify task. The API does not automatically migrate production databases on startup.
 
 The current repository work is tracked in the open draft pull request. Synthetic data only; do not load real personal or employer data until security, privacy, operational and legal approval gates are complete.
