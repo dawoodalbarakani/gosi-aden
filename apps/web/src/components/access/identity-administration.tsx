@@ -61,7 +61,7 @@ export function IdentityAdministration() {
     event.preventDefault(); if (!form) return; setSaving(true); setFormError(null);
     const endpoint = form.kind === "user" ? "users" : form.kind === "role" ? "roles" : "organization-scopes";
     const payload = form.kind === "user"
-      ? { userName: userForm.userName, email: userForm.email, displayName: userForm.displayName, temporaryPassword: userForm.temporaryPassword, roleNames: userForm.roleNames.split(",").map((value) => value.trim()).filter(Boolean) }
+      ? { userName: userForm.userName, email: userForm.email, displayName: userForm.displayName, ...(userForm.temporaryPassword ? { temporaryPassword: userForm.temporaryPassword } : {}), roleNames: userForm.roleNames.split(",").map((value) => value.trim()).filter(Boolean) }
       : form.kind === "role" ? { name: roleForm.name, description: roleForm.description, permissions: roleForm.permissions.split(",").map((value) => value.trim()).filter(Boolean) } : scopeForm;
     try {
       const response = await fetch(`/api/platform/identity/${endpoint}${form.id ? `/${encodeURIComponent(form.id)}` : ""}`, { method: form.id ? "PUT" : "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(payload) });
