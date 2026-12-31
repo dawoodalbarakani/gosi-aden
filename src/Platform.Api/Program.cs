@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using SocialInsurance.Platform.Infrastructure.Authorization;
 using SocialInsurance.Platform.Api.Authentication;
@@ -12,6 +13,8 @@ using SocialInsurance.Platform.Api.Employment;
 using SocialInsurance.Platform.Api.Organization;
 using SocialInsurance.Platform.Application.Organization;
 using SocialInsurance.Platform.Infrastructure;
+using SocialInsurance.Platform.Infrastructure.Identity;
+using SocialInsurance.Platform.Infrastructure.Persistence;
 using SocialInsurance.Platform.Api.Contracts;
 using SocialInsurance.Platform.Abstractions.Configuration;
 using SocialInsurance.Platform.Application.Configuration;
@@ -201,6 +204,18 @@ app.MapPost(
     .WithSummary("Validate a versioned configuration package without persisting it")
     .Produces<ConfigurationValidationResult>(200);
 
-app.Run();
+if (args.Contains("--migrate", StringComparer.Ordinal))
+{
+    await using var migrationScope = app.Services.CreateAsyncScope();
+    var platformDb = migrationScope.ServiceProvider.GetRequiredService<PlatformDbContext>();
+    var identityDb = migrationScope.ServiceProvider.GetRequiredService<IdentityPlatformDbContext>();
+
+    await platformDb.Database.MigrateAsync();
+    await identityDb.Database.MigrateAsync();
+}
+else
+{
+    app.Run();
+}
 
 public partial class Program { }
