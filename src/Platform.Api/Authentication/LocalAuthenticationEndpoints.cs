@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using SocialInsurance.Platform.Infrastructure.Authorization;
 using SocialInsurance.Platform.Infrastructure.Identity;
 
 namespace SocialInsurance.Platform.Api.Authentication;
@@ -150,7 +151,7 @@ public static class LocalAuthenticationEndpoints
             });
         }
 
-        var loginResult = await EnsureLocalLoginAsync(user, userManager, settings, cancellationToken);
+        var loginResult = await EnsureLocalLoginAsync(user, userManager, settings);
         if (!loginResult.Succeeded)
             return IdentityValidation(loginResult);
 
@@ -196,7 +197,7 @@ public static class LocalAuthenticationEndpoints
         }
 
         await userManager.ResetAccessFailedCountAsync(user);
-        var loginResult = await EnsureLocalLoginAsync(user, userManager, settings, cancellationToken);
+        var loginResult = await EnsureLocalLoginAsync(user, userManager, settings);
         if (!loginResult.Succeeded)
             return Results.Problem(statusCode: StatusCodes.Status500InternalServerError, title: "Local identity mapping failed.");
 
@@ -328,8 +329,7 @@ public static class LocalAuthenticationEndpoints
     private static async Task<IdentityResult> EnsureLocalLoginAsync(
         ApplicationUser user,
         UserManager<ApplicationUser> userManager,
-        LocalAuthenticationSettings settings,
-        CancellationToken cancellationToken)
+        LocalAuthenticationSettings settings)
     {
         var provider = LocalLoginProvider.FromIssuer(settings.Issuer);
         var subject = user.Id.ToString("D");
