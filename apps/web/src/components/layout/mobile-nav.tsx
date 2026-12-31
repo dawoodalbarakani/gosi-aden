@@ -25,7 +25,6 @@ const allItems = [
 export function MobileNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
     if (!open) return;
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
@@ -44,7 +43,7 @@ export function MobileNav() {
       <button type="button" aria-label="إغلاق القائمة" onClick={() => setOpen(false)} className="absolute inset-0 bg-black/60" />
       <section role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title" className="absolute inset-y-0 right-0 flex w-[min(86vw,340px)] flex-col border-l border-border bg-sidebar p-4 shadow-2xl">
         <header className="flex items-center justify-between border-b border-border pb-4"><div><h2 id="mobile-menu-title" className="font-bold">التنقل</h2><p className="mt-1 text-xs text-muted-foreground">منصة التأمينات الاجتماعية</p></div><button type="button" onClick={() => setOpen(false)} aria-label="إغلاق" className="grid size-9 place-items-center rounded-lg hover:bg-muted"><X className="size-4" /></button></header>
-        <nav className="mt-4 flex-1 space-y-1 overflow-y-auto" aria-label="جميع الصفحات">{allItems.map(({ href, label, icon: Icon }) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"><Icon className="size-[18px]" />{label}</Link>)}</nav>
+        <nav className="mt-4 flex-1 space-y-1 overflow-y-auto" aria-label="جميع الصفحات">{allItems.map(({ href, label, icon: Icon }) => <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={pathname === href ? "page" : undefined} className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"><Icon className="size-[18px]" />{label}</Link>)}</nav>
       </section>
     </div>}
   </>;
