@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import { Activity, Check, ChevronLeft, CircleAlert, KeyRound, LoaderCircle, Plus, RefreshCw, Search, ShieldCheck, SlidersHorizontal, UserPlus, Users, X } from "lucide-react";
+import { Activity, Check, ChevronLeft, CircleAlert, KeyRound, LoaderCircle, Plus, RefreshCw, Search, ShieldCheck, SlidersHorizontal, Users, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -50,7 +50,6 @@ export function IdentityAdministration() {
   useEffect(() => { const timer = window.setTimeout(() => void load(tab), 0); return () => window.clearTimeout(timer); }, [load, tab]);
 
   const visibleRows = useMemo(() => rows, [rows]);
-  const counts = { users: tab === "users" ? rows.length : undefined, roles: tab === "roles" ? rows.length : undefined };
   function openCreate() {
     setFormError(null);
     if (tab === "users") { setUserForm({ userName: "", email: "", displayName: "", temporaryPassword: "", roleNames: "" }); setForm({ kind: "user" }); }
