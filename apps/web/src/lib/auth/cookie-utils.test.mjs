@@ -32,6 +32,7 @@ test("same-origin browser mutations are allowed", () => {
 test("cross-origin and cross-site browser mutations are rejected", () => {
   assert.equal(isSameOriginMutation("https://evil.example", "https://gcss.momken.com", "same-site"), false);
   assert.equal(isSameOriginMutation(null, "https://gcss.momken.com", "cross-site"), false);
+  assert.equal(isSameOriginMutation(null, "https://gcss.momken.com", "same-site"), false);
 });
 
 test("malformed Origin values are rejected", () => {
