@@ -1,6 +1,6 @@
 export function isSameOriginMutation(origin, expectedOrigin, fetchSite) {
   if (fetchSite?.toLowerCase() === "cross-site") return false;
-  if (!origin) return true;
+  if (!origin) return fetchSite?.toLowerCase() !== "same-site";
 
   try {
     return new URL(origin).origin === new URL(expectedOrigin).origin;
@@ -28,8 +28,8 @@ export function applySetCookies(cookieHeader, setCookies) {
 
     const name = pair.slice(0, separator).trim();
     const value = pair.slice(separator + 1).trim();
-    const maxAge = parts.find((part) => /^\\s*max-age=/i.test(part));
-    const expires = parts.find((part) => /^\\s*expires=/i.test(part));
+    const maxAge = parts.find((part) => part.trimStart().toLowerCase().startsWith("max-age="));
+    const expires = parts.find((part) => part.trimStart().toLowerCase().startsWith("expires="));
     const expiredByAge = maxAge ? Number(maxAge.split("=", 2)[1]) <= 0 : false;
     const expiredByDate = expires
       ? Date.parse(expires.slice(expires.indexOf("=") + 1)) <= Date.now()
