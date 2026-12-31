@@ -1,8 +1,4 @@
-export function isSameOriginMutation(
-  origin: string | null,
-  expectedOrigin: string,
-  fetchSite: string | null,
-): boolean {
+export function isSameOriginMutation(origin, expectedOrigin, fetchSite) {
   if (fetchSite?.toLowerCase() === "cross-site") return false;
   if (!origin) return true;
 
@@ -13,8 +9,8 @@ export function isSameOriginMutation(
   }
 }
 
-export function applySetCookies(cookieHeader: string, setCookies: string[]): string {
-  const cookies = new Map<string, string>();
+export function applySetCookies(cookieHeader, setCookies) {
+  const cookies = new Map();
 
   for (const part of cookieHeader.split(";")) {
     const separator = part.indexOf("=");
