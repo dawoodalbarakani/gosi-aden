@@ -123,7 +123,7 @@ export function IdentityAdministration() {
       </CardContent>
     </Card>
     {notice && state !== "error" && <p role="status" className="text-xs text-amber-300">{notice}</p>}
-    {form && <dialog ref={dialogRef} aria-labelledby="identity-form-title" className="m-0 mt-auto max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-border bg-card p-5 text-foreground shadow-2xl backdrop:bg-black/60 sm:m-auto sm:rounded-2xl" onClick={(event) => { if (event.target === event.currentTarget) setForm(null); }}>
+    {form && <dialog ref={dialogRef} aria-labelledby="identity-form-title" className="m-0 mt-auto max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-border bg-card p-5 text-foreground shadow-2xl backdrop:bg-black/60 sm:m-auto sm:rounded-2xl" onCancel={(event) => { event.preventDefault(); setForm(null); }} onClick={(event) => { if (event.target === event.currentTarget) setForm(null); }}>
         <header className="mb-5 flex items-start justify-between"><div><h2 id="identity-form-title" className="text-lg font-bold">{form.kind === "user" ? (form.id ? "تعديل حساب مستخدم" : "إنشاء حساب مستخدم") : form.kind === "role" ? (form.id ? "تعديل دور" : "إنشاء دور جديد") : "إسناد نطاق تنظيمي"}</h2><p className="mt-1 text-xs text-muted-foreground">تُطبق قواعد التحقق والصلاحيات في خادم GOSI.</p></div><button type="button" onClick={() => setForm(null)} aria-label="إغلاق النافذة" className="grid size-9 place-items-center rounded-lg hover:bg-muted"><X className="size-4" /></button></header>
         <form onSubmit={save} className="space-y-4">
           {form.kind === "user" ? <>
