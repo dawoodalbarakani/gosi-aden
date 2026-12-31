@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Activity, Check, ChevronLeft, CircleAlert, KeyRound, LoaderCircle, Plus, RefreshCw, Search, ShieldCheck, SlidersHorizontal, Users, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -29,6 +29,7 @@ export function IdentityAdministration() {
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
   const [form, setForm] = useState<FormMode>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [userForm, setUserForm] = useState({ userName: "", email: "", displayName: "", temporaryPassword: "", roleNames: "" });
@@ -49,6 +50,7 @@ export function IdentityAdministration() {
   }, [query, tab]);
 
   useEffect(() => { const timer = window.setTimeout(() => void load(tab), 0); return () => window.clearTimeout(timer); }, [load, tab]);
+  useEffect(() => { const dialog = dialogRef.current; if (!form || !dialog) return; dialog.showModal(); return () => { if (dialog.open) dialog.close(); }; }, [form]);
 
   const visibleRows = useMemo(() => rows, [rows]);
   function openCreate() {
@@ -121,8 +123,7 @@ export function IdentityAdministration() {
       </CardContent>
     </Card>
     {notice && state !== "error" && <p role="status" className="text-xs text-amber-300">{notice}</p>}
-    {form && <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setForm(null); }}>
-      <section role="dialog" aria-modal="true" aria-labelledby="identity-form-title" className="max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-border bg-card p-5 shadow-2xl sm:rounded-2xl">
+    {form && <dialog ref={dialogRef} aria-labelledby="identity-form-title" className="m-0 mt-auto max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-border bg-card p-5 text-foreground shadow-2xl backdrop:bg-black/60 sm:m-auto sm:rounded-2xl" onClick={(event) => { if (event.target === event.currentTarget) setForm(null); }}>
         <header className="mb-5 flex items-start justify-between"><div><h2 id="identity-form-title" className="text-lg font-bold">{form.kind === "user" ? (form.id ? "تعديل حساب مستخدم" : "إنشاء حساب مستخدم") : form.kind === "role" ? (form.id ? "تعديل دور" : "إنشاء دور جديد") : "إسناد نطاق تنظيمي"}</h2><p className="mt-1 text-xs text-muted-foreground">تُطبق قواعد التحقق والصلاحيات في خادم GOSI.</p></div><button type="button" onClick={() => setForm(null)} aria-label="إغلاق النافذة" className="grid size-9 place-items-center rounded-lg hover:bg-muted"><X className="size-4" /></button></header>
         <form onSubmit={save} className="space-y-4">
           {form.kind === "user" ? <>
@@ -143,8 +144,7 @@ export function IdentityAdministration() {
           {formError && <p role="alert" className="rounded-xl border border-rose-500/20 bg-rose-500/10 p-3 text-xs text-rose-300">{formError}</p>}
           <footer className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end"><Button type="button" variant="outline" onClick={() => setForm(null)}>إلغاء</Button><Button type="submit" disabled={saving}>{saving ? <LoaderCircle className="size-4 animate-spin" /> : <Check className="size-4" />}{saving ? "جارٍ الحفظ..." : "حفظ"}</Button></footer>
         </form>
-      </section>
-    </div>}
+    </dialog>}
   </div>;
 }
 
