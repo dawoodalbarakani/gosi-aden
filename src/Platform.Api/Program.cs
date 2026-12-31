@@ -1,8 +1,8 @@
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.OpenApi;
 using SocialInsurance.Platform.Infrastructure.Authorization;
 using SocialInsurance.Platform.Api.Authentication;
@@ -23,17 +23,6 @@ using SocialInsurance.Platform.Application.Institution;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddProblemDetails();
 
-var oidcConfigurationErrors = OidcAuthenticationConfiguration.Validate(
-    builder.Configuration,
-    builder.Environment.IsDevelopment());
-
-if (oidcConfigurationErrors.Count > 0)
-{
-    throw new InvalidOperationException(
-        "Invalid OIDC authentication configuration:" + Environment.NewLine +
-        string.Join(Environment.NewLine, oidcConfigurationErrors));
-}
-
 if (!builder.Environment.IsDevelopment() &&
     string.IsNullOrWhiteSpace(builder.Configuration.GetConnectionString("Identity")))
 {
@@ -48,20 +37,26 @@ if (!builder.Environment.IsDevelopment() &&
         "ConnectionStrings:Platform must be configured outside the Development environment.");
 }
 
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.Authority = builder.Configuration["Authentication:Authority"];
-        options.Audience = builder.Configuration["Authentication:Audience"];
-        options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
-        options.MapInboundClaims = false;
-    });
-
-builder.Services.AddScoped<IClaimsTransformation, LocalIdentityClaimsTransformation>();
+builder.Services.AddLocalGosiAuthentication(builder.Configuration, builder.Environment);
 builder.Services.AddAuthorization();
 builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
 builder.Services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
 builder.Services.AddSingleton<IAuthorizationHandler, OrganizationScopeAuthorizationHandler>();
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("local-auth", context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 10,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            }));
+});
 
 builder.Services.AddOpenApi(options =>
 {
@@ -74,7 +69,7 @@ builder.Services.AddOpenApi(options =>
             Type = SecuritySchemeType.Http,
             Scheme = "bearer",
             BearerFormat = "JWT",
-            Description = "Provide a valid access token issued by the configured OIDC provider."
+            Description = "GOSI local access token. Browser sessions use an HttpOnly cookie."
         };
 
         return Task.CompletedTask;
@@ -118,6 +113,8 @@ builder.Services.AddPlatformInfrastructure(builder.Configuration);
 var app = builder.Build();
 
 app.UseExceptionHandler();
+app.UseRouting();
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -152,6 +149,7 @@ app.MapGet("/api/v1", () => TypedResults.Ok(new
     deploymentModel = "single-institution",
     apiVersion = "v1",
     persistence = "postgresql",
+    identity = "gosi-local",
     legalRulesActivation = "approval-required"
 }))
 .WithName("GetPlatformInformation")
@@ -176,6 +174,7 @@ app.MapGet("/api/v1/dashboard/overview", () => TypedResults.Ok(
 .Produces<DashboardOverviewResponse>(200)
 .Produces(401);
 
+app.MapLocalAuthenticationEndpoints();
 app.MapEmployerEndpoints();
 app.MapInsuredEndpoints();
 app.MapEmploymentEndpoints();

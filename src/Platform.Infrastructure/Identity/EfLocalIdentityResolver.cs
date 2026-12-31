@@ -19,14 +19,11 @@ public sealed class EfLocalIdentityResolver(
             return null;
         }
 
-        var user = await userManager.FindByLoginAsync(
-            OidcLoginProvider.FromIssuer(issuer),
-            subject);
+        var user = await userManager.FindByLoginAsync(LocalLoginProvider.FromIssuer(issuer), subject)
+            ?? await userManager.FindByLoginAsync(OidcLoginProvider.FromIssuer(issuer), subject);
 
         if (user is null || !user.IsEnabled)
-        {
             return null;
-        }
 
         var permissionKeys = await (
             from userRole in dbContext.UserRoles
